@@ -56,8 +56,6 @@ const Index = () => {
       technologies: newApp.technologies.split(',').map(t => t.trim()).filter(t => t),
       stars: 0,
       forks: 0,
-      created_at: new Date().toISOString(),
-      updated_at: new Date().toISOString(),
       image_url: null
     });
 

@@ -32,30 +32,40 @@ export const useApps = () => {
   const { data: apps = [], isLoading, error } = useQuery({
     queryKey: ['apps'],
     queryFn: async () => {
-      const { data, error } = await supabase
+      // First get all apps
+      const { data: appsData, error: appsError } = await supabase
         .from('apps')
-        .select(`
-          *,
-          profiles!apps_user_id_fkey (
-            username,
-            full_name,
-            avatar_url
-          )
-        `)
+        .select('*')
         .order('created_at', { ascending: false });
 
-      if (error) {
-        console.error('Error fetching apps:', error);
-        throw error;
+      if (appsError) {
+        console.error('Error fetching apps:', appsError);
+        throw appsError;
       }
 
-      return data.map(app => ({
-        ...app,
-        owner: {
-          name: app.profiles?.full_name || app.profiles?.username || 'Anonymous',
-          avatar: app.profiles?.avatar_url || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=40&h=40&fit=crop&crop=face'
-        }
-      }));
+      // Then get user profiles for the app owners
+      const userIds = [...new Set(appsData.map(app => app.user_id))];
+      const { data: profilesData, error: profilesError } = await supabase
+        .from('profiles')
+        .select('id, username, full_name, avatar_url')
+        .in('id', userIds);
+
+      if (profilesError) {
+        console.error('Error fetching profiles:', profilesError);
+        // Don't throw error, just continue without profile data
+      }
+
+      // Combine the data
+      return appsData.map(app => {
+        const profile = profilesData?.find(p => p.id === app.user_id);
+        return {
+          ...app,
+          owner: {
+            name: profile?.full_name || profile?.username || 'Anonymous',
+            avatar: profile?.avatar_url || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=40&h=40&fit=crop&crop=face'
+          }
+        };
+      });
     }
   });
 
