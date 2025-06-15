@@ -1,6 +1,6 @@
 
 import React, { useState } from 'react';
-import { Search, Github, Plus, Star, ExternalLink, Users, Calendar } from 'lucide-react';
+import { Search, Github, Plus, Star, ExternalLink, Users, Calendar, LogOut, User } from 'lucide-react';
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -9,91 +9,22 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, Di
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "@/hooks/use-toast";
-
-interface App {
-  id: string;
-  name: string;
-  description: string;
-  category: string;
-  stars: number;
-  forks: number;
-  lastUpdated: string;
-  githubUrl: string;
-  demoUrl: string;
-  owner: {
-    name: string;
-    avatar: string;
-  };
-  technologies: string[];
-  image?: string;
-}
-
-const mockApps: App[] = [
-  {
-    id: '1',
-    name: 'Portfolio Website',
-    description: 'A beautiful responsive portfolio website built with React and Tailwind CSS. Features smooth animations and modern design.',
-    category: 'Portfolio',
-    stars: 245,
-    forks: 67,
-    lastUpdated: '2024-06-10',
-    githubUrl: 'https://github.com/user/portfolio',
-    demoUrl: 'https://user.github.io/portfolio',
-    owner: {
-      name: 'Sarah Chen',
-      avatar: 'https://images.unsplash.com/photo-1494790108755-2616b612b789?w=40&h=40&fit=crop&crop=face'
-    },
-    technologies: ['React', 'Tailwind CSS', 'TypeScript'],
-    image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=400&h=200&fit=crop'
-  },
-  {
-    id: '2',
-    name: 'Task Manager',
-    description: 'A clean and intuitive task management application with drag-and-drop functionality and local storage.',
-    category: 'Productivity',
-    stars: 189,
-    forks: 34,
-    lastUpdated: '2024-06-08',
-    githubUrl: 'https://github.com/user/task-manager',
-    demoUrl: 'https://user.github.io/task-manager',
-    owner: {
-      name: 'Alex Rodriguez',
-      avatar: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=40&h=40&fit=crop&crop=face'
-    },
-    technologies: ['Vue.js', 'CSS3', 'JavaScript'],
-    image: 'https://images.unsplash.com/photo-1611224923853-80b023f02d71?w=400&h=200&fit=crop'
-  },
-  {
-    id: '3',
-    name: 'Weather Dashboard',
-    description: 'Real-time weather dashboard with beautiful animations and detailed forecasts for multiple cities.',
-    category: 'Utility',
-    stars: 156,
-    forks: 23,
-    lastUpdated: '2024-06-12',
-    githubUrl: 'https://github.com/user/weather-dashboard',
-    demoUrl: 'https://user.github.io/weather-dashboard',
-    owner: {
-      name: 'Emma Thompson',
-      avatar: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=40&h=40&fit=crop&crop=face'
-    },
-    technologies: ['React', 'Chart.js', 'API'],
-    image: 'https://images.unsplash.com/photo-1504608524841-42fe6f032b4b?w=400&h=200&fit=crop'
-  }
-];
+import { useAuth } from '@/contexts/AuthContext';
+import { useApps } from '@/hooks/useApps';
+import { Link } from 'react-router-dom';
 
 const Index = () => {
-  const [isConnected, setIsConnected] = useState(false);
+  const { user, signOut } = useAuth();
+  const { apps, isLoading, createApp, isCreating } = useApps();
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('All');
-  const [apps, setApps] = useState<App[]>(mockApps);
   const [showAddDialog, setShowAddDialog] = useState(false);
   const [newApp, setNewApp] = useState({
     name: '',
     description: '',
     category: 'Portfolio',
-    githubUrl: '',
-    demoUrl: '',
+    github_url: '',
+    demo_url: '',
     technologies: ''
   });
 
@@ -106,17 +37,8 @@ const Index = () => {
     return matchesSearch && matchesCategory;
   });
 
-  const handleGitHubConnect = () => {
-    // Simulate GitHub OAuth flow
-    setIsConnected(true);
-    toast({
-      title: "Connected to GitHub!",
-      description: "You can now create app listings from your repositories.",
-    });
-  };
-
   const handleAddApp = () => {
-    if (!newApp.name || !newApp.description || !newApp.githubUrl) {
+    if (!newApp.name || !newApp.description || !newApp.github_url) {
       toast({
         title: "Missing Information",
         description: "Please fill in all required fields.",
@@ -125,38 +47,36 @@ const Index = () => {
       return;
     }
 
-    const app: App = {
-      id: Date.now().toString(),
+    createApp({
       name: newApp.name,
       description: newApp.description,
       category: newApp.category,
-      stars: Math.floor(Math.random() * 100),
-      forks: Math.floor(Math.random() * 20),
-      lastUpdated: new Date().toISOString().split('T')[0],
-      githubUrl: newApp.githubUrl,
-      demoUrl: newApp.demoUrl || newApp.githubUrl,
-      owner: {
-        name: 'You',
-        avatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=40&h=40&fit=crop&crop=face'
-      },
-      technologies: newApp.technologies.split(',').map(t => t.trim()),
-      image: 'https://images.unsplash.com/photo-1551650975-87deedd944c3?w=400&h=200&fit=crop'
-    };
+      github_url: newApp.github_url,
+      demo_url: newApp.demo_url,
+      technologies: newApp.technologies.split(',').map(t => t.trim()).filter(t => t),
+      stars: 0,
+      forks: 0,
+      created_at: new Date().toISOString(),
+      updated_at: new Date().toISOString(),
+      image_url: null
+    });
 
-    setApps([app, ...apps]);
     setShowAddDialog(false);
     setNewApp({
       name: '',
       description: '',
       category: 'Portfolio',
-      githubUrl: '',
-      demoUrl: '',
+      github_url: '',
+      demo_url: '',
       technologies: ''
     });
+  };
 
+  const handleSignOut = async () => {
+    await signOut();
     toast({
-      title: "App Listed Successfully!",
-      description: "Your app has been added to the store.",
+      title: "Signed Out",
+      description: "You have been successfully signed out."
     });
   };
 
@@ -176,16 +96,18 @@ const Index = () => {
             </div>
             
             <div className="flex items-center space-x-4">
-              {!isConnected ? (
-                <Button onClick={handleGitHubConnect} className="bg-gray-900 hover:bg-gray-800 text-white">
-                  <Github className="w-4 h-4 mr-2" />
-                  Connect GitHub
+              {!user ? (
+                <Button asChild className="bg-gray-900 hover:bg-gray-800 text-white">
+                  <Link to="/auth">
+                    <User className="w-4 h-4 mr-2" />
+                    Sign In
+                  </Link>
                 </Button>
               ) : (
                 <>
                   <div className="flex items-center space-x-2 text-sm text-gray-600">
                     <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-                    <span>Connected</span>
+                    <span>Welcome, {user.email}</span>
                   </div>
                   <Dialog open={showAddDialog} onOpenChange={setShowAddDialog}>
                     <DialogTrigger asChild>
@@ -238,8 +160,8 @@ const Index = () => {
                           <Label htmlFor="githubUrl">GitHub Repository URL *</Label>
                           <Input
                             id="githubUrl"
-                            value={newApp.githubUrl}
-                            onChange={(e) => setNewApp({...newApp, githubUrl: e.target.value})}
+                            value={newApp.github_url}
+                            onChange={(e) => setNewApp({...newApp, github_url: e.target.value})}
                             placeholder="https://github.com/username/repo"
                           />
                         </div>
@@ -247,8 +169,8 @@ const Index = () => {
                           <Label htmlFor="demoUrl">Demo URL</Label>
                           <Input
                             id="demoUrl"
-                            value={newApp.demoUrl}
-                            onChange={(e) => setNewApp({...newApp, demoUrl: e.target.value})}
+                            value={newApp.demo_url}
+                            onChange={(e) => setNewApp({...newApp, demo_url: e.target.value})}
                             placeholder="https://username.github.io/repo"
                           />
                         </div>
@@ -266,12 +188,16 @@ const Index = () => {
                         <Button variant="outline" onClick={() => setShowAddDialog(false)}>
                           Cancel
                         </Button>
-                        <Button onClick={handleAddApp} className="bg-blue-600 hover:bg-blue-700">
-                          Create Listing
+                        <Button onClick={handleAddApp} disabled={isCreating} className="bg-blue-600 hover:bg-blue-700">
+                          {isCreating ? "Creating..." : "Create Listing"}
                         </Button>
                       </div>
                     </DialogContent>
                   </Dialog>
+                  <Button variant="outline" onClick={handleSignOut}>
+                    <LogOut className="w-4 h-4 mr-2" />
+                    Sign Out
+                  </Button>
                 </>
               )}
             </div>
@@ -284,7 +210,7 @@ const Index = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-4xl font-bold mb-4">Discover Amazing Static Web Apps</h2>
           <p className="text-xl text-blue-100 mb-8 max-w-2xl mx-auto">
-            Explore and share beautiful static websites hosted on GitHub Pages. Connect your GitHub account to showcase your own creations.
+            Explore and share beautiful static websites hosted on GitHub Pages. {!user ? 'Sign in to showcase your own creations.' : 'Start showcasing your creations today!'}
           </p>
           
           {/* Search Bar */}
@@ -317,85 +243,97 @@ const Index = () => {
           ))}
         </div>
 
+        {/* Loading State */}
+        {isLoading && (
+          <div className="text-center py-16">
+            <div className="w-16 h-16 bg-gray-200 rounded-full flex items-center justify-center mx-auto mb-4 animate-pulse">
+              <Github className="w-8 h-8 text-gray-400" />
+            </div>
+            <p className="text-gray-600">Loading apps...</p>
+          </div>
+        )}
+
         {/* Apps Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredApps.map(app => (
-            <Card key={app.id} className="group hover:shadow-lg transition-all duration-300 hover:-translate-y-1 border-0 shadow-md">
-              <div className="aspect-video bg-gradient-to-br from-gray-100 to-gray-200 rounded-t-lg overflow-hidden">
-                {app.image ? (
-                  <img src={app.image} alt={app.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
-                ) : (
-                  <div className="w-full h-full flex items-center justify-center text-gray-400">
-                    <ExternalLink className="w-12 h-12" />
-                  </div>
-                )}
-              </div>
-              
-              <CardHeader className="pb-3">
-                <div className="flex items-center justify-between">
-                  <CardTitle className="text-lg group-hover:text-blue-600 transition-colors">
-                    {app.name}
-                  </CardTitle>
-                  <Badge variant="secondary" className="text-xs">
-                    {app.category}
-                  </Badge>
+        {!isLoading && (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {filteredApps.map(app => (
+              <Card key={app.id} className="group hover:shadow-lg transition-all duration-300 hover:-translate-y-1 border-0 shadow-md">
+                <div className="aspect-video bg-gradient-to-br from-gray-100 to-gray-200 rounded-t-lg overflow-hidden">
+                  {app.image_url ? (
+                    <img src={app.image_url} alt={app.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                  ) : (
+                    <div className="w-full h-full flex items-center justify-center text-gray-400">
+                      <ExternalLink className="w-12 h-12" />
+                    </div>
+                  )}
                 </div>
-                <CardDescription className="text-sm text-gray-600 line-clamp-2">
-                  {app.description}
-                </CardDescription>
-              </CardHeader>
-
-              <CardContent className="pt-0">
-                <div className="flex items-center space-x-4 text-sm text-gray-500 mb-4">
-                  <div className="flex items-center space-x-1">
-                    <Star className="w-4 h-4 text-yellow-400 fill-current" />
-                    <span>{app.stars}</span>
-                  </div>
-                  <div className="flex items-center space-x-1">
-                    <Users className="w-4 h-4" />
-                    <span>{app.forks}</span>
-                  </div>
-                  <div className="flex items-center space-x-1">
-                    <Calendar className="w-4 h-4" />
-                    <span>{new Date(app.lastUpdated).toLocaleDateString()}</span>
-                  </div>
-                </div>
-
-                <div className="flex items-center justify-between mb-4">
-                  <div className="flex items-center space-x-2">
-                    <img src={app.owner.avatar} alt={app.owner.name} className="w-6 h-6 rounded-full" />
-                    <span className="text-sm text-gray-600">{app.owner.name}</span>
-                  </div>
-                </div>
-
-                <div className="flex flex-wrap gap-1 mb-4">
-                  {app.technologies.map(tech => (
-                    <Badge key={tech} variant="outline" className="text-xs">
-                      {tech}
+                
+                <CardHeader className="pb-3">
+                  <div className="flex items-center justify-between">
+                    <CardTitle className="text-lg group-hover:text-blue-600 transition-colors">
+                      {app.name}
+                    </CardTitle>
+                    <Badge variant="secondary" className="text-xs">
+                      {app.category}
                     </Badge>
-                  ))}
-                </div>
+                  </div>
+                  <CardDescription className="text-sm text-gray-600 line-clamp-2">
+                    {app.description}
+                  </CardDescription>
+                </CardHeader>
 
-                <div className="flex space-x-2">
-                  <Button asChild size="sm" className="flex-1 bg-blue-600 hover:bg-blue-700">
-                    <a href={app.demoUrl} target="_blank" rel="noopener noreferrer">
-                      <ExternalLink className="w-4 h-4 mr-1" />
-                      Demo
-                    </a>
-                  </Button>
-                  <Button asChild variant="outline" size="sm" className="flex-1">
-                    <a href={app.githubUrl} target="_blank" rel="noopener noreferrer">
-                      <Github className="w-4 h-4 mr-1" />
-                      Code
-                    </a>
-                  </Button>
-                </div>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
+                <CardContent className="pt-0">
+                  <div className="flex items-center space-x-4 text-sm text-gray-500 mb-4">
+                    <div className="flex items-center space-x-1">
+                      <Star className="w-4 h-4 text-yellow-400 fill-current" />
+                      <span>{app.stars}</span>
+                    </div>
+                    <div className="flex items-center space-x-1">
+                      <Users className="w-4 h-4" />
+                      <span>{app.forks}</span>
+                    </div>
+                    <div className="flex items-center space-x-1">
+                      <Calendar className="w-4 h-4" />
+                      <span>{new Date(app.created_at).toLocaleDateString()}</span>
+                    </div>
+                  </div>
 
-        {filteredApps.length === 0 && (
+                  <div className="flex items-center justify-between mb-4">
+                    <div className="flex items-center space-x-2">
+                      <img src={app.owner?.avatar} alt={app.owner?.name} className="w-6 h-6 rounded-full" />
+                      <span className="text-sm text-gray-600">{app.owner?.name}</span>
+                    </div>
+                  </div>
+
+                  <div className="flex flex-wrap gap-1 mb-4">
+                    {app.technologies.map(tech => (
+                      <Badge key={tech} variant="outline" className="text-xs">
+                        {tech}
+                      </Badge>
+                    ))}
+                  </div>
+
+                  <div className="flex space-x-2">
+                    <Button asChild size="sm" className="flex-1 bg-blue-600 hover:bg-blue-700">
+                      <a href={app.demo_url || app.github_url} target="_blank" rel="noopener noreferrer">
+                        <ExternalLink className="w-4 h-4 mr-1" />
+                        Demo
+                      </a>
+                    </Button>
+                    <Button asChild variant="outline" size="sm" className="flex-1">
+                      <a href={app.github_url} target="_blank" rel="noopener noreferrer">
+                        <Github className="w-4 h-4 mr-1" />
+                        Code
+                      </a>
+                    </Button>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        )}
+
+        {!isLoading && filteredApps.length === 0 && (
           <div className="text-center py-16">
             <div className="w-16 h-16 bg-gray-200 rounded-full flex items-center justify-center mx-auto mb-4">
               <Search className="w-8 h-8 text-gray-400" />

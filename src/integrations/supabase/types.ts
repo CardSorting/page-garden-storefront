@@ -9,11 +9,62 @@ export type Json =
 export type Database = {
   public: {
     Tables: {
+      apps: {
+        Row: {
+          category: string
+          created_at: string | null
+          demo_url: string | null
+          description: string
+          forks: number | null
+          github_url: string
+          id: string
+          image_url: string | null
+          name: string
+          stars: number | null
+          technologies: string[] | null
+          updated_at: string | null
+          user_id: string
+        }
+        Insert: {
+          category: string
+          created_at?: string | null
+          demo_url?: string | null
+          description: string
+          forks?: number | null
+          github_url: string
+          id?: string
+          image_url?: string | null
+          name: string
+          stars?: number | null
+          technologies?: string[] | null
+          updated_at?: string | null
+          user_id: string
+        }
+        Update: {
+          category?: string
+          created_at?: string | null
+          demo_url?: string | null
+          description?: string
+          forks?: number | null
+          github_url?: string
+          id?: string
+          image_url?: string | null
+          name?: string
+          stars?: number | null
+          technologies?: string[] | null
+          updated_at?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           avatar_url: string | null
           created_at: string | null
           full_name: string | null
+          github_avatar_url: string | null
+          github_connected_at: string | null
+          github_username: string | null
           id: string
           updated_at: string | null
           username: string | null
@@ -22,6 +73,9 @@ export type Database = {
           avatar_url?: string | null
           created_at?: string | null
           full_name?: string | null
+          github_avatar_url?: string | null
+          github_connected_at?: string | null
+          github_username?: string | null
           id: string
           updated_at?: string | null
           username?: string | null
@@ -30,6 +84,9 @@ export type Database = {
           avatar_url?: string | null
           created_at?: string | null
           full_name?: string | null
+          github_avatar_url?: string | null
+          github_connected_at?: string | null
+          github_username?: string | null
           id?: string
           updated_at?: string | null
           username?: string | null
