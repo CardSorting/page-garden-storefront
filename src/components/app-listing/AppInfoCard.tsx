@@ -1,7 +1,7 @@
 
 import React from 'react';
 import { Card, CardContent } from '@/components/ui/card';
-import { Calendar, Package, Gauge, Users } from 'lucide-react';
+import { Calendar, Package, Users } from 'lucide-react';
 import { App } from '@/hooks/useApps';
 
 interface AppInfoCardProps {
@@ -18,13 +18,6 @@ export const AppInfoCard: React.FC<AppInfoCardProps> = ({ app, showDescription =
       month: 'short', 
       day: 'numeric' 
     });
-  };
-
-  // Calculate app size based on technologies (mock calculation)
-  const calculateSize = (technologies: string[]) => {
-    const baseSize = 1.2; // Base size in MB
-    const techMultiplier = technologies?.length || 1;
-    return `${(baseSize + (techMultiplier * 0.3)).toFixed(1)} MB`;
   };
 
   return (
@@ -56,14 +49,6 @@ export const AppInfoCard: React.FC<AppInfoCardProps> = ({ app, showDescription =
               <span className="text-sm font-medium text-gray-600">Version</span>
             </div>
             <span className="text-sm font-semibold text-gray-900">1.0.0</span>
-          </div>
-          
-          <div className="flex items-center justify-between py-2">
-            <div className="flex items-center space-x-3">
-              <Gauge className="w-5 h-5 text-purple-600" />
-              <span className="text-sm font-medium text-gray-600">Size</span>
-            </div>
-            <span className="text-sm font-semibold text-gray-900">{calculateSize(app.technologies || [])}</span>
           </div>
           
           {!showDescription && (
