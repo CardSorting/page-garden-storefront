@@ -5,28 +5,18 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
 import { toast } from "@/hooks/use-toast";
 import { useAuth } from '@/contexts/AuthContext';
 import { useApps } from '@/hooks/useApps';
 import { Link } from 'react-router-dom';
+import AppSubmissionDialog from '@/components/AppSubmissionDialog';
 
 const Index = () => {
   const { user, signOut } = useAuth();
   const { apps, isLoading, createApp, isCreating } = useApps();
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('All');
-  const [showAddDialog, setShowAddDialog] = useState(false);
-  const [newApp, setNewApp] = useState({
-    name: '',
-    description: '',
-    category: 'Portfolio',
-    github_url: '',
-    demo_url: '',
-    technologies: ''
-  });
+  const [showSubmissionDialog, setShowSubmissionDialog] = useState(false);
 
   const categories = ['All', 'Portfolio', 'Productivity', 'Utility', 'Game', 'Education'];
 
@@ -37,37 +27,20 @@ const Index = () => {
     return matchesSearch && matchesCategory;
   });
 
-  const handleAddApp = () => {
-    if (!newApp.name || !newApp.description || !newApp.github_url) {
-      toast({
-        title: "Missing Information",
-        description: "Please fill in all required fields.",
-        variant: "destructive"
-      });
-      return;
-    }
-
+  const handleAppSubmission = (appData: any) => {
     createApp({
-      name: newApp.name,
-      description: newApp.description,
-      category: newApp.category,
-      github_url: newApp.github_url,
-      demo_url: newApp.demo_url,
-      technologies: newApp.technologies.split(',').map(t => t.trim()).filter(t => t),
+      name: appData.name,
+      description: appData.description,
+      category: appData.category,
+      github_url: appData.github_url,
+      demo_url: appData.demo_url,
+      technologies: appData.technologies,
       stars: 0,
       forks: 0,
       image_url: null
     });
 
-    setShowAddDialog(false);
-    setNewApp({
-      name: '',
-      description: '',
-      category: 'Portfolio',
-      github_url: '',
-      demo_url: '',
-      technologies: ''
-    });
+    setShowSubmissionDialog(false);
   };
 
   const handleSignOut = async () => {
@@ -107,91 +80,13 @@ const Index = () => {
                     <div className="w-2 h-2 bg-green-500 rounded-full"></div>
                     <span>Welcome, {user.email}</span>
                   </div>
-                  <Dialog open={showAddDialog} onOpenChange={setShowAddDialog}>
-                    <DialogTrigger asChild>
-                      <Button className="bg-blue-600 hover:bg-blue-700 text-white">
-                        <Plus className="w-4 h-4 mr-2" />
-                        Add App
-                      </Button>
-                    </DialogTrigger>
-                    <DialogContent className="sm:max-w-[500px]">
-                      <DialogHeader>
-                        <DialogTitle>Create New App Listing</DialogTitle>
-                        <DialogDescription>
-                          Add your static GitHub Pages site to the app store.
-                        </DialogDescription>
-                      </DialogHeader>
-                      <div className="space-y-4 py-4">
-                        <div>
-                          <Label htmlFor="name">App Name *</Label>
-                          <Input
-                            id="name"
-                            value={newApp.name}
-                            onChange={(e) => setNewApp({...newApp, name: e.target.value})}
-                            placeholder="My Awesome App"
-                          />
-                        </div>
-                        <div>
-                          <Label htmlFor="description">Description *</Label>
-                          <Textarea
-                            id="description"
-                            value={newApp.description}
-                            onChange={(e) => setNewApp({...newApp, description: e.target.value})}
-                            placeholder="Describe what your app does..."
-                            rows={3}
-                          />
-                        </div>
-                        <div>
-                          <Label htmlFor="category">Category</Label>
-                          <select
-                            id="category"
-                            value={newApp.category}
-                            onChange={(e) => setNewApp({...newApp, category: e.target.value})}
-                            className="w-full p-2 border border-gray-300 rounded-md"
-                          >
-                            {categories.filter(c => c !== 'All').map(category => (
-                              <option key={category} value={category}>{category}</option>
-                            ))}
-                          </select>
-                        </div>
-                        <div>
-                          <Label htmlFor="githubUrl">GitHub Repository URL *</Label>
-                          <Input
-                            id="githubUrl"
-                            value={newApp.github_url}
-                            onChange={(e) => setNewApp({...newApp, github_url: e.target.value})}
-                            placeholder="https://github.com/username/repo"
-                          />
-                        </div>
-                        <div>
-                          <Label htmlFor="demoUrl">Demo URL</Label>
-                          <Input
-                            id="demoUrl"
-                            value={newApp.demo_url}
-                            onChange={(e) => setNewApp({...newApp, demo_url: e.target.value})}
-                            placeholder="https://username.github.io/repo"
-                          />
-                        </div>
-                        <div>
-                          <Label htmlFor="technologies">Technologies (comma-separated)</Label>
-                          <Input
-                            id="technologies"
-                            value={newApp.technologies}
-                            onChange={(e) => setNewApp({...newApp, technologies: e.target.value})}
-                            placeholder="React, TypeScript, Tailwind CSS"
-                          />
-                        </div>
-                      </div>
-                      <div className="flex justify-end space-x-2">
-                        <Button variant="outline" onClick={() => setShowAddDialog(false)}>
-                          Cancel
-                        </Button>
-                        <Button onClick={handleAddApp} disabled={isCreating} className="bg-blue-600 hover:bg-blue-700">
-                          {isCreating ? "Creating..." : "Create Listing"}
-                        </Button>
-                      </div>
-                    </DialogContent>
-                  </Dialog>
+                  <Button 
+                    onClick={() => setShowSubmissionDialog(true)}
+                    className="bg-blue-600 hover:bg-blue-700 text-white"
+                  >
+                    <Plus className="w-4 h-4 mr-2" />
+                    Submit App
+                  </Button>
                   <Button variant="outline" onClick={handleSignOut}>
                     <LogOut className="w-4 h-4 mr-2" />
                     Sign Out
@@ -341,6 +236,13 @@ const Index = () => {
           </div>
         )}
       </div>
+
+      <AppSubmissionDialog
+        open={showSubmissionDialog}
+        onOpenChange={setShowSubmissionDialog}
+        onSubmit={handleAppSubmission}
+        isSubmitting={isCreating}
+      />
     </div>
   );
 };
