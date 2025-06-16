@@ -1,6 +1,6 @@
 
 import React from 'react';
-import { Star, Users, Calendar, ExternalLink, Github } from 'lucide-react';
+import { Star, Users, Calendar, ExternalLink } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -68,20 +68,12 @@ const AppCard: React.FC<AppCardProps> = ({ app }) => {
           ))}
         </div>
 
-        <div className="flex space-x-2">
-          <Button asChild size="sm" className="flex-1 bg-blue-600 hover:bg-blue-700">
-            <a href={app.demo_url || app.github_url} target="_blank" rel="noopener noreferrer">
-              <ExternalLink className="w-4 h-4 mr-1" />
-              Demo
-            </a>
-          </Button>
-          <Button asChild variant="outline" size="sm" className="flex-1">
-            <a href={app.github_url} target="_blank" rel="noopener noreferrer">
-              <Github className="w-4 h-4 mr-1" />
-              Code
-            </a>
-          </Button>
-        </div>
+        <Button asChild size="sm" className="w-full bg-blue-600 hover:bg-blue-700">
+          <a href={app.demo_url || app.github_url} target="_blank" rel="noopener noreferrer">
+            <ExternalLink className="w-4 h-4 mr-1" />
+            Try App
+          </a>
+        </Button>
       </CardContent>
     </Card>
   );
