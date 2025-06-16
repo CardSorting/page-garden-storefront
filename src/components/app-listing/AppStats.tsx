@@ -1,6 +1,6 @@
 
 import React from 'react';
-import { Star, Download, Users, Shield } from 'lucide-react';
+import { Eye, Heart, Bookmark, Calendar, MessageSquare } from 'lucide-react';
 import { App } from '@/hooks/useApps';
 
 interface AppStatsProps {
@@ -9,73 +9,101 @@ interface AppStatsProps {
 }
 
 export const AppStats: React.FC<AppStatsProps> = ({ app, isMobile = false }) => {
-  // Use actual database values directly
-  const rating = app.stars && app.stars > 0 ? (app.stars / 20).toFixed(1) : '0.0';
-  const reviewCount = Math.floor((app.stars || 0) * 0.4); // More realistic review count
-  const downloads = app.forks && app.forks > 0 ? `${(app.forks * 150).toLocaleString()}+` : '0';
-  const activeUsers = app.forks && app.forks > 0 ? Math.floor(app.forks * 2.5) : 0;
+  // Format the date to be more readable
+  const formatDate = (dateString: string) => {
+    const date = new Date(dateString);
+    return date.toLocaleDateString('en-US', { 
+      year: 'numeric', 
+      month: 'short', 
+      day: 'numeric' 
+    });
+  };
+
+  const formatNumber = (num: number) => {
+    if (num >= 1000) {
+      return `${(num / 1000).toFixed(1)}k`;
+    }
+    return num.toString();
+  };
 
   if (isMobile) {
     return (
-      <div className="flex items-center justify-between mb-6 px-4 py-3 bg-gray-50 rounded-2xl">
+      <div className="grid grid-cols-2 gap-4 mb-6 px-4 py-3 bg-gray-50 rounded-2xl">
         <div className="text-center">
           <div className="flex items-center justify-center space-x-1 mb-1">
-            <Star className="w-4 h-4 text-yellow-400 fill-current" />
-            <span className="text-lg font-bold text-gray-900">{rating}</span>
+            <Eye className="w-4 h-4 text-blue-600" />
+            <span className="text-lg font-bold text-gray-900">{formatNumber(app.view_count || 0)}</span>
           </div>
-          <span className="text-xs text-gray-600">{reviewCount.toLocaleString()} reviews</span>
+          <span className="text-xs text-gray-600">Views</span>
         </div>
-        <div className="w-px h-8 bg-gray-200"></div>
+        
         <div className="text-center">
-          <div className="flex items-center justify-center mb-1">
-            <Download className="w-4 h-4 text-gray-600 mr-1" />
-            <span className="text-lg font-bold text-gray-900">{downloads}</span>
+          <div className="flex items-center justify-center space-x-1 mb-1">
+            <Heart className="w-4 h-4 text-red-500" />
+            <span className="text-lg font-bold text-gray-900">{formatNumber(app.like_count || 0)}</span>
           </div>
-          <span className="text-xs text-gray-600">Downloads</span>
+          <span className="text-xs text-gray-600">Likes</span>
         </div>
-        <div className="w-px h-8 bg-gray-200"></div>
+        
         <div className="text-center">
-          <div className="flex items-center justify-center mb-1">
-            <span className="text-lg font-bold text-gray-900">4+</span>
+          <div className="flex items-center justify-center space-x-1 mb-1">
+            <Bookmark className="w-4 h-4 text-yellow-600" />
+            <span className="text-lg font-bold text-gray-900">{formatNumber(app.bookmark_count || 0)}</span>
           </div>
-          <span className="text-xs text-gray-600">Age rating</span>
+          <span className="text-xs text-gray-600">Bookmarks</span>
+        </div>
+        
+        <div className="text-center">
+          <div className="flex items-center justify-center space-x-1 mb-1">
+            <Calendar className="w-4 h-4 text-green-600" />
+            <span className="text-sm font-bold text-gray-900">{formatDate(app.created_at)}</span>
+          </div>
+          <span className="text-xs text-gray-600">Created</span>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="grid grid-cols-4 gap-8 py-8 border-y border-gray-100">
+    <div className="grid grid-cols-5 gap-8 py-8 border-y border-gray-100">
       <div className="text-center">
         <div className="flex items-center justify-center space-x-2 mb-2">
-          <Star className="w-6 h-6 text-yellow-400 fill-current" />
-          <span className="text-3xl font-bold text-gray-900">{rating}</span>
+          <Eye className="w-6 h-6 text-blue-600" />
+          <span className="text-3xl font-bold text-gray-900">{formatNumber(app.view_count || 0)}</span>
         </div>
-        <p className="text-sm text-gray-600 font-medium">{reviewCount.toLocaleString()} reviews</p>
+        <p className="text-sm text-gray-600 font-medium">Views</p>
       </div>
       
       <div className="text-center">
         <div className="flex items-center justify-center space-x-2 mb-2">
-          <Download className="w-6 h-6 text-blue-600" />
-          <span className="text-3xl font-bold text-gray-900">{downloads}</span>
+          <Heart className="w-6 h-6 text-red-500" />
+          <span className="text-3xl font-bold text-gray-900">{formatNumber(app.like_count || 0)}</span>
         </div>
-        <p className="text-sm text-gray-600 font-medium">Downloads</p>
+        <p className="text-sm text-gray-600 font-medium">Likes</p>
       </div>
       
       <div className="text-center">
         <div className="flex items-center justify-center space-x-2 mb-2">
-          <Users className="w-6 h-6 text-green-600" />
-          <span className="text-3xl font-bold text-gray-900">{activeUsers.toLocaleString()}</span>
+          <Bookmark className="w-6 h-6 text-yellow-600" />
+          <span className="text-3xl font-bold text-gray-900">{formatNumber(app.bookmark_count || 0)}</span>
         </div>
-        <p className="text-sm text-gray-600 font-medium">Active users</p>
+        <p className="text-sm text-gray-600 font-medium">Bookmarks</p>
       </div>
       
       <div className="text-center">
         <div className="flex items-center justify-center space-x-2 mb-2">
-          <Shield className="w-6 h-6 text-purple-600" />
-          <span className="text-3xl font-bold text-gray-900">4+</span>
+          <MessageSquare className="w-6 h-6 text-purple-600" />
+          <span className="text-3xl font-bold text-gray-900">{formatNumber(app.review_count || 0)}</span>
         </div>
-        <p className="text-sm text-gray-600 font-medium">Age rating</p>
+        <p className="text-sm text-gray-600 font-medium">Reviews</p>
+      </div>
+      
+      <div className="text-center">
+        <div className="flex items-center justify-center space-x-2 mb-2">
+          <Calendar className="w-6 h-6 text-green-600" />
+          <span className="text-lg font-bold text-gray-900">{formatDate(app.created_at)}</span>
+        </div>
+        <p className="text-sm text-gray-600 font-medium">Created</p>
       </div>
     </div>
   );

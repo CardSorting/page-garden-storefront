@@ -1,10 +1,12 @@
-import React from 'react';
+
+import React, { useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { ArrowLeft, ExternalLink, Share, Heart, Play } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { useApps } from '@/hooks/useApps';
 import { AppHero } from '@/components/app-listing/AppHero';
+import { AppStats } from '@/components/app-listing/AppStats';
 import { AppInfoCard } from '@/components/app-listing/AppInfoCard';
 import { TechnologiesCard } from '@/components/app-listing/TechnologiesCard';
 import { DeveloperCard } from '@/components/app-listing/DeveloperCard';
@@ -13,9 +15,16 @@ import { findAppBySlug, generateSlug } from '@/utils/slugUtils';
 
 const AppListing = () => {
   const { slug } = useParams<{ slug: string }>();
-  const { apps, isLoading } = useApps();
+  const { apps, isLoading, trackView } = useApps();
 
   const app = slug ? findAppBySlug(apps, slug) : null;
+
+  // Track view when app is loaded
+  useEffect(() => {
+    if (app) {
+      trackView(app.id);
+    }
+  }, [app, trackView]);
 
   if (isLoading) {
     return (
@@ -92,6 +101,9 @@ const AppListing = () => {
             <div className="lg:col-span-2 space-y-10">
               {/* App Hero Section */}
               <AppHero app={app} />
+              
+              {/* App Stats */}
+              <AppStats app={app} />
 
               {/* About Section */}
               <Card className="shadow-lg border-0 bg-white/80 backdrop-blur-sm">
@@ -119,6 +131,7 @@ const AppListing = () => {
           {/* App Hero Section */}
           <div className="py-6">
             <AppHero app={app} isMobile />
+            <AppStats app={app} isMobile />
 
             {/* Launch App Button */}
             <Button 

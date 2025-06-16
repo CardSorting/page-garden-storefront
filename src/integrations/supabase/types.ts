@@ -9,8 +9,41 @@ export type Json =
 export type Database = {
   public: {
     Tables: {
+      app_interactions: {
+        Row: {
+          app_id: string | null
+          created_at: string | null
+          id: string
+          interaction_type: string
+          user_id: string | null
+        }
+        Insert: {
+          app_id?: string | null
+          created_at?: string | null
+          id?: string
+          interaction_type: string
+          user_id?: string | null
+        }
+        Update: {
+          app_id?: string | null
+          created_at?: string | null
+          id?: string
+          interaction_type?: string
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "app_interactions_app_id_fkey"
+            columns: ["app_id"]
+            isOneToOne: false
+            referencedRelation: "apps"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       apps: {
         Row: {
+          bookmark_count: number | null
           category: string
           created_at: string | null
           demo_url: string | null
@@ -19,13 +52,17 @@ export type Database = {
           github_url: string
           id: string
           image_url: string | null
+          like_count: number | null
           name: string
+          review_count: number | null
           stars: number | null
           technologies: string[] | null
           updated_at: string | null
           user_id: string
+          view_count: number | null
         }
         Insert: {
+          bookmark_count?: number | null
           category: string
           created_at?: string | null
           demo_url?: string | null
@@ -34,13 +71,17 @@ export type Database = {
           github_url: string
           id?: string
           image_url?: string | null
+          like_count?: number | null
           name: string
+          review_count?: number | null
           stars?: number | null
           technologies?: string[] | null
           updated_at?: string | null
           user_id: string
+          view_count?: number | null
         }
         Update: {
+          bookmark_count?: number | null
           category?: string
           created_at?: string | null
           demo_url?: string | null
@@ -49,11 +90,14 @@ export type Database = {
           github_url?: string
           id?: string
           image_url?: string | null
+          like_count?: number | null
           name?: string
+          review_count?: number | null
           stars?: number | null
           technologies?: string[] | null
           updated_at?: string | null
           user_id?: string
+          view_count?: number | null
         }
         Relationships: []
       }

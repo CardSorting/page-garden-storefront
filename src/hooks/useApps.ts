@@ -19,6 +19,10 @@ export interface App {
   user_id: string;
   technologies: string[];
   image_url: string | null;
+  view_count: number;
+  like_count: number;
+  bookmark_count: number;
+  review_count: number;
   owner?: {
     name: string;
     avatar: string;
@@ -70,7 +74,7 @@ export const useApps = () => {
   });
 
   const createAppMutation = useMutation({
-    mutationFn: async (newApp: Omit<App, 'id' | 'created_at' | 'updated_at' | 'user_id' | 'owner'>) => {
+    mutationFn: async (newApp: Omit<App, 'id' | 'created_at' | 'updated_at' | 'user_id' | 'owner' | 'view_count' | 'like_count' | 'bookmark_count' | 'review_count'>) => {
       if (!user) throw new Error('User must be authenticated');
 
       const { data, error } = await supabase
@@ -81,7 +85,11 @@ export const useApps = () => {
           demo_url: newApp.demo_url || newApp.github_url,
           stars: Math.floor(Math.random() * 100),
           forks: Math.floor(Math.random() * 20),
-          image_url: newApp.image_url || 'https://images.unsplash.com/photo-1551650975-87deedd944c3?w=400&h=200&fit=crop'
+          image_url: newApp.image_url || 'https://images.unsplash.com/photo-1551650975-87deedd944c3?w=400&h=200&fit=crop',
+          view_count: 0,
+          like_count: 0,
+          bookmark_count: 0,
+          review_count: 0
         }])
         .select()
         .single();
@@ -110,11 +118,28 @@ export const useApps = () => {
     }
   });
 
+  const trackView = async (appId: string) => {
+    if (!user) return;
+    
+    try {
+      await supabase
+        .from('app_interactions')
+        .upsert({
+          user_id: user.id,
+          app_id: appId,
+          interaction_type: 'view'
+        });
+    } catch (error) {
+      console.error('Error tracking view:', error);
+    }
+  };
+
   return {
     apps,
     isLoading,
     error,
     createApp: createAppMutation.mutate,
-    isCreating: createAppMutation.isPending
+    isCreating: createAppMutation.isPending,
+    trackView
   };
 };
