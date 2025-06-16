@@ -1,6 +1,8 @@
 
 import React from 'react';
-import { useParams } from 'react-router-dom';
+import { useParams, Link } from 'react-router-dom';
+import { ArrowLeft, Github } from 'lucide-react';
+import { Button } from '@/components/ui/button';
 import { useApps } from '@/hooks/useApps';
 
 const AppIframe = () => {
@@ -15,18 +17,64 @@ const AppIframe = () => {
 
   if (isLoading) {
     return (
-      <div className="h-screen flex items-center justify-center bg-gray-50">
-        <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-blue-600"></div>
+      <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-blue-50/30">
+        {/* Header */}
+        <header className="bg-white shadow-sm border-b">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center space-x-3">
+                <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg flex items-center justify-center">
+                  <Github className="w-6 h-6 text-white" />
+                </div>
+                <h1 className="text-2xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+                  GitHub App Store
+                </h1>
+              </div>
+              <Button asChild variant="ghost" size="icon" className="rounded-full hover:bg-gray-100 transition-colors">
+                <Link to="/">
+                  <ArrowLeft className="w-5 h-5" />
+                </Link>
+              </Button>
+            </div>
+          </div>
+        </header>
+
+        <div className="flex items-center justify-center h-96">
+          <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-blue-600"></div>
+        </div>
       </div>
     );
   }
 
   if (!app) {
     return (
-      <div className="h-screen flex items-center justify-center bg-gray-50">
-        <div className="text-center">
-          <h1 className="text-2xl font-bold text-gray-900 mb-4">App Not Found</h1>
-          <p className="text-gray-600">The app with ID "{id}" was not found.</p>
+      <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-blue-50/30">
+        {/* Header */}
+        <header className="bg-white shadow-sm border-b">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center space-x-3">
+                <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg flex items-center justify-center">
+                  <Github className="w-6 h-6 text-white" />
+                </div>
+                <h1 className="text-2xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+                  GitHub App Store
+                </h1>
+              </div>
+              <Button asChild variant="ghost" size="icon" className="rounded-full hover:bg-gray-100 transition-colors">
+                <Link to="/">
+                  <ArrowLeft className="w-5 h-5" />
+                </Link>
+              </Button>
+            </div>
+          </div>
+        </header>
+
+        <div className="flex items-center justify-center h-96">
+          <div className="text-center">
+            <h1 className="text-2xl font-bold text-gray-900 mb-4">App Not Found</h1>
+            <p className="text-gray-600">The app with ID "{id}" was not found.</p>
+          </div>
         </div>
       </div>
     );
@@ -37,19 +85,79 @@ const AppIframe = () => {
   
   if (!iframeUrl) {
     return (
-      <div className="h-screen flex items-center justify-center bg-gray-50">
-        <div className="text-center">
-          <h1 className="text-2xl font-bold text-gray-900 mb-4">No Demo Available</h1>
-          <p className="text-gray-600">This app doesn't have a demo URL available.</p>
-          <p className="text-sm text-gray-500 mt-2">App: {app.name}</p>
+      <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-blue-50/30">
+        {/* Header */}
+        <header className="bg-white shadow-sm border-b">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center space-x-3">
+                <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg flex items-center justify-center">
+                  <Github className="w-6 h-6 text-white" />
+                </div>
+                <h1 className="text-2xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+                  GitHub App Store
+                </h1>
+              </div>
+              <div className="flex items-center space-x-4">
+                <Button asChild variant="outline">
+                  <Link to={`/app/${app.id}`}>
+                    Back to App
+                  </Link>
+                </Button>
+                <Button asChild variant="ghost" size="icon" className="rounded-full hover:bg-gray-100 transition-colors">
+                  <Link to="/">
+                    <ArrowLeft className="w-5 h-5" />
+                  </Link>
+                </Button>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <div className="flex items-center justify-center h-96">
+          <div className="text-center">
+            <h1 className="text-2xl font-bold text-gray-900 mb-4">No Demo Available</h1>
+            <p className="text-gray-600">This app doesn't have a demo URL available.</p>
+            <p className="text-sm text-gray-500 mt-2">App: {app.name}</p>
+          </div>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="h-screen w-screen bg-white">
-      <div className="h-full w-full border-2 border-gray-200">
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-blue-50/30">
+      {/* Header */}
+      <header className="bg-white shadow-sm border-b">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center space-x-3">
+              <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg flex items-center justify-center">
+                <Github className="w-6 h-6 text-white" />
+              </div>
+              <h1 className="text-2xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+                GitHub App Store
+              </h1>
+              <span className="text-gray-500">- {app.name}</span>
+            </div>
+            <div className="flex items-center space-x-4">
+              <Button asChild variant="outline">
+                <Link to={`/app/${app.id}`}>
+                  Back to App
+                </Link>
+              </Button>
+              <Button asChild variant="ghost" size="icon" className="rounded-full hover:bg-gray-100 transition-colors">
+                <Link to="/">
+                  <ArrowLeft className="w-5 h-5" />
+                </Link>
+              </Button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      {/* Iframe Container */}
+      <div className="h-[calc(100vh-80px)] bg-white border-t-2 border-gray-100">
         <iframe
           src={iframeUrl}
           className="w-full h-full border-0"

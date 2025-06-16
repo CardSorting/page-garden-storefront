@@ -7,7 +7,6 @@ import { Card, CardContent } from '@/components/ui/card';
 import { useApps } from '@/hooks/useApps';
 import { AppHero } from '@/components/app-listing/AppHero';
 import { AppStats } from '@/components/app-listing/AppStats';
-import { AppPreview } from '@/components/app-listing/AppPreview';
 import { AppInfoCard } from '@/components/app-listing/AppInfoCard';
 import { TechnologiesCard } from '@/components/app-listing/TechnologiesCard';
 import { DeveloperCard } from '@/components/app-listing/DeveloperCard';
@@ -30,7 +29,6 @@ const AppListing = () => {
                 <div className="h-40 bg-gray-200 rounded-3xl mb-6"></div>
                 <div className="h-8 bg-gray-200 rounded mb-4"></div>
                 <div className="h-6 bg-gray-200 rounded mb-6"></div>
-                <div className="h-80 bg-gray-200 rounded-3xl"></div>
               </div>
               <div className="space-y-6">
                 <div className="h-32 bg-gray-200 rounded-2xl"></div>
@@ -97,12 +95,6 @@ const AppListing = () => {
               {/* Rating and Stats */}
               <AppStats app={app} />
 
-              {/* Screenshots/Preview Section */}
-              <div className="space-y-6">
-                <h2 className="text-2xl font-bold text-gray-900">Preview</h2>
-                <AppPreview app={app} />
-              </div>
-
               {/* About Section */}
               <Card className="shadow-lg border-0 bg-white/80 backdrop-blur-sm">
                 <CardContent className="p-10">
@@ -137,11 +129,6 @@ const AppListing = () => {
                 Install
               </a>
             </Button>
-          </div>
-
-          {/* Screenshots/Preview Section */}
-          <div className="mb-8">
-            <AppPreview app={app} isMobile />
           </div>
 
           {/* About Section */}

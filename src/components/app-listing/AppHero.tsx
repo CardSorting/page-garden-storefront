@@ -1,9 +1,11 @@
+
 import React from 'react';
 import { Badge } from '@/components/ui/badge';
 import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { ExternalLink, Download } from 'lucide-react';
 import { App } from '@/hooks/useApps';
+import { useNavigate } from 'react-router-dom';
 
 interface AppHeroProps {
   app: App;
@@ -11,6 +13,8 @@ interface AppHeroProps {
 }
 
 export const AppHero: React.FC<AppHeroProps> = ({ app, isMobile = false }) => {
+  const navigate = useNavigate();
+
   if (isMobile) {
     return (
       <div className="flex items-start space-x-4 mb-6">
@@ -87,7 +91,7 @@ export const AppHero: React.FC<AppHeroProps> = ({ app, isMobile = false }) => {
             </a>
           </Button>
           <Button 
-            onClick={() => window.open(`/app-iframe/${app.id}`, '_blank')}
+            onClick={() => navigate(`/app-iframe/${app.id}`)}
             variant="outline" 
             size="lg" 
             className="px-8 py-4 rounded-full text-lg font-semibold hover:bg-gray-50 transition-colors"
