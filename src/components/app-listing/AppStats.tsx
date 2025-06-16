@@ -1,6 +1,6 @@
 
 import React from 'react';
-import { Eye, Heart, Bookmark, Calendar, MessageSquare } from 'lucide-react';
+import { Eye, Heart, Bookmark, Download, Star, MessageSquare } from 'lucide-react';
 import { App } from '@/hooks/useApps';
 
 interface AppStatsProps {
@@ -9,102 +9,87 @@ interface AppStatsProps {
 }
 
 export const AppStats: React.FC<AppStatsProps> = ({ app, isMobile = false }) => {
-  // Format the date to be more readable
-  const formatDate = (dateString: string) => {
-    const date = new Date(dateString);
-    return date.toLocaleDateString('en-US', { 
-      year: 'numeric', 
-      month: 'short', 
-      day: 'numeric' 
-    });
-  };
-
   const formatNumber = (num: number) => {
+    if (num >= 1000000) {
+      return `${(num / 1000000).toFixed(1)}M`;
+    }
     if (num >= 1000) {
-      return `${(num / 1000).toFixed(1)}k`;
+      return `${(num / 1000).toFixed(1)}K`;
     }
     return num.toString();
   };
 
+  const stats = [
+    {
+      icon: Eye,
+      value: formatNumber(app.view_count || 0),
+      label: 'Views',
+      color: 'text-blue-600',
+      bg: 'bg-blue-50'
+    },
+    {
+      icon: Heart,
+      value: formatNumber(app.like_count || 0),
+      label: 'Likes',
+      color: 'text-red-500',
+      bg: 'bg-red-50'
+    },
+    {
+      icon: Bookmark,
+      value: formatNumber(app.bookmark_count || 0),
+      label: 'Bookmarks',
+      color: 'text-yellow-600',
+      bg: 'bg-yellow-50'
+    },
+    {
+      icon: MessageSquare,
+      value: formatNumber(app.review_count || 0),
+      label: 'Reviews',
+      color: 'text-purple-600',
+      bg: 'bg-purple-50'
+    },
+    {
+      icon: Star,
+      value: '4.5',
+      label: 'Rating',
+      color: 'text-orange-500',
+      bg: 'bg-orange-50'
+    }
+  ];
+
   if (isMobile) {
     return (
-      <div className="grid grid-cols-2 gap-4 mb-6 px-4 py-3 bg-gray-50 rounded-2xl">
-        <div className="text-center">
-          <div className="flex items-center justify-center space-x-1 mb-1">
-            <Eye className="w-4 h-4 text-blue-600" />
-            <span className="text-lg font-bold text-gray-900">{formatNumber(app.view_count || 0)}</span>
-          </div>
-          <span className="text-xs text-gray-600">Views</span>
-        </div>
-        
-        <div className="text-center">
-          <div className="flex items-center justify-center space-x-1 mb-1">
-            <Heart className="w-4 h-4 text-red-500" />
-            <span className="text-lg font-bold text-gray-900">{formatNumber(app.like_count || 0)}</span>
-          </div>
-          <span className="text-xs text-gray-600">Likes</span>
-        </div>
-        
-        <div className="text-center">
-          <div className="flex items-center justify-center space-x-1 mb-1">
-            <Bookmark className="w-4 h-4 text-yellow-600" />
-            <span className="text-lg font-bold text-gray-900">{formatNumber(app.bookmark_count || 0)}</span>
-          </div>
-          <span className="text-xs text-gray-600">Bookmarks</span>
-        </div>
-        
-        <div className="text-center">
-          <div className="flex items-center justify-center space-x-1 mb-1">
-            <Calendar className="w-4 h-4 text-green-600" />
-            <span className="text-sm font-bold text-gray-900">{formatDate(app.created_at)}</span>
-          </div>
-          <span className="text-xs text-gray-600">Created</span>
-        </div>
+      <div className="grid grid-cols-3 gap-3 p-4 bg-white/80 backdrop-blur-sm rounded-2xl border border-gray-100 shadow-sm">
+        {stats.slice(0, 3).map((stat, index) => {
+          const Icon = stat.icon;
+          return (
+            <div key={index} className="text-center">
+              <div className={`inline-flex items-center justify-center w-10 h-10 ${stat.bg} rounded-xl mb-2`}>
+                <Icon className={`w-5 h-5 ${stat.color}`} />
+              </div>
+              <div className="text-lg font-bold text-gray-900">{stat.value}</div>
+              <div className="text-xs text-gray-600">{stat.label}</div>
+            </div>
+          );
+        })}
       </div>
     );
   }
 
   return (
-    <div className="grid grid-cols-5 gap-8 py-8 border-y border-gray-100">
-      <div className="text-center">
-        <div className="flex items-center justify-center space-x-2 mb-2">
-          <Eye className="w-6 h-6 text-blue-600" />
-          <span className="text-3xl font-bold text-gray-900">{formatNumber(app.view_count || 0)}</span>
-        </div>
-        <p className="text-sm text-gray-600 font-medium">Views</p>
-      </div>
-      
-      <div className="text-center">
-        <div className="flex items-center justify-center space-x-2 mb-2">
-          <Heart className="w-6 h-6 text-red-500" />
-          <span className="text-3xl font-bold text-gray-900">{formatNumber(app.like_count || 0)}</span>
-        </div>
-        <p className="text-sm text-gray-600 font-medium">Likes</p>
-      </div>
-      
-      <div className="text-center">
-        <div className="flex items-center justify-center space-x-2 mb-2">
-          <Bookmark className="w-6 h-6 text-yellow-600" />
-          <span className="text-3xl font-bold text-gray-900">{formatNumber(app.bookmark_count || 0)}</span>
-        </div>
-        <p className="text-sm text-gray-600 font-medium">Bookmarks</p>
-      </div>
-      
-      <div className="text-center">
-        <div className="flex items-center justify-center space-x-2 mb-2">
-          <MessageSquare className="w-6 h-6 text-purple-600" />
-          <span className="text-3xl font-bold text-gray-900">{formatNumber(app.review_count || 0)}</span>
-        </div>
-        <p className="text-sm text-gray-600 font-medium">Reviews</p>
-      </div>
-      
-      <div className="text-center">
-        <div className="flex items-center justify-center space-x-2 mb-2">
-          <Calendar className="w-6 h-6 text-green-600" />
-          <span className="text-lg font-bold text-gray-900">{formatDate(app.created_at)}</span>
-        </div>
-        <p className="text-sm text-gray-600 font-medium">Created</p>
-      </div>
+    <div className="grid grid-cols-5 gap-6 p-6 bg-white/80 backdrop-blur-sm rounded-2xl border border-gray-100 shadow-sm">
+      {stats.map((stat, index) => {
+        const Icon = stat.icon;
+        return (
+          <div key={index} className="text-center group">
+            <div className={`inline-flex items-center justify-center w-14 h-14 ${stat.bg} rounded-2xl mb-3 group-hover:scale-110 transition-transform duration-200`}>
+              <Icon className={`w-7 h-7 ${stat.color}`} />
+            </div>
+            <div className="text-2xl font-bold text-gray-900 mb-1">{stat.value}</div>
+            <div className="text-sm text-gray-600 font-medium">{stat.label}</div>
+          </div>
+        );
+      })}
     </div>
   );
 };

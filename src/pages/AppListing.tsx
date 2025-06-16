@@ -1,7 +1,7 @@
 
 import React, { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { ArrowLeft, ExternalLink, Play } from 'lucide-react';
+import { ArrowLeft, ExternalLink, Play, Download, Share2, Heart, Bookmark } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { useApps } from '@/hooks/useApps';
@@ -16,12 +16,14 @@ import { AppActions } from '@/components/app-listing/AppActions';
 import { ReviewForm } from '@/components/app-listing/ReviewForm';
 import { ReviewsList } from '@/components/app-listing/ReviewsList';
 import { ReviewsSummary } from '@/components/app-listing/ReviewsSummary';
+import { AppPreview } from '@/components/app-listing/AppPreview';
 import { findAppBySlug, generateSlug } from '@/utils/slugUtils';
 
 const AppListing = () => {
   const { slug } = useParams<{ slug: string }>();
   const { apps, isLoading, trackView } = useApps();
   const [showReviewForm, setShowReviewForm] = useState(false);
+  const [activeSection, setActiveSection] = useState('overview');
 
   const app = slug ? findAppBySlug(apps, slug) : null;
   
@@ -45,20 +47,26 @@ const AppListing = () => {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-blue-50/30">
+      <div className="min-h-screen bg-gradient-to-br from-gray-50 to-white">
         <div className="animate-pulse">
-          <div className="h-20 bg-gray-200 mb-6"></div>
-          <div className="max-w-7xl mx-auto px-6">
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
-              <div className="lg:col-span-2 space-y-8">
-                <div className="h-40 bg-gray-200 rounded-3xl mb-6"></div>
-                <div className="h-8 bg-gray-200 rounded mb-4"></div>
-                <div className="h-6 bg-gray-200 rounded mb-6"></div>
+          {/* Modern loading skeleton */}
+          <div className="h-16 bg-white border-b border-gray-100"></div>
+          <div className="max-w-6xl mx-auto px-4 py-8">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+              <div className="lg:col-span-8 space-y-6">
+                <div className="flex space-x-4">
+                  <div className="w-24 h-24 bg-gray-200 rounded-3xl"></div>
+                  <div className="flex-1 space-y-3">
+                    <div className="h-8 bg-gray-200 rounded-xl w-3/4"></div>
+                    <div className="h-4 bg-gray-200 rounded-lg w-1/2"></div>
+                    <div className="h-6 bg-gray-200 rounded-lg w-1/4"></div>
+                  </div>
+                </div>
+                <div className="h-96 bg-gray-200 rounded-3xl"></div>
               </div>
-              <div className="space-y-6">
+              <div className="lg:col-span-4 space-y-4">
                 <div className="h-32 bg-gray-200 rounded-2xl"></div>
                 <div className="h-24 bg-gray-200 rounded-2xl"></div>
-                <div className="h-20 bg-gray-200 rounded-2xl"></div>
               </div>
             </div>
           </div>
@@ -69,14 +77,14 @@ const AppListing = () => {
 
   if (!app) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-blue-50/30 flex items-center justify-center">
+      <div className="min-h-screen bg-gradient-to-br from-gray-50 to-white flex items-center justify-center">
         <div className="text-center max-w-md mx-auto px-6">
-          <div className="w-24 h-24 bg-gradient-to-br from-gray-100 to-gray-200 rounded-3xl flex items-center justify-center mx-auto mb-8 shadow-lg">
-            <ExternalLink className="w-12 h-12 text-gray-400" />
+          <div className="w-32 h-32 bg-gradient-to-br from-gray-100 to-gray-200 rounded-full flex items-center justify-center mx-auto mb-8 shadow-lg">
+            <ExternalLink className="w-16 h-16 text-gray-400" />
           </div>
-          <h1 className="text-3xl font-bold text-gray-900 mb-4">App Not Found</h1>
-          <p className="text-gray-600 mb-8 text-lg leading-relaxed">The app you're looking for doesn't exist or has been removed from the store.</p>
-          <Button asChild size="lg" className="px-8 py-3 rounded-full shadow-lg">
+          <h1 className="text-4xl font-bold text-gray-900 mb-4">App Not Found</h1>
+          <p className="text-gray-600 mb-8 text-lg leading-relaxed">The app you're looking for doesn't exist or has been removed.</p>
+          <Button asChild size="lg" className="px-8 py-3 rounded-full bg-black text-white hover:bg-gray-800 shadow-lg">
             <Link to="/">
               <ArrowLeft className="w-5 h-5 mr-2" />
               Back to Store
@@ -94,55 +102,121 @@ const AppListing = () => {
     setShowReviewForm(false);
   };
 
+  const sections = [
+    { id: 'overview', label: 'Overview' },
+    { id: 'reviews', label: 'Reviews' },
+    { id: 'details', label: 'Details' }
+  ];
+
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-blue-50/30">
-      {/* Enhanced Header */}
-      <div className="sticky top-0 z-50 bg-white/90 backdrop-blur-xl border-b border-gray-100/80 shadow-sm">
-        <div className="max-w-7xl mx-auto flex items-center justify-between px-6 py-4">
-          <Button asChild variant="ghost" size="icon" className="rounded-full hover:bg-gray-100 transition-colors">
+    <div className="min-h-screen bg-gradient-to-br from-gray-50 via-white to-blue-50/20">
+      {/* Modern Navigation Header */}
+      <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-xl border-b border-gray-100/50 shadow-sm">
+        <div className="max-w-6xl mx-auto flex items-center justify-between px-4 py-3">
+          <Button asChild variant="ghost" size="icon" className="rounded-full hover:bg-gray-100 transition-all duration-200">
             <Link to="/">
               <ArrowLeft className="w-5 h-5" />
             </Link>
           </Button>
+          
+          {/* Mobile app name in header */}
+          <div className="md:hidden">
+            <h1 className="font-semibold text-gray-900 truncate max-w-[200px]">{app.name}</h1>
+          </div>
+          
           <AppActions appId={app.id} appName={app.name} compact />
         </div>
-      </div>
+      </header>
 
-      <div className="max-w-7xl mx-auto px-6 pb-12">
-        {/* Desktop Layout */}
-        <div className="hidden md:block">
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 py-12">
-            {/* Left Column - Main Content */}
-            <div className="lg:col-span-2 space-y-10">
-              {/* App Hero Section */}
-              <AppHero app={app} />
-              
-              {/* App Stats */}
-              <AppStats app={app} />
-
-              {/* App Actions */}
-              <div className="flex justify-center">
-                <AppActions appId={app.id} appName={app.name} />
+      <div className="max-w-6xl mx-auto px-4 py-6 lg:py-12">
+        {/* Main Content Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          {/* Left Column - Main Content */}
+          <div className="lg:col-span-8 space-y-8">
+            {/* App Header Section */}
+            <div className="flex items-start space-x-4 lg:space-x-6">
+              <div className="relative flex-shrink-0">
+                <div className="w-20 h-20 lg:w-32 lg:h-32 rounded-3xl lg:rounded-4xl overflow-hidden shadow-xl bg-gradient-to-br from-blue-500 to-purple-600 ring-1 ring-black/5">
+                  {app.image_url ? (
+                    <img src={app.image_url} alt={app.name} className="w-full h-full object-cover" />
+                  ) : (
+                    <div className="w-full h-full flex items-center justify-center text-white">
+                      <ExternalLink className="w-8 h-8 lg:w-12 lg:h-12" />
+                    </div>
+                  )}
+                </div>
               </div>
+              
+              <div className="flex-1 min-w-0">
+                <h1 className="text-2xl lg:text-4xl font-bold text-gray-900 mb-2 lg:mb-3 leading-tight">{app.name}</h1>
+                <div className="flex items-center space-x-3 mb-3 lg:mb-4">
+                  <span className="text-blue-600 font-medium text-sm lg:text-base">{app.owner?.name}</span>
+                  <span className="w-1 h-1 bg-gray-300 rounded-full"></span>
+                  <span className="text-gray-500 text-sm lg:text-base">{app.category}</span>
+                </div>
+                
+                {/* Primary Action Button */}
+                <Button 
+                  onClick={() => window.location.href = `/app-iframe/${appSlug}`}
+                  size="lg" 
+                  className="w-full lg:w-auto px-8 py-3 bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 rounded-2xl text-base font-semibold shadow-lg hover:shadow-xl transition-all duration-200"
+                >
+                  <Play className="w-5 h-5 mr-2" />
+                  Launch App
+                </Button>
+              </div>
+            </div>
 
-              {/* About Section */}
-              <Card className="shadow-lg border-0 bg-white/80 backdrop-blur-sm">
-                <CardContent className="p-10">
-                  <h3 className="text-3xl font-bold text-gray-900 mb-6">About this app</h3>
-                  <p className="text-gray-700 leading-relaxed text-lg">{app.description}</p>
-                </CardContent>
-              </Card>
+            {/* App Stats */}
+            <AppStats app={app} />
 
-              {/* Reviews Section */}
+            {/* Navigation Tabs */}
+            <div className="flex space-x-1 bg-gray-100 rounded-2xl p-1">
+              {sections.map((section) => (
+                <button
+                  key={section.id}
+                  onClick={() => setActiveSection(section.id)}
+                  className={`flex-1 px-4 py-2 rounded-xl font-medium text-sm transition-all duration-200 ${
+                    activeSection === section.id
+                      ? 'bg-white text-gray-900 shadow-sm'
+                      : 'text-gray-600 hover:text-gray-900'
+                  }`}
+                >
+                  {section.label}
+                </button>
+              ))}
+            </div>
+
+            {/* Dynamic Content Based on Active Section */}
+            {activeSection === 'overview' && (
               <div className="space-y-8">
+                {/* App Preview */}
+                <Card className="overflow-hidden border-0 bg-white/80 backdrop-blur-sm shadow-lg">
+                  <CardContent className="p-0">
+                    <AppPreview app={app} />
+                  </CardContent>
+                </Card>
+
+                {/* About Section */}
+                <Card className="border-0 bg-white/80 backdrop-blur-sm shadow-lg">
+                  <CardContent className="p-6 lg:p-8">
+                    <h3 className="text-xl lg:text-2xl font-bold text-gray-900 mb-4">About this app</h3>
+                    <p className="text-gray-700 leading-relaxed text-base lg:text-lg">{app.description}</p>
+                  </CardContent>
+                </Card>
+              </div>
+            )}
+
+            {activeSection === 'reviews' && (
+              <div className="space-y-6">
                 <div className="flex items-center justify-between">
-                  <h3 className="text-3xl font-bold text-gray-900">Reviews</h3>
+                  <h3 className="text-2xl font-bold text-gray-900">Reviews & Ratings</h3>
                   {!userReview && (
                     <Button
                       onClick={() => setShowReviewForm(!showReviewForm)}
-                      className="bg-blue-600 hover:bg-blue-700"
+                      className="bg-blue-600 hover:bg-blue-700 rounded-xl"
                     >
-                      Write a Review
+                      Write Review
                     </Button>
                   )}
                 </div>
@@ -164,107 +238,49 @@ const AppListing = () => {
                   />
                 )}
               </div>
-            </div>
+            )}
 
-            {/* Right Column - Enhanced Sidebar */}
-            <div className="space-y-8">
-              <div className="sticky top-32 space-y-6">
-                <AppInfoCard app={app} />
-                <ReviewsSummary 
-                  averageRating={averageRating}
-                  totalReviews={totalReviews}
-                  reviews={reviews}
-                />
+            {activeSection === 'details' && (
+              <div className="space-y-6">
                 <TechnologiesCard app={app} />
                 <DeveloperCard app={app} />
                 <DataSafetyCard />
               </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Mobile Layout */}
-        <div className="md:hidden">
-          {/* App Hero Section */}
-          <div className="py-6">
-            <AppHero app={app} isMobile />
-            <AppStats app={app} isMobile />
-
-            {/* App Actions Mobile */}
-            <div className="flex justify-center mb-6">
-              <AppActions appId={app.id} appName={app.name} />
-            </div>
-
-            {/* Launch App Button */}
-            <Button 
-              onClick={() => window.location.href = `/app-iframe/${appSlug}`}
-              size="lg" 
-              className="w-full h-12 bg-blue-600 hover:bg-blue-700 rounded-full text-base font-semibold shadow-lg mb-6"
-            >
-              <Play className="w-5 h-5 mr-2" />
-              Launch App
-            </Button>
-          </div>
-
-          {/* About Section */}
-          <div className="mb-6">
-            <AppInfoCard app={app} showDescription />
-          </div>
-
-          {/* Reviews Summary */}
-          <div className="mb-6">
-            <ReviewsSummary 
-              averageRating={averageRating}
-              totalReviews={totalReviews}
-              reviews={reviews}
-            />
-          </div>
-
-          {/* Reviews Section */}
-          <div className="mb-6 space-y-6">
-            <div className="flex items-center justify-between">
-              <h3 className="text-2xl font-bold text-gray-900">Reviews</h3>
-              {!userReview && (
-                <Button
-                  onClick={() => setShowReviewForm(!showReviewForm)}
-                  size="sm"
-                  className="bg-blue-600 hover:bg-blue-700"
-                >
-                  Write Review
-                </Button>
-              )}
-            </div>
-
-            {showReviewForm && (
-              <ReviewForm
-                onSubmit={handleReviewSubmit}
-                isSubmitting={isSubmitting}
-                existingReview={userReview}
-              />
             )}
+          </div>
 
-            {!reviewsLoading && (
-              <ReviewsList
+          {/* Right Column - Sidebar */}
+          <div className="lg:col-span-4">
+            <div className="sticky top-24 space-y-6">
+              <ReviewsSummary 
+                averageRating={averageRating}
+                totalReviews={totalReviews}
                 reviews={reviews}
-                userReview={userReview}
-                onDeleteReview={deleteReview}
-                isDeleting={isSubmitting}
               />
-            )}
+              <AppInfoCard app={app} />
+              
+              {/* Quick Actions Card */}
+              <Card className="border-0 bg-white/80 backdrop-blur-sm shadow-lg">
+                <CardContent className="p-6">
+                  <h3 className="font-semibold text-gray-900 mb-4">Quick Actions</h3>
+                  <div className="space-y-3">
+                    <Button variant="outline" className="w-full justify-start rounded-xl">
+                      <Download className="w-4 h-4 mr-2" />
+                      Install App
+                    </Button>
+                    <Button variant="outline" className="w-full justify-start rounded-xl">
+                      <Share2 className="w-4 h-4 mr-2" />
+                      Share App
+                    </Button>
+                    <Button variant="outline" className="w-full justify-start rounded-xl">
+                      <ExternalLink className="w-4 h-4 mr-2" />
+                      View Source
+                    </Button>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
           </div>
-
-          {/* Technologies Section */}
-          <div className="mb-6">
-            <TechnologiesCard app={app} />
-          </div>
-
-          {/* Developer Section */}
-          <div className="mb-6">
-            <DeveloperCard app={app} />
-          </div>
-
-          {/* Data Safety Section */}
-          <DataSafetyCard />
         </div>
       </div>
     </div>

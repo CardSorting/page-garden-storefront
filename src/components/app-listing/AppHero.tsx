@@ -3,7 +3,7 @@ import React from 'react';
 import { Badge } from '@/components/ui/badge';
 import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
-import { ExternalLink, Play } from 'lucide-react';
+import { ExternalLink, Play, Star } from 'lucide-react';
 import { App } from '@/hooks/useApps';
 import { useNavigate } from 'react-router-dom';
 import { generateSlug } from '@/utils/slugUtils';
@@ -11,40 +11,60 @@ import { generateSlug } from '@/utils/slugUtils';
 interface AppHeroProps {
   app: App;
   isMobile?: boolean;
+  showActions?: boolean;
 }
 
-export const AppHero: React.FC<AppHeroProps> = ({ app, isMobile = false }) => {
+export const AppHero: React.FC<AppHeroProps> = ({ app, isMobile = false, showActions = true }) => {
   const navigate = useNavigate();
   const appSlug = generateSlug(app.name);
 
   if (isMobile) {
     return (
-      <div className="flex items-start space-x-4 mb-6">
-        <div className="relative flex-shrink-0">
-          <div className="w-20 h-20 rounded-2xl overflow-hidden shadow-lg bg-gradient-to-br from-blue-500 to-purple-600">
-            {app.image_url ? (
-              <img src={app.image_url} alt={app.name} className="w-full h-full object-cover" />
-            ) : (
-              <div className="w-full h-full flex items-center justify-center text-white">
-                <ExternalLink className="w-8 h-8" />
+      <div className="space-y-4">
+        <div className="flex items-start space-x-4">
+          <div className="relative flex-shrink-0">
+            <div className="w-20 h-20 rounded-2xl overflow-hidden shadow-lg bg-gradient-to-br from-blue-500 to-purple-600">
+              {app.image_url ? (
+                <img src={app.image_url} alt={app.name} className="w-full h-full object-cover" />
+              ) : (
+                <div className="w-full h-full flex items-center justify-center text-white">
+                  <ExternalLink className="w-8 h-8" />
+                </div>
+              )}
+            </div>
+          </div>
+          
+          <div className="flex-1 min-w-0">
+            <h1 className="text-2xl font-bold text-gray-900 mb-1 line-clamp-2">{app.name}</h1>
+            <div className="flex items-center space-x-2 mb-2">
+              <Avatar className="w-5 h-5">
+                <AvatarImage src={app.owner?.avatar} />
+                <AvatarFallback className="text-xs">{app.owner?.name?.[0]}</AvatarFallback>
+              </Avatar>
+              <span className="text-sm text-blue-600 font-medium">{app.owner?.name}</span>
+            </div>
+            <div className="flex items-center space-x-2">
+              <Badge variant="secondary" className="text-xs px-2 py-1 bg-blue-50 text-blue-700 border-blue-200">
+                {app.category}
+              </Badge>
+              <div className="flex items-center space-x-1">
+                <Star className="w-4 h-4 text-yellow-400 fill-current" />
+                <span className="text-sm font-medium text-gray-700">4.5</span>
               </div>
-            )}
+            </div>
           </div>
         </div>
         
-        <div className="flex-1 min-w-0">
-          <h1 className="text-2xl font-bold text-gray-900 mb-1 line-clamp-2">{app.name}</h1>
-          <div className="flex items-center space-x-2 mb-2">
-            <Avatar className="w-5 h-5">
-              <AvatarImage src={app.owner?.avatar} />
-              <AvatarFallback className="text-xs">{app.owner?.name?.[0]}</AvatarFallback>
-            </Avatar>
-            <span className="text-sm text-blue-600 font-medium">{app.owner?.name}</span>
-          </div>
-          <Badge variant="secondary" className="text-xs px-2 py-1">
-            {app.category}
-          </Badge>
-        </div>
+        {showActions && (
+          <Button 
+            onClick={() => navigate(`/app-iframe/${appSlug}`)}
+            size="lg" 
+            className="w-full h-12 bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 rounded-2xl text-base font-semibold shadow-lg hover:shadow-xl transition-all duration-200"
+          >
+            <Play className="w-5 h-5 mr-2" />
+            Launch App
+          </Button>
+        )}
       </div>
     );
   }
@@ -61,40 +81,54 @@ export const AppHero: React.FC<AppHeroProps> = ({ app, isMobile = false }) => {
             </div>
           )}
         </div>
+        
+        {/* App category badge */}
+        <Badge className="absolute -bottom-2 left-1/2 transform -translate-x-1/2 bg-white text-gray-900 shadow-lg border border-gray-200">
+          {app.category}
+        </Badge>
       </div>
       
       <div className="flex-1 min-w-0">
         <h1 className="text-5xl font-bold text-gray-900 mb-4 leading-tight">{app.name}</h1>
+        
         <div className="flex items-center space-x-4 mb-6">
-          <Avatar className="w-10 h-10 ring-2 ring-white shadow-lg">
+          <Avatar className="w-12 h-12 ring-2 ring-white shadow-lg">
             <AvatarImage src={app.owner?.avatar} />
-            <AvatarFallback className="text-sm font-semibold">{app.owner?.name?.[0]}</AvatarFallback>
+            <AvatarFallback className="text-lg font-semibold">{app.owner?.name?.[0]}</AvatarFallback>
           </Avatar>
           <div>
             <span className="text-xl text-blue-600 font-semibold">{app.owner?.name}</span>
             <p className="text-sm text-gray-500">Developer</p>
           </div>
+          <div className="flex items-center space-x-1">
+            <Star className="w-5 h-5 text-yellow-400 fill-current" />
+            <span className="text-lg font-semibold text-gray-900">4.5</span>
+            <span className="text-gray-500">(128 reviews)</span>
+          </div>
         </div>
         
-        <div className="flex items-center space-x-4 mb-8">
-          <Badge variant="secondary" className="text-sm px-4 py-2 bg-blue-50 border-blue-200 text-blue-700 font-medium">
-            {app.category}
-          </Badge>
-          <Badge variant="outline" className="text-sm px-4 py-2 bg-green-50 border-green-200 text-green-700 font-medium">
-            Free
-          </Badge>
-        </div>
+        <p className="text-gray-600 text-lg leading-relaxed mb-8 line-clamp-3">{app.description}</p>
         
-        <div className="flex items-center space-x-4">
-          <Button 
-            onClick={() => navigate(`/app-iframe/${appSlug}`)}
-            size="lg" 
-            className="px-10 py-4 bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 rounded-full text-lg font-semibold shadow-xl hover:shadow-2xl transition-all duration-200"
-          >
-            <Play className="w-5 h-5 mr-2" />
-            Launch App
-          </Button>
-        </div>
+        {showActions && (
+          <div className="flex items-center space-x-4">
+            <Button 
+              onClick={() => navigate(`/app-iframe/${appSlug}`)}
+              size="lg" 
+              className="px-10 py-4 bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 rounded-2xl text-lg font-semibold shadow-xl hover:shadow-2xl transition-all duration-200"
+            >
+              <Play className="w-5 h-5 mr-2" />
+              Launch App
+            </Button>
+            
+            <Button 
+              variant="outline"
+              size="lg" 
+              className="px-8 py-4 rounded-2xl border-2 hover:bg-gray-50 transition-all duration-200"
+            >
+              View Source
+            </Button>
+          </div>
+        )}
       </div>
     </div>
   );
