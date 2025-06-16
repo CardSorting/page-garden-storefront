@@ -5,7 +5,6 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { useApps } from '@/hooks/useApps';
 import { AppHero } from '@/components/app-listing/AppHero';
-import { AppStats } from '@/components/app-listing/AppStats';
 import { AppInfoCard } from '@/components/app-listing/AppInfoCard';
 import { TechnologiesCard } from '@/components/app-listing/TechnologiesCard';
 import { DeveloperCard } from '@/components/app-listing/DeveloperCard';
@@ -93,9 +92,6 @@ const AppListing = () => {
             <div className="lg:col-span-2 space-y-10">
               {/* App Hero Section */}
               <AppHero app={app} />
-              
-              {/* Rating and Stats */}
-              <AppStats app={app} />
 
               {/* About Section */}
               <Card className="shadow-lg border-0 bg-white/80 backdrop-blur-sm">
@@ -123,13 +119,12 @@ const AppListing = () => {
           {/* App Hero Section */}
           <div className="py-6">
             <AppHero app={app} isMobile />
-            <AppStats app={app} isMobile />
 
             {/* Launch App Button */}
             <Button 
               onClick={() => window.location.href = `/app-iframe/${appSlug}`}
               size="lg" 
-              className="w-full h-12 bg-blue-600 hover:bg-blue-700 rounded-full text-base font-semibold shadow-lg"
+              className="w-full h-12 bg-blue-600 hover:bg-blue-700 rounded-full text-base font-semibold shadow-lg mb-6"
             >
               <Play className="w-5 h-5 mr-2" />
               Launch App
