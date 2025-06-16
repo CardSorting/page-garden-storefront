@@ -9,14 +9,12 @@ import { toast } from "@/hooks/use-toast";
 import { useAuth } from '@/contexts/AuthContext';
 import { useApps } from '@/hooks/useApps';
 import { Link } from 'react-router-dom';
-import AppSubmissionDialog from '@/components/AppSubmissionDialog';
 
 const Index = () => {
   const { user, signOut } = useAuth();
-  const { apps, isLoading, createApp, isCreating } = useApps();
+  const { apps, isLoading } = useApps();
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('All');
-  const [showSubmissionDialog, setShowSubmissionDialog] = useState(false);
 
   const categories = ['All', 'Portfolio', 'Productivity', 'Utility', 'Game', 'Education'];
 
@@ -26,22 +24,6 @@ const Index = () => {
     const matchesCategory = selectedCategory === 'All' || app.category === selectedCategory;
     return matchesSearch && matchesCategory;
   });
-
-  const handleAppSubmission = (appData: any) => {
-    createApp({
-      name: appData.name,
-      description: appData.description,
-      category: appData.category,
-      github_url: appData.github_url,
-      demo_url: appData.demo_url,
-      technologies: appData.technologies,
-      stars: 0,
-      forks: 0,
-      image_url: null
-    });
-
-    setShowSubmissionDialog(false);
-  };
 
   const handleSignOut = async () => {
     await signOut();
@@ -80,12 +62,11 @@ const Index = () => {
                     <div className="w-2 h-2 bg-green-500 rounded-full"></div>
                     <span>Welcome, {user.email}</span>
                   </div>
-                  <Button 
-                    onClick={() => setShowSubmissionDialog(true)}
-                    className="bg-blue-600 hover:bg-blue-700 text-white"
-                  >
-                    <Plus className="w-4 h-4 mr-2" />
-                    Submit App
+                  <Button asChild className="bg-blue-600 hover:bg-blue-700 text-white">
+                    <Link to="/submit-app">
+                      <Plus className="w-4 h-4 mr-2" />
+                      Submit App
+                    </Link>
                   </Button>
                   <Button variant="outline" onClick={handleSignOut}>
                     <LogOut className="w-4 h-4 mr-2" />
@@ -236,13 +217,6 @@ const Index = () => {
           </div>
         )}
       </div>
-
-      <AppSubmissionDialog
-        open={showSubmissionDialog}
-        onOpenChange={setShowSubmissionDialog}
-        onSubmit={handleAppSubmission}
-        isSubmitting={isCreating}
-      />
     </div>
   );
 };
