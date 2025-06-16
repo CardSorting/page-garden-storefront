@@ -10,11 +10,18 @@ interface AppPreviewProps {
 }
 
 export const AppPreview: React.FC<AppPreviewProps> = ({ app, isMobile = false }) => {
+  const iframeUrl = `/app-iframe/${app.id}`;
+
   if (isMobile) {
     return (
       <div className="aspect-video bg-gradient-to-br from-gray-100 to-gray-200 rounded-2xl overflow-hidden shadow-md">
-        {app.image_url ? (
-          <img src={app.image_url} alt={`${app.name} preview`} className="w-full h-full object-cover" />
+        {app.demo_url ? (
+          <iframe
+            src={iframeUrl}
+            className="w-full h-full border-0"
+            title={`${app.name} preview`}
+            sandbox="allow-scripts allow-same-origin allow-forms"
+          />
         ) : (
           <div className="w-full h-full flex items-center justify-center text-gray-400">
             <ExternalLink className="w-12 h-12" />
@@ -45,16 +52,21 @@ export const AppPreview: React.FC<AppPreviewProps> = ({ app, isMobile = false })
       {/* Enhanced Preview Container */}
       <div className="relative">
         <div className="aspect-video bg-gradient-to-br from-gray-50 to-gray-100 rounded-3xl overflow-hidden shadow-2xl border border-gray-200/50 ring-1 ring-black/5">
-          {app.image_url ? (
-            <img src={app.image_url} alt={`${app.name} preview`} className="w-full h-full object-cover" />
+          {app.demo_url ? (
+            <iframe
+              src={iframeUrl}
+              className="w-full h-full border-0"
+              title={`${app.name} preview`}
+              sandbox="allow-scripts allow-same-origin allow-forms"
+            />
           ) : (
             <div className="w-full h-full flex items-center justify-center">
               <div className="text-center">
                 <ExternalLink className="w-20 h-20 text-gray-300 mx-auto mb-4" />
                 <p className="text-gray-500 font-medium">Preview not available</p>
                 <Button asChild variant="outline" className="mt-4">
-                  <a href={app.demo_url || app.github_url} target="_blank" rel="noopener noreferrer">
-                    View Live Demo
+                  <a href={app.github_url} target="_blank" rel="noopener noreferrer">
+                    View on GitHub
                   </a>
                 </Button>
               </div>
@@ -68,7 +80,7 @@ export const AppPreview: React.FC<AppPreviewProps> = ({ app, isMobile = false })
           size="icon" 
           className="absolute top-4 right-4 rounded-full bg-white/90 hover:bg-white text-gray-700 hover:text-gray-900 shadow-lg"
         >
-          <a href={app.demo_url || app.github_url} target="_blank" rel="noopener noreferrer">
+          <a href={iframeUrl} target="_blank" rel="noopener noreferrer">
             <ExternalLink className="w-4 h-4" />
           </a>
         </Button>
