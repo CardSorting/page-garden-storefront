@@ -4,7 +4,7 @@ import { Star, Users, Calendar, ExternalLink } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { App } from '@/hooks/useApps';
 
 interface AppCardProps {
@@ -12,8 +12,21 @@ interface AppCardProps {
 }
 
 const AppCard: React.FC<AppCardProps> = ({ app }) => {
+  const navigate = useNavigate();
+
+  const handleCardClick = (e: React.MouseEvent) => {
+    // Don't trigger navigation if clicking on the button
+    if ((e.target as HTMLElement).closest('button, a')) {
+      return;
+    }
+    navigate(`/app/${app.id}`);
+  };
+
   return (
-    <Card className="group hover:shadow-lg transition-all duration-300 hover:-translate-y-1 border-0 shadow-md">
+    <Card 
+      className="group hover:shadow-lg transition-all duration-300 hover:-translate-y-1 border-0 shadow-md cursor-pointer"
+      onClick={handleCardClick}
+    >
       <div className="aspect-video bg-gradient-to-br from-gray-100 to-gray-200 rounded-t-lg overflow-hidden">
         {app.image_url ? (
           <img src={app.image_url} alt={app.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
