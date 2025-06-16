@@ -104,7 +104,7 @@ const AppListing = () => {
             </div>
 
             <div className="mb-6">
-              <h3 className="text-lg font-semibold mb-3">Features & Highlights</h3>
+              <h3 className="text-lg font-semibold mb-3">Technologies Used</h3>
               <div className="flex flex-wrap gap-2">
                 {app.technologies.map(tech => (
                   <Badge key={tech} variant="outline">
@@ -115,7 +115,7 @@ const AppListing = () => {
             </div>
 
             <Button asChild size="lg" className="w-full bg-blue-600 hover:bg-blue-700">
-              <a href={app.demo_url} target="_blank" rel="noopener noreferrer">
+              <a href={app.demo_url || app.github_url} target="_blank" rel="noopener noreferrer">
                 <ExternalLink className="w-5 h-5 mr-2" />
                 Launch App
               </a>
