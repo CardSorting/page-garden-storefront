@@ -1,4 +1,3 @@
-
 import React, { useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { ArrowLeft, ExternalLink, Share, Heart, Play } from 'lucide-react';
@@ -12,6 +11,7 @@ import { TechnologiesCard } from '@/components/app-listing/TechnologiesCard';
 import { DeveloperCard } from '@/components/app-listing/DeveloperCard';
 import { DataSafetyCard } from '@/components/app-listing/DataSafetyCard';
 import { findAppBySlug, generateSlug } from '@/utils/slugUtils';
+import { AppActions } from '@/components/app-listing/AppActions';
 
 const AppListing = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -82,14 +82,7 @@ const AppListing = () => {
               <ArrowLeft className="w-5 h-5" />
             </Link>
           </Button>
-          <div className="flex items-center space-x-3">
-            <Button variant="ghost" size="icon" className="rounded-full hover:bg-gray-100 transition-colors">
-              <Share className="w-5 h-5" />
-            </Button>
-            <Button variant="ghost" size="icon" className="rounded-full hover:bg-gray-100 transition-colors">
-              <Heart className="w-5 h-5" />
-            </Button>
-          </div>
+          <AppActions appId={app.id} appName={app.name} compact />
         </div>
       </div>
 
@@ -104,6 +97,11 @@ const AppListing = () => {
               
               {/* App Stats */}
               <AppStats app={app} />
+
+              {/* App Actions */}
+              <div className="flex justify-center">
+                <AppActions appId={app.id} appName={app.name} />
+              </div>
 
               {/* About Section */}
               <Card className="shadow-lg border-0 bg-white/80 backdrop-blur-sm">
@@ -132,6 +130,11 @@ const AppListing = () => {
           <div className="py-6">
             <AppHero app={app} isMobile />
             <AppStats app={app} isMobile />
+
+            {/* App Actions Mobile */}
+            <div className="flex justify-center mb-6">
+              <AppActions appId={app.id} appName={app.name} />
+            </div>
 
             {/* Launch App Button */}
             <Button 
