@@ -1,10 +1,11 @@
 
 import React from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { ArrowLeft, ExternalLink, Star, Users, Calendar } from 'lucide-react';
+import { ArrowLeft, ExternalLink, Star, Download, Share, Heart, Shield, Info, ChevronRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
+import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
 import { useApps } from '@/hooks/useApps';
 
 const AppListing = () => {
@@ -15,12 +16,15 @@ const AppListing = () => {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100 flex items-center justify-center">
-        <div className="text-center">
-          <div className="w-16 h-16 bg-gray-200 rounded-full flex items-center justify-center mx-auto mb-4 animate-pulse">
-            <ExternalLink className="w-8 h-8 text-gray-400" />
+      <div className="min-h-screen bg-gradient-to-b from-slate-50 to-white">
+        <div className="animate-pulse">
+          <div className="h-16 bg-gray-200 mb-4"></div>
+          <div className="max-w-md mx-auto px-4">
+            <div className="h-32 bg-gray-200 rounded-2xl mb-4"></div>
+            <div className="h-6 bg-gray-200 rounded mb-2"></div>
+            <div className="h-4 bg-gray-200 rounded mb-4"></div>
+            <div className="h-12 bg-gray-200 rounded-full"></div>
           </div>
-          <p className="text-gray-600">Loading app...</p>
         </div>
       </div>
     );
@@ -28,11 +32,14 @@ const AppListing = () => {
 
   if (!app) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100 flex items-center justify-center">
-        <div className="text-center">
-          <h1 className="text-2xl font-bold text-gray-900 mb-2">App Not Found</h1>
-          <p className="text-gray-600 mb-4">The app you're looking for doesn't exist.</p>
-          <Button asChild>
+      <div className="min-h-screen bg-gradient-to-b from-slate-50 to-white flex items-center justify-center">
+        <div className="text-center max-w-sm mx-auto px-4">
+          <div className="w-20 h-20 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-6">
+            <ExternalLink className="w-10 h-10 text-gray-400" />
+          </div>
+          <h1 className="text-2xl font-bold text-gray-900 mb-3">App Not Found</h1>
+          <p className="text-gray-600 mb-6">The app you're looking for doesn't exist or has been removed.</p>
+          <Button asChild className="w-full">
             <Link to="/">
               <ArrowLeft className="w-4 h-4 mr-2" />
               Back to Store
@@ -43,83 +50,179 @@ const AppListing = () => {
     );
   }
 
+  const rating = (app.stars / 20).toFixed(1); // Convert to 5-star rating
+  const downloads = `${app.forks * 1000}+`;
+
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <Button asChild variant="ghost" className="mb-6">
-          <Link to="/">
-            <ArrowLeft className="w-4 h-4 mr-2" />
-            Back to Store
-          </Link>
-        </Button>
-
-        <Card className="shadow-lg">
-          <div className="aspect-video bg-gradient-to-br from-gray-100 to-gray-200 rounded-t-lg overflow-hidden">
-            {app.image_url ? (
-              <img src={app.image_url} alt={app.name} className="w-full h-full object-cover" />
-            ) : (
-              <div className="w-full h-full flex items-center justify-center text-gray-400">
-                <ExternalLink className="w-16 h-16" />
-              </div>
-            )}
+    <div className="min-h-screen bg-gradient-to-b from-slate-50 to-white">
+      {/* Header */}
+      <div className="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-gray-100">
+        <div className="flex items-center justify-between px-4 py-3">
+          <Button asChild variant="ghost" size="icon" className="rounded-full">
+            <Link to="/">
+              <ArrowLeft className="w-5 h-5" />
+            </Link>
+          </Button>
+          <div className="flex items-center space-x-2">
+            <Button variant="ghost" size="icon" className="rounded-full">
+              <Share className="w-5 h-5" />
+            </Button>
+            <Button variant="ghost" size="icon" className="rounded-full">
+              <Heart className="w-5 h-5" />
+            </Button>
           </div>
+        </div>
+      </div>
 
-          <CardHeader>
-            <div className="flex items-start justify-between">
-              <div>
-                <CardTitle className="text-3xl mb-2">{app.name}</CardTitle>
-                <Badge variant="secondary" className="mb-4">
-                  {app.category}
-                </Badge>
+      <div className="max-w-md mx-auto px-4 pb-6">
+        {/* App Hero Section */}
+        <div className="py-6">
+          <div className="flex items-start space-x-4 mb-6">
+            <div className="relative">
+              <div className="w-20 h-20 rounded-2xl overflow-hidden shadow-lg bg-gradient-to-br from-blue-500 to-purple-600">
+                {app.image_url ? (
+                  <img src={app.image_url} alt={app.name} className="w-full h-full object-cover" />
+                ) : (
+                  <div className="w-full h-full flex items-center justify-center text-white">
+                    <ExternalLink className="w-8 h-8" />
+                  </div>
+                )}
               </div>
             </div>
             
-            <CardDescription className="text-base leading-relaxed">
-              {app.description}
-            </CardDescription>
+            <div className="flex-1 min-w-0">
+              <h1 className="text-2xl font-bold text-gray-900 mb-1 line-clamp-2">{app.name}</h1>
+              <div className="flex items-center space-x-2 mb-2">
+                <Avatar className="w-5 h-5">
+                  <AvatarImage src={app.owner?.avatar} />
+                  <AvatarFallback className="text-xs">{app.owner?.name?.[0]}</AvatarFallback>
+                </Avatar>
+                <span className="text-sm text-blue-600 font-medium">{app.owner?.name}</span>
+              </div>
+              <Badge variant="secondary" className="text-xs px-2 py-1">
+                {app.category}
+              </Badge>
+            </div>
+          </div>
 
-            <div className="flex items-center space-x-6 text-sm text-gray-600 pt-4">
-              <div className="flex items-center space-x-2">
-                <Star className="w-5 h-5 text-yellow-400 fill-current" />
-                <span>{app.stars} stars</span>
+          {/* Rating and Stats */}
+          <div className="flex items-center justify-between mb-6 px-4 py-3 bg-gray-50 rounded-2xl">
+            <div className="text-center">
+              <div className="flex items-center justify-center space-x-1 mb-1">
+                <Star className="w-4 h-4 text-yellow-400 fill-current" />
+                <span className="text-lg font-bold text-gray-900">{rating}</span>
               </div>
-              <div className="flex items-center space-x-2">
-                <Users className="w-5 h-5" />
-                <span>{app.forks} forks</span>
+              <span className="text-xs text-gray-600">{app.stars} reviews</span>
+            </div>
+            <div className="w-px h-8 bg-gray-200"></div>
+            <div className="text-center">
+              <div className="flex items-center justify-center mb-1">
+                <Download className="w-4 h-4 text-gray-600 mr-1" />
+                <span className="text-lg font-bold text-gray-900">{downloads}</span>
               </div>
-              <div className="flex items-center space-x-2">
-                <Calendar className="w-5 h-5" />
-                <span>Created {new Date(app.created_at).toLocaleDateString()}</span>
+              <span className="text-xs text-gray-600">Downloads</span>
+            </div>
+            <div className="w-px h-8 bg-gray-200"></div>
+            <div className="text-center">
+              <div className="flex items-center justify-center mb-1">
+                <span className="text-lg font-bold text-gray-900">4+</span>
+              </div>
+              <span className="text-xs text-gray-600">Age rating</span>
+            </div>
+          </div>
+
+          {/* Install Button */}
+          <Button asChild size="lg" className="w-full h-12 bg-blue-600 hover:bg-blue-700 rounded-full text-base font-semibold shadow-lg">
+            <a href={app.demo_url || app.github_url} target="_blank" rel="noopener noreferrer">
+              Install
+            </a>
+          </Button>
+        </div>
+
+        {/* Screenshots/Preview Section */}
+        <div className="mb-8">
+          <div className="aspect-video bg-gradient-to-br from-gray-100 to-gray-200 rounded-2xl overflow-hidden shadow-md">
+            {app.image_url ? (
+              <img src={app.image_url} alt={`${app.name} preview`} className="w-full h-full object-cover" />
+            ) : (
+              <div className="w-full h-full flex items-center justify-center text-gray-400">
+                <ExternalLink className="w-12 h-12" />
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* About Section */}
+        <Card className="mb-6 shadow-sm border-0 bg-white">
+          <CardContent className="p-6">
+            <h3 className="text-lg font-semibold text-gray-900 mb-3">About this app</h3>
+            <p className="text-gray-700 leading-relaxed mb-4">{app.description}</p>
+            
+            {/* App Info */}
+            <div className="space-y-3">
+              <div className="flex items-center justify-between">
+                <span className="text-sm text-gray-600">Updated</span>
+                <span className="text-sm text-gray-900">{new Date(app.created_at).toLocaleDateString()}</span>
+              </div>
+              <div className="flex items-center justify-between">
+                <span className="text-sm text-gray-600">Version</span>
+                <span className="text-sm text-gray-900">1.0.0</span>
+              </div>
+              <div className="flex items-center justify-between">
+                <span className="text-sm text-gray-600">Size</span>
+                <span className="text-sm text-gray-900">2.4 MB</span>
               </div>
             </div>
-          </CardHeader>
+          </CardContent>
+        </Card>
 
-          <CardContent>
-            <div className="flex items-center space-x-3 mb-6">
-              <img src={app.owner?.avatar} alt={app.owner?.name} className="w-8 h-8 rounded-full" />
-              <div>
-                <p className="font-medium text-gray-900">{app.owner?.name}</p>
-                <p className="text-sm text-gray-500">Developer</p>
-              </div>
+        {/* Technologies Section */}
+        <Card className="mb-6 shadow-sm border-0 bg-white">
+          <CardContent className="p-6">
+            <h3 className="text-lg font-semibold text-gray-900 mb-4">Built with</h3>
+            <div className="flex flex-wrap gap-2">
+              {app.technologies.map(tech => (
+                <Badge key={tech} variant="outline" className="px-3 py-1 text-sm bg-blue-50 border-blue-200 text-blue-700">
+                  {tech}
+                </Badge>
+              ))}
             </div>
+          </CardContent>
+        </Card>
 
-            <div className="mb-6">
-              <h3 className="text-lg font-semibold mb-3">Technologies Used</h3>
-              <div className="flex flex-wrap gap-2">
-                {app.technologies.map(tech => (
-                  <Badge key={tech} variant="outline">
-                    {tech}
-                  </Badge>
-                ))}
+        {/* Developer Section */}
+        <Card className="mb-6 shadow-sm border-0 bg-white">
+          <CardContent className="p-6">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center space-x-3">
+                <Avatar className="w-10 h-10">
+                  <AvatarImage src={app.owner?.avatar} />
+                  <AvatarFallback>{app.owner?.name?.[0]}</AvatarFallback>
+                </Avatar>
+                <div>
+                  <h4 className="font-semibold text-gray-900">{app.owner?.name}</h4>
+                  <p className="text-sm text-gray-600">Developer</p>
+                </div>
               </div>
+              <ChevronRight className="w-5 h-5 text-gray-400" />
             </div>
+          </CardContent>
+        </Card>
 
-            <Button asChild size="lg" className="w-full bg-blue-600 hover:bg-blue-700">
-              <a href={app.demo_url || app.github_url} target="_blank" rel="noopener noreferrer">
-                <ExternalLink className="w-5 h-5 mr-2" />
-                Launch App
-              </a>
-            </Button>
+        {/* Data Safety Section */}
+        <Card className="shadow-sm border-0 bg-white">
+          <CardContent className="p-6">
+            <div className="flex items-center space-x-3 mb-3">
+              <Shield className="w-6 h-6 text-green-600" />
+              <h3 className="text-lg font-semibold text-gray-900">Data safety</h3>
+            </div>
+            <p className="text-sm text-gray-600 mb-3">
+              Safety starts with understanding how developers collect and share your data.
+            </p>
+            <div className="flex items-center text-sm text-blue-600">
+              <Info className="w-4 h-4 mr-1" />
+              <span>Learn more</span>
+            </div>
           </CardContent>
         </Card>
       </div>
