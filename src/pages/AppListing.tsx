@@ -258,27 +258,6 @@ const AppListing = () => {
                 reviews={reviews}
               />
               <AppInfoCard app={app} />
-              
-              {/* Quick Actions Card */}
-              <Card className="border-0 bg-white/80 backdrop-blur-sm shadow-lg">
-                <CardContent className="p-6">
-                  <h3 className="font-semibold text-gray-900 mb-4">Quick Actions</h3>
-                  <div className="space-y-3">
-                    <Button variant="outline" className="w-full justify-start rounded-xl">
-                      <Download className="w-4 h-4 mr-2" />
-                      Install App
-                    </Button>
-                    <Button variant="outline" className="w-full justify-start rounded-xl">
-                      <Share2 className="w-4 h-4 mr-2" />
-                      Share App
-                    </Button>
-                    <Button variant="outline" className="w-full justify-start rounded-xl">
-                      <ExternalLink className="w-4 h-4 mr-2" />
-                      View Source
-                    </Button>
-                  </div>
-                </CardContent>
-              </Card>
             </div>
           </div>
         </div>
