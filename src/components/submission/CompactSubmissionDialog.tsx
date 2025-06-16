@@ -27,7 +27,6 @@ const CompactSubmissionDialog: React.FC<CompactSubmissionDialogProps> = ({
     name: '',
     description: '',
     category: 'Portfolio',
-    github_url: '',
     demo_url: '',
     technologies: [] as string[]
   });
@@ -56,8 +55,8 @@ const CompactSubmissionDialog: React.FC<CompactSubmissionDialogProps> = ({
         name: formData.name,
         description: formData.description,
         category: formData.category,
-        github_url: formData.github_url,
-        demo_url: formData.demo_url || formData.github_url,
+        github_url: formData.demo_url, // Use demo_url as github_url for compatibility
+        demo_url: formData.demo_url,
         technologies: formData.technologies
       });
       
@@ -66,7 +65,6 @@ const CompactSubmissionDialog: React.FC<CompactSubmissionDialogProps> = ({
         name: '',
         description: '',
         category: 'Portfolio',
-        github_url: '',
         demo_url: '',
         technologies: []
       });
@@ -114,7 +112,7 @@ const CompactSubmissionDialog: React.FC<CompactSubmissionDialogProps> = ({
             Submit Your App
           </DialogTitle>
           <DialogDescription>
-            Add your static web app to our community showcase
+            Add your web app to our community showcase
           </DialogDescription>
         </DialogHeader>
 

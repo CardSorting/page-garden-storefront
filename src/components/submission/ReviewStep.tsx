@@ -4,14 +4,13 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
-import { CheckCircle, Github, ExternalLink, Tag, FileText, FolderOpen } from 'lucide-react';
+import { CheckCircle, ExternalLink, Tag, FileText, Globe } from 'lucide-react';
 
 interface ReviewStepProps {
   formData: {
     name: string;
     description: string;
     category: string;
-    github_url: string;
     demo_url: string;
     technologies: string[];
   };
@@ -57,36 +56,22 @@ const ReviewStep: React.FC<ReviewStepProps> = ({ formData, onBack, onSubmit, isS
 
           <div>
             <div className="flex items-center space-x-3 mb-3">
-              <FolderOpen className="w-5 h-5 text-gray-600" />
-              <h3 className="text-lg font-semibold text-gray-900">Repository Links</h3>
+              <Globe className="w-5 h-5 text-gray-600" />
+              <h3 className="text-lg font-semibold text-gray-900">App URL</h3>
             </div>
             <div className="space-y-2">
               <div className="flex items-center space-x-2 text-sm">
-                <Github className="w-4 h-4 text-gray-600" />
-                <span className="font-medium">GitHub:</span>
+                <ExternalLink className="w-4 h-4 text-gray-600" />
+                <span className="font-medium">Live App:</span>
                 <a 
-                  href={formData.github_url} 
+                  href={formData.demo_url} 
                   target="_blank" 
                   rel="noopener noreferrer"
                   className="text-blue-600 hover:text-blue-800 underline"
                 >
-                  {formData.github_url}
+                  {formData.demo_url}
                 </a>
               </div>
-              {formData.demo_url && (
-                <div className="flex items-center space-x-2 text-sm">
-                  <ExternalLink className="w-4 h-4 text-gray-600" />
-                  <span className="font-medium">Demo:</span>
-                  <a 
-                    href={formData.demo_url} 
-                    target="_blank" 
-                    rel="noopener noreferrer"
-                    className="text-blue-600 hover:text-blue-800 underline"
-                  >
-                    {formData.demo_url}
-                  </a>
-                </div>
-              )}
             </div>
           </div>
 

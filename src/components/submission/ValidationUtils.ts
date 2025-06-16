@@ -9,8 +9,8 @@ export const validateStep = (step: number, formData: any) => {
   }
 
   if (step === 2) {
-    if (!formData.github_url.trim()) errors.github_url = 'GitHub repository URL is required';
-    if (!formData.github_url.includes('github.com')) errors.github_url = 'Please enter a valid GitHub URL';
+    if (!formData.demo_url.trim()) errors.demo_url = 'App URL is required';
+    if (!formData.demo_url.includes('http')) errors.demo_url = 'Please enter a valid URL starting with http:// or https://';
   }
 
   return { errors, isValid: Object.keys(errors).length === 0 };

@@ -1,6 +1,7 @@
+
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ArrowLeft, Github } from 'lucide-react';
+import { ArrowLeft, Globe } from 'lucide-react';
 import { Button } from "@/components/ui/button";
 import { useAuth } from '@/contexts/AuthContext';
 import { useApps } from '@/hooks/useApps';
@@ -19,7 +20,6 @@ const SubmitApp = () => {
     name: '',
     description: '',
     category: 'Portfolio',
-    github_url: '',
     demo_url: '',
     technologies: [] as string[]
   });
@@ -48,8 +48,8 @@ const SubmitApp = () => {
       name: formData.name,
       description: formData.description,
       category: formData.category,
-      github_url: formData.github_url,
-      demo_url: formData.demo_url || formData.github_url,
+      github_url: formData.demo_url, // Use demo_url as github_url for compatibility
+      demo_url: formData.demo_url,
       technologies: formData.technologies,
       stars: 0,
       forks: 0,
@@ -72,8 +72,8 @@ const SubmitApp = () => {
 
   const steps = [
     { number: 1, title: "App Details", component: AppDetailsStep },
-    { number: 2, title: "Repository", component: RepositoryStep },
-    { number: 3, title: "Technologies", component: TechnologiesStep },
+    { number: 2, title: "App URL", component: RepositoryStep },
+    { number: 3, title: "Features", component: TechnologiesStep },
     { number: 4, title: "Review", component: ReviewStep }
   ];
 
@@ -91,7 +91,7 @@ const SubmitApp = () => {
               </Button>
               <div className="flex items-center space-x-3">
                 <div className="w-8 h-8 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg flex items-center justify-center">
-                  <Github className="w-5 h-5 text-white" />
+                  <Globe className="w-5 h-5 text-white" />
                 </div>
                 <h1 className="text-xl font-semibold text-gray-900">
                   Submit Your App
