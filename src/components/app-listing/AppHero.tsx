@@ -1,4 +1,3 @@
-
 import React from 'react';
 import { Badge } from '@/components/ui/badge';
 import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
@@ -87,7 +86,12 @@ export const AppHero: React.FC<AppHeroProps> = ({ app, isMobile = false }) => {
               Install
             </a>
           </Button>
-          <Button variant="outline" size="lg" className="px-8 py-4 rounded-full text-lg font-semibold hover:bg-gray-50 transition-colors">
+          <Button 
+            onClick={() => window.open(`/app-iframe/${app.id}`, '_blank')}
+            variant="outline" 
+            size="lg" 
+            className="px-8 py-4 rounded-full text-lg font-semibold hover:bg-gray-50 transition-colors"
+          >
             Try Demo
           </Button>
         </div>
