@@ -4,6 +4,7 @@ import { Star, Users, Calendar, ExternalLink } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Link } from 'react-router-dom';
 import { App } from '@/hooks/useApps';
 
 interface AppCardProps {
@@ -69,10 +70,10 @@ const AppCard: React.FC<AppCardProps> = ({ app }) => {
         </div>
 
         <Button asChild size="sm" className="w-full bg-blue-600 hover:bg-blue-700">
-          <a href={app.demo_url || app.github_url} target="_blank" rel="noopener noreferrer">
+          <Link to={`/app/${app.id}`}>
             <ExternalLink className="w-4 h-4 mr-1" />
-            Try App
-          </a>
+            View App
+          </Link>
         </Button>
       </CardContent>
     </Card>
