@@ -1,8 +1,9 @@
+
 import React from 'react';
 import { Badge } from '@/components/ui/badge';
 import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
-import { ExternalLink, Download } from 'lucide-react';
+import { ExternalLink, Play } from 'lucide-react';
 import { App } from '@/hooks/useApps';
 import { useNavigate } from 'react-router-dom';
 import { generateSlug } from '@/utils/slugUtils';
@@ -85,19 +86,13 @@ export const AppHero: React.FC<AppHeroProps> = ({ app, isMobile = false }) => {
         </div>
         
         <div className="flex items-center space-x-4">
-          <Button asChild size="lg" className="px-10 py-4 bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 rounded-full text-lg font-semibold shadow-xl hover:shadow-2xl transition-all duration-200">
-            <a href={app.demo_url || app.github_url} target="_blank" rel="noopener noreferrer">
-              <Download className="w-5 h-5 mr-2" />
-              Install
-            </a>
-          </Button>
           <Button 
             onClick={() => navigate(`/app-iframe/${appSlug}`)}
-            variant="outline" 
             size="lg" 
-            className="px-8 py-4 rounded-full text-lg font-semibold hover:bg-gray-50 transition-colors"
+            className="px-10 py-4 bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 rounded-full text-lg font-semibold shadow-xl hover:shadow-2xl transition-all duration-200"
           >
-            Try Demo
+            <Play className="w-5 h-5 mr-2" />
+            Launch App
           </Button>
         </div>
       </div>

@@ -1,6 +1,6 @@
 import React from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { ArrowLeft, ExternalLink, Share, Heart } from 'lucide-react';
+import { ArrowLeft, ExternalLink, Share, Heart, Play } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { useApps } from '@/hooks/useApps';
@@ -10,7 +10,7 @@ import { AppInfoCard } from '@/components/app-listing/AppInfoCard';
 import { TechnologiesCard } from '@/components/app-listing/TechnologiesCard';
 import { DeveloperCard } from '@/components/app-listing/DeveloperCard';
 import { DataSafetyCard } from '@/components/app-listing/DataSafetyCard';
-import { findAppBySlug } from '@/utils/slugUtils';
+import { findAppBySlug, generateSlug } from '@/utils/slugUtils';
 
 const AppListing = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -61,6 +61,8 @@ const AppListing = () => {
       </div>
     );
   }
+
+  const appSlug = generateSlug(app.name);
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-blue-50/30">
@@ -123,11 +125,14 @@ const AppListing = () => {
             <AppHero app={app} isMobile />
             <AppStats app={app} isMobile />
 
-            {/* Install Button */}
-            <Button asChild size="lg" className="w-full h-12 bg-blue-600 hover:bg-blue-700 rounded-full text-base font-semibold shadow-lg">
-              <a href={app.demo_url || app.github_url} target="_blank" rel="noopener noreferrer">
-                Install
-              </a>
+            {/* Launch App Button */}
+            <Button 
+              onClick={() => window.location.href = `/app-iframe/${appSlug}`}
+              size="lg" 
+              className="w-full h-12 bg-blue-600 hover:bg-blue-700 rounded-full text-base font-semibold shadow-lg"
+            >
+              <Play className="w-5 h-5 mr-2" />
+              Launch App
             </Button>
           </div>
 
