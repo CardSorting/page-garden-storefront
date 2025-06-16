@@ -10,6 +10,7 @@ import {
   CarouselItem,
   CarouselNext,
   CarouselPrevious,
+  CarouselApi,
 } from '@/components/ui/carousel';
 
 interface AppPreviewProps {
@@ -17,6 +18,8 @@ interface AppPreviewProps {
 }
 
 export const AppPreview: React.FC<AppPreviewProps> = ({ app }) => {
+  const [api, setApi] = useState<CarouselApi>();
+  const [current, setCurrent] = useState(0);
   const appSlug = generateSlug(app.name);
 
   // Mock screenshots - in a real app, these would come from the app data
@@ -47,14 +50,30 @@ export const AppPreview: React.FC<AppPreviewProps> = ({ app }) => {
     }
   ];
 
+  React.useEffect(() => {
+    if (!api) {
+      return;
+    }
+
+    setCurrent(api.selectedScrollSnap());
+
+    api.on('select', () => {
+      setCurrent(api.selectedScrollSnap());
+    });
+  }, [api]);
+
+  const scrollTo = (index: number) => {
+    api?.scrollTo(index);
+  };
+
   return (
-    <div className="space-y-6 p-6">
+    <div className="space-y-6 p-4 md:p-6">
       {/* Header */}
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <h3 className="text-lg font-semibold text-gray-900">Screenshots & Media</h3>
         <Button 
           onClick={() => window.open(`/app-iframe/${appSlug}`, '_blank')}
-          className="bg-blue-600 hover:bg-blue-700 rounded-xl"
+          className="bg-blue-600 hover:bg-blue-700 rounded-xl w-full sm:w-auto"
         >
           <Play className="w-4 h-4 mr-2" />
           Launch App
@@ -63,11 +82,18 @@ export const AppPreview: React.FC<AppPreviewProps> = ({ app }) => {
 
       {/* Screenshots Carousel */}
       <div className="relative">
-        <Carousel className="w-full">
-          <CarouselContent>
+        <Carousel 
+          className="w-full" 
+          setApi={setApi}
+          opts={{
+            align: "start",
+            loop: true,
+          }}
+        >
+          <CarouselContent className="-ml-2 md:-ml-4">
             {screenshots.map((screenshot) => (
-              <CarouselItem key={screenshot.id}>
-                <div className="relative group">
+              <CarouselItem key={screenshot.id} className="pl-2 md:pl-4">
+                <div className="relative group cursor-pointer">
                   <div className="aspect-video bg-gradient-to-br from-gray-50 to-gray-100 rounded-2xl overflow-hidden shadow-xl border border-gray-200/50 ring-1 ring-black/5">
                     <img
                       src={screenshot.url}
@@ -96,17 +122,22 @@ export const AppPreview: React.FC<AppPreviewProps> = ({ app }) => {
               </CarouselItem>
             ))}
           </CarouselContent>
-          <CarouselPrevious className="left-4" />
-          <CarouselNext className="right-4" />
+          <CarouselPrevious className="left-2 md:left-4 h-8 w-8 md:h-10 md:w-10" />
+          <CarouselNext className="right-2 md:right-4 h-8 w-8 md:h-10 md:w-10" />
         </Carousel>
       </div>
 
       {/* Thumbnail Navigation */}
-      <div className="flex space-x-3 overflow-x-auto pb-2">
+      <div className="flex space-x-2 md:space-x-3 overflow-x-auto pb-2">
         {screenshots.map((screenshot, index) => (
           <button
             key={screenshot.id}
-            className="flex-shrink-0 w-20 h-14 rounded-lg overflow-hidden border-2 border-transparent hover:border-blue-500 transition-colors duration-200"
+            onClick={() => scrollTo(index)}
+            className={`flex-shrink-0 w-16 h-12 md:w-20 md:h-14 rounded-lg overflow-hidden border-2 transition-all duration-200 ${
+              current === index 
+                ? 'border-blue-500 ring-2 ring-blue-200' 
+                : 'border-transparent hover:border-blue-300'
+            }`}
           >
             <img
               src={screenshot.url}
@@ -118,11 +149,11 @@ export const AppPreview: React.FC<AppPreviewProps> = ({ app }) => {
       </div>
 
       {/* App Info Footer */}
-      <div className="flex items-center justify-between text-sm text-gray-600 pt-4 border-t border-gray-100">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-sm text-gray-600 pt-4 border-t border-gray-100">
         <div className="flex items-center space-x-4">
           <span>Updated {new Date(app.updated_at || app.created_at).toLocaleDateString()}</span>
-          <span className="w-1 h-1 bg-gray-300 rounded-full"></span>
-          <span>{app.category}</span>
+          <span className="w-1 h-1 bg-gray-300 rounded-full hidden sm:block"></span>
+          <span className="hidden sm:block">{app.category}</span>
         </div>
         <span className="text-blue-600 font-medium">{screenshots.length} images</span>
       </div>
