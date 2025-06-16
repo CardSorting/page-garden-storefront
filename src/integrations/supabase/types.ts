@@ -137,6 +137,47 @@ export type Database = {
         }
         Relationships: []
       }
+      reviews: {
+        Row: {
+          app_id: string
+          content: string
+          created_at: string | null
+          id: string
+          rating: number
+          title: string
+          updated_at: string | null
+          user_id: string
+        }
+        Insert: {
+          app_id: string
+          content: string
+          created_at?: string | null
+          id?: string
+          rating: number
+          title: string
+          updated_at?: string | null
+          user_id: string
+        }
+        Update: {
+          app_id?: string
+          content?: string
+          created_at?: string | null
+          id?: string
+          rating?: number
+          title?: string
+          updated_at?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "reviews_app_id_fkey"
+            columns: ["app_id"]
+            isOneToOne: false
+            referencedRelation: "apps"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never

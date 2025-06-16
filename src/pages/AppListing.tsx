@@ -1,23 +1,40 @@
-import React, { useEffect } from 'react';
+
+import React, { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { ArrowLeft, ExternalLink, Share, Heart, Play } from 'lucide-react';
+import { ArrowLeft, ExternalLink, Play } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { useApps } from '@/hooks/useApps';
+import { useReviews } from '@/hooks/useReviews';
 import { AppHero } from '@/components/app-listing/AppHero';
 import { AppStats } from '@/components/app-listing/AppStats';
 import { AppInfoCard } from '@/components/app-listing/AppInfoCard';
 import { TechnologiesCard } from '@/components/app-listing/TechnologiesCard';
 import { DeveloperCard } from '@/components/app-listing/DeveloperCard';
 import { DataSafetyCard } from '@/components/app-listing/DataSafetyCard';
-import { findAppBySlug, generateSlug } from '@/utils/slugUtils';
 import { AppActions } from '@/components/app-listing/AppActions';
+import { ReviewForm } from '@/components/app-listing/ReviewForm';
+import { ReviewsList } from '@/components/app-listing/ReviewsList';
+import { ReviewsSummary } from '@/components/app-listing/ReviewsSummary';
+import { findAppBySlug, generateSlug } from '@/utils/slugUtils';
 
 const AppListing = () => {
   const { slug } = useParams<{ slug: string }>();
   const { apps, isLoading, trackView } = useApps();
+  const [showReviewForm, setShowReviewForm] = useState(false);
 
   const app = slug ? findAppBySlug(apps, slug) : null;
+  
+  const { 
+    reviews, 
+    userReview, 
+    isLoading: reviewsLoading,
+    averageRating,
+    totalReviews,
+    createReview, 
+    deleteReview,
+    isSubmitting
+  } = useReviews(app?.id || '');
 
   // Track view when app is loaded
   useEffect(() => {
@@ -72,6 +89,11 @@ const AppListing = () => {
 
   const appSlug = generateSlug(app.name);
 
+  const handleReviewSubmit = (reviewData: { rating: number; title: string; content: string }) => {
+    createReview(reviewData);
+    setShowReviewForm(false);
+  };
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-blue-50/30">
       {/* Enhanced Header */}
@@ -110,12 +132,49 @@ const AppListing = () => {
                   <p className="text-gray-700 leading-relaxed text-lg">{app.description}</p>
                 </CardContent>
               </Card>
+
+              {/* Reviews Section */}
+              <div className="space-y-8">
+                <div className="flex items-center justify-between">
+                  <h3 className="text-3xl font-bold text-gray-900">Reviews</h3>
+                  {!userReview && (
+                    <Button
+                      onClick={() => setShowReviewForm(!showReviewForm)}
+                      className="bg-blue-600 hover:bg-blue-700"
+                    >
+                      Write a Review
+                    </Button>
+                  )}
+                </div>
+
+                {showReviewForm && (
+                  <ReviewForm
+                    onSubmit={handleReviewSubmit}
+                    isSubmitting={isSubmitting}
+                    existingReview={userReview}
+                  />
+                )}
+
+                {!reviewsLoading && (
+                  <ReviewsList
+                    reviews={reviews}
+                    userReview={userReview}
+                    onDeleteReview={deleteReview}
+                    isDeleting={isSubmitting}
+                  />
+                )}
+              </div>
             </div>
 
             {/* Right Column - Enhanced Sidebar */}
             <div className="space-y-8">
               <div className="sticky top-32 space-y-6">
                 <AppInfoCard app={app} />
+                <ReviewsSummary 
+                  averageRating={averageRating}
+                  totalReviews={totalReviews}
+                  reviews={reviews}
+                />
                 <TechnologiesCard app={app} />
                 <DeveloperCard app={app} />
                 <DataSafetyCard />
@@ -150,6 +209,48 @@ const AppListing = () => {
           {/* About Section */}
           <div className="mb-6">
             <AppInfoCard app={app} showDescription />
+          </div>
+
+          {/* Reviews Summary */}
+          <div className="mb-6">
+            <ReviewsSummary 
+              averageRating={averageRating}
+              totalReviews={totalReviews}
+              reviews={reviews}
+            />
+          </div>
+
+          {/* Reviews Section */}
+          <div className="mb-6 space-y-6">
+            <div className="flex items-center justify-between">
+              <h3 className="text-2xl font-bold text-gray-900">Reviews</h3>
+              {!userReview && (
+                <Button
+                  onClick={() => setShowReviewForm(!showReviewForm)}
+                  size="sm"
+                  className="bg-blue-600 hover:bg-blue-700"
+                >
+                  Write Review
+                </Button>
+              )}
+            </div>
+
+            {showReviewForm && (
+              <ReviewForm
+                onSubmit={handleReviewSubmit}
+                isSubmitting={isSubmitting}
+                existingReview={userReview}
+              />
+            )}
+
+            {!reviewsLoading && (
+              <ReviewsList
+                reviews={reviews}
+                userReview={userReview}
+                onDeleteReview={deleteReview}
+                isDeleting={isSubmitting}
+              />
+            )}
           </div>
 
           {/* Technologies Section */}
