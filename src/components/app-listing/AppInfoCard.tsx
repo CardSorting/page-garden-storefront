@@ -10,6 +10,23 @@ interface AppInfoCardProps {
 }
 
 export const AppInfoCard: React.FC<AppInfoCardProps> = ({ app, showDescription = false }) => {
+  // Format the date to be more readable
+  const formatDate = (dateString: string) => {
+    const date = new Date(dateString);
+    return date.toLocaleDateString('en-US', { 
+      year: 'numeric', 
+      month: 'short', 
+      day: 'numeric' 
+    });
+  };
+
+  // Calculate app size based on technologies (mock calculation)
+  const calculateSize = (technologies: string[]) => {
+    const baseSize = 1.2; // Base size in MB
+    const techMultiplier = technologies?.length || 1;
+    return `${(baseSize + (techMultiplier * 0.3)).toFixed(1)} MB`;
+  };
+
   return (
     <Card className="shadow-lg border-0 bg-white/80 backdrop-blur-sm hover:shadow-xl transition-shadow duration-200">
       <CardContent className="p-8">
@@ -30,7 +47,7 @@ export const AppInfoCard: React.FC<AppInfoCardProps> = ({ app, showDescription =
               <Calendar className="w-5 h-5 text-blue-600" />
               <span className="text-sm font-medium text-gray-600">Updated</span>
             </div>
-            <span className="text-sm font-semibold text-gray-900">{new Date(app.created_at).toLocaleDateString()}</span>
+            <span className="text-sm font-semibold text-gray-900">{formatDate(app.updated_at || app.created_at)}</span>
           </div>
           
           <div className="flex items-center justify-between py-2">
@@ -46,7 +63,7 @@ export const AppInfoCard: React.FC<AppInfoCardProps> = ({ app, showDescription =
               <Gauge className="w-5 h-5 text-purple-600" />
               <span className="text-sm font-medium text-gray-600">Size</span>
             </div>
-            <span className="text-sm font-semibold text-gray-900">2.4 MB</span>
+            <span className="text-sm font-semibold text-gray-900">{calculateSize(app.technologies || [])}</span>
           </div>
           
           {!showDescription && (

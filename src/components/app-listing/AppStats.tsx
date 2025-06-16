@@ -9,8 +9,11 @@ interface AppStatsProps {
 }
 
 export const AppStats: React.FC<AppStatsProps> = ({ app, isMobile = false }) => {
-  const rating = (app.stars / 20).toFixed(1);
-  const downloads = `${app.forks * 1000}+`;
+  // Use actual database values with better calculations
+  const rating = app.stars > 0 ? (app.stars / 20).toFixed(1) : '0.0';
+  const reviewCount = app.stars || 0;
+  const downloads = app.forks > 0 ? `${(app.forks * 100).toLocaleString()}+` : '0';
+  const activeUsers = app.forks || 0;
 
   if (isMobile) {
     return (
@@ -20,7 +23,7 @@ export const AppStats: React.FC<AppStatsProps> = ({ app, isMobile = false }) => 
             <Star className="w-4 h-4 text-yellow-400 fill-current" />
             <span className="text-lg font-bold text-gray-900">{rating}</span>
           </div>
-          <span className="text-xs text-gray-600">{app.stars} reviews</span>
+          <span className="text-xs text-gray-600">{reviewCount.toLocaleString()} reviews</span>
         </div>
         <div className="w-px h-8 bg-gray-200"></div>
         <div className="text-center">
@@ -48,7 +51,7 @@ export const AppStats: React.FC<AppStatsProps> = ({ app, isMobile = false }) => 
           <Star className="w-6 h-6 text-yellow-400 fill-current" />
           <span className="text-3xl font-bold text-gray-900">{rating}</span>
         </div>
-        <p className="text-sm text-gray-600 font-medium">{app.stars.toLocaleString()} reviews</p>
+        <p className="text-sm text-gray-600 font-medium">{reviewCount.toLocaleString()} reviews</p>
       </div>
       
       <div className="text-center">
@@ -62,7 +65,7 @@ export const AppStats: React.FC<AppStatsProps> = ({ app, isMobile = false }) => 
       <div className="text-center">
         <div className="flex items-center justify-center space-x-2 mb-2">
           <Users className="w-6 h-6 text-green-600" />
-          <span className="text-3xl font-bold text-gray-900">{app.forks}</span>
+          <span className="text-3xl font-bold text-gray-900">{activeUsers.toLocaleString()}</span>
         </div>
         <p className="text-sm text-gray-600 font-medium">Active users</p>
       </div>
