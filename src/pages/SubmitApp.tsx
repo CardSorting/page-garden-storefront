@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowLeft, Github } from 'lucide-react';
@@ -147,7 +146,6 @@ const SubmitApp = () => {
           onBack={handleBack}
           onSubmit={handleSubmit}
           isSubmitting={isCreating}
-          isLastStep={currentStep === steps.length}
         />
       </main>
     </div>
