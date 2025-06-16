@@ -1,4 +1,3 @@
-
 import React from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { ArrowLeft, ExternalLink, Share, Heart } from 'lucide-react';
@@ -11,12 +10,13 @@ import { AppInfoCard } from '@/components/app-listing/AppInfoCard';
 import { TechnologiesCard } from '@/components/app-listing/TechnologiesCard';
 import { DeveloperCard } from '@/components/app-listing/DeveloperCard';
 import { DataSafetyCard } from '@/components/app-listing/DataSafetyCard';
+import { findAppBySlug } from '@/utils/slugUtils';
 
 const AppListing = () => {
-  const { id } = useParams<{ id: string }>();
+  const { slug } = useParams<{ slug: string }>();
   const { apps, isLoading } = useApps();
 
-  const app = apps.find(app => app.id === id);
+  const app = slug ? findAppBySlug(apps, slug) : null;
 
   if (isLoading) {
     return (

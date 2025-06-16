@@ -1,4 +1,3 @@
-
 import React from 'react';
 import { Star, Users, Calendar, ExternalLink } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -6,6 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Link, useNavigate } from 'react-router-dom';
 import { App } from '@/hooks/useApps';
+import { generateSlug } from '@/utils/slugUtils';
 
 interface AppCardProps {
   app: App;
@@ -13,13 +13,14 @@ interface AppCardProps {
 
 const AppCard: React.FC<AppCardProps> = ({ app }) => {
   const navigate = useNavigate();
+  const appSlug = generateSlug(app.name);
 
   const handleCardClick = (e: React.MouseEvent) => {
     // Don't trigger navigation if clicking on the button
     if ((e.target as HTMLElement).closest('button, a')) {
       return;
     }
-    navigate(`/app/${app.id}`);
+    navigate(`/app/${appSlug}`);
   };
 
   return (
@@ -83,7 +84,7 @@ const AppCard: React.FC<AppCardProps> = ({ app }) => {
         </div>
 
         <Button asChild size="sm" className="w-full bg-blue-600 hover:bg-blue-700">
-          <Link to={`/app/${app.id}`}>
+          <Link to={`/app/${appSlug}`}>
             <ExternalLink className="w-4 h-4 mr-1" />
             View App
           </Link>

@@ -25,8 +25,8 @@ const App = () => (
             <Route path="/" element={<Index />} />
             <Route path="/auth" element={<Auth />} />
             <Route path="/submit-app" element={<SubmitApp />} />
-            <Route path="/app/:id" element={<AppListing />} />
-            <Route path="/app-iframe/:id" element={<AppIframe />} />
+            <Route path="/app/:slug" element={<AppListing />} />
+            <Route path="/app-iframe/:slug" element={<AppIframe />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>

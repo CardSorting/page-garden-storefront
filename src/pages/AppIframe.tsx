@@ -1,18 +1,18 @@
-
 import React from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { ArrowLeft, Github } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useApps } from '@/hooks/useApps';
+import { findAppBySlug, generateSlug } from '@/utils/slugUtils';
 
 const AppIframe = () => {
-  const { id } = useParams<{ id: string }>();
+  const { slug } = useParams<{ slug: string }>();
   const { apps, isLoading } = useApps();
 
-  console.log('AppIframe - App ID:', id);
+  console.log('AppIframe - App slug:', slug);
   console.log('AppIframe - All apps:', apps);
 
-  const app = apps.find(app => app.id === id);
+  const app = slug ? findAppBySlug(apps, slug) : null;
   console.log('AppIframe - Found app:', app);
 
   if (isLoading) {
@@ -73,7 +73,7 @@ const AppIframe = () => {
         <div className="flex items-center justify-center h-96">
           <div className="text-center">
             <h1 className="text-2xl font-bold text-gray-900 mb-4">App Not Found</h1>
-            <p className="text-gray-600">The app with ID "{id}" was not found.</p>
+            <p className="text-gray-600">The app with slug "{slug}" was not found.</p>
           </div>
         </div>
       </div>
@@ -82,6 +82,7 @@ const AppIframe = () => {
 
   // Use demo_url if available, otherwise use github_url, otherwise show placeholder
   const iframeUrl = app.demo_url || app.github_url;
+  const appSlug = generateSlug(app.name);
   
   if (!iframeUrl) {
     return (
@@ -100,7 +101,7 @@ const AppIframe = () => {
               </div>
               <div className="flex items-center space-x-4">
                 <Button asChild variant="outline">
-                  <Link to={`/app/${app.id}`}>
+                  <Link to={`/app/${appSlug}`}>
                     Back to App
                   </Link>
                 </Button>
@@ -142,7 +143,7 @@ const AppIframe = () => {
             </div>
             <div className="flex items-center space-x-4">
               <Button asChild variant="outline">
-                <Link to={`/app/${app.id}`}>
+                <Link to={`/app/${appSlug}`}>
                   Back to App
                 </Link>
               </Button>
