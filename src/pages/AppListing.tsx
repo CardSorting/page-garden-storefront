@@ -21,14 +21,23 @@ const AppListing = () => {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-gradient-to-b from-slate-50 to-white">
+      <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-blue-50/30">
         <div className="animate-pulse">
-          <div className="h-16 bg-gray-200 mb-4"></div>
-          <div className="max-w-4xl mx-auto px-4">
-            <div className="h-32 bg-gray-200 rounded-2xl mb-4"></div>
-            <div className="h-6 bg-gray-200 rounded mb-2"></div>
-            <div className="h-4 bg-gray-200 rounded mb-4"></div>
-            <div className="h-12 bg-gray-200 rounded-full"></div>
+          <div className="h-20 bg-gray-200 mb-6"></div>
+          <div className="max-w-7xl mx-auto px-6">
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
+              <div className="lg:col-span-2 space-y-8">
+                <div className="h-40 bg-gray-200 rounded-3xl mb-6"></div>
+                <div className="h-8 bg-gray-200 rounded mb-4"></div>
+                <div className="h-6 bg-gray-200 rounded mb-6"></div>
+                <div className="h-80 bg-gray-200 rounded-3xl"></div>
+              </div>
+              <div className="space-y-6">
+                <div className="h-32 bg-gray-200 rounded-2xl"></div>
+                <div className="h-24 bg-gray-200 rounded-2xl"></div>
+                <div className="h-20 bg-gray-200 rounded-2xl"></div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -37,16 +46,16 @@ const AppListing = () => {
 
   if (!app) {
     return (
-      <div className="min-h-screen bg-gradient-to-b from-slate-50 to-white flex items-center justify-center">
-        <div className="text-center max-w-sm mx-auto px-4">
-          <div className="w-20 h-20 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-6">
-            <ExternalLink className="w-10 h-10 text-gray-400" />
+      <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-blue-50/30 flex items-center justify-center">
+        <div className="text-center max-w-md mx-auto px-6">
+          <div className="w-24 h-24 bg-gradient-to-br from-gray-100 to-gray-200 rounded-3xl flex items-center justify-center mx-auto mb-8 shadow-lg">
+            <ExternalLink className="w-12 h-12 text-gray-400" />
           </div>
-          <h1 className="text-2xl font-bold text-gray-900 mb-3">App Not Found</h1>
-          <p className="text-gray-600 mb-6">The app you're looking for doesn't exist or has been removed.</p>
-          <Button asChild className="w-full">
+          <h1 className="text-3xl font-bold text-gray-900 mb-4">App Not Found</h1>
+          <p className="text-gray-600 mb-8 text-lg leading-relaxed">The app you're looking for doesn't exist or has been removed from the store.</p>
+          <Button asChild size="lg" className="px-8 py-3 rounded-full shadow-lg">
             <Link to="/">
-              <ArrowLeft className="w-4 h-4 mr-2" />
+              <ArrowLeft className="w-5 h-5 mr-2" />
               Back to Store
             </Link>
           </Button>
@@ -56,56 +65,61 @@ const AppListing = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-slate-50 to-white">
-      {/* Header */}
-      <div className="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-gray-100">
-        <div className="max-w-4xl mx-auto flex items-center justify-between px-4 py-3">
-          <Button asChild variant="ghost" size="icon" className="rounded-full">
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-blue-50/30">
+      {/* Enhanced Header */}
+      <div className="sticky top-0 z-50 bg-white/90 backdrop-blur-xl border-b border-gray-100/80 shadow-sm">
+        <div className="max-w-7xl mx-auto flex items-center justify-between px-6 py-4">
+          <Button asChild variant="ghost" size="icon" className="rounded-full hover:bg-gray-100 transition-colors">
             <Link to="/">
               <ArrowLeft className="w-5 h-5" />
             </Link>
           </Button>
-          <div className="flex items-center space-x-2">
-            <Button variant="ghost" size="icon" className="rounded-full">
+          <div className="flex items-center space-x-3">
+            <Button variant="ghost" size="icon" className="rounded-full hover:bg-gray-100 transition-colors">
               <Share className="w-5 h-5" />
             </Button>
-            <Button variant="ghost" size="icon" className="rounded-full">
+            <Button variant="ghost" size="icon" className="rounded-full hover:bg-gray-100 transition-colors">
               <Heart className="w-5 h-5" />
             </Button>
           </div>
         </div>
       </div>
 
-      <div className="max-w-4xl mx-auto px-4 pb-6">
+      <div className="max-w-7xl mx-auto px-6 pb-12">
         {/* Desktop Layout */}
         <div className="hidden md:block">
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 py-8">
-            {/* Left Column - App Info */}
-            <div className="lg:col-span-2 space-y-6">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 py-12">
+            {/* Left Column - Main Content */}
+            <div className="lg:col-span-2 space-y-10">
               {/* App Hero Section */}
               <AppHero app={app} />
               
-              {/* Rating and Stats - Desktop */}
+              {/* Rating and Stats */}
               <AppStats app={app} />
 
-              {/* Screenshots/Preview Section - Desktop */}
-              <AppPreview app={app} />
+              {/* Screenshots/Preview Section */}
+              <div className="space-y-6">
+                <h2 className="text-2xl font-bold text-gray-900">Preview</h2>
+                <AppPreview app={app} />
+              </div>
 
-              {/* About Section - Desktop */}
-              <Card className="shadow-sm border-0 bg-white">
-                <CardContent className="p-8">
-                  <h3 className="text-2xl font-semibold text-gray-900 mb-4">About this app</h3>
+              {/* About Section */}
+              <Card className="shadow-lg border-0 bg-white/80 backdrop-blur-sm">
+                <CardContent className="p-10">
+                  <h3 className="text-3xl font-bold text-gray-900 mb-6">About this app</h3>
                   <p className="text-gray-700 leading-relaxed text-lg">{app.description}</p>
                 </CardContent>
               </Card>
             </div>
 
-            {/* Right Column - Sidebar */}
-            <div className="space-y-6">
-              <AppInfoCard app={app} />
-              <TechnologiesCard app={app} />
-              <DeveloperCard app={app} />
-              <DataSafetyCard />
+            {/* Right Column - Enhanced Sidebar */}
+            <div className="space-y-8">
+              <div className="sticky top-32 space-y-6">
+                <AppInfoCard app={app} />
+                <TechnologiesCard app={app} />
+                <DeveloperCard app={app} />
+                <DataSafetyCard />
+              </div>
             </div>
           </div>
         </div>

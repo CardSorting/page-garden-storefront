@@ -1,6 +1,6 @@
 
 import React from 'react';
-import { Star, Download } from 'lucide-react';
+import { Star, Download, Users, Shield } from 'lucide-react';
 import { App } from '@/hooks/useApps';
 
 interface AppStatsProps {
@@ -42,16 +42,37 @@ export const AppStats: React.FC<AppStatsProps> = ({ app, isMobile = false }) => 
   }
 
   return (
-    <div className="flex items-center space-x-8 mb-6">
-      <div className="flex items-center space-x-2">
-        <Star className="w-5 h-5 text-yellow-400 fill-current" />
-        <span className="text-xl font-bold text-gray-900">{rating}</span>
-        <span className="text-gray-600">({app.stars} reviews)</span>
+    <div className="grid grid-cols-4 gap-8 py-8 border-y border-gray-100">
+      <div className="text-center">
+        <div className="flex items-center justify-center space-x-2 mb-2">
+          <Star className="w-6 h-6 text-yellow-400 fill-current" />
+          <span className="text-3xl font-bold text-gray-900">{rating}</span>
+        </div>
+        <p className="text-sm text-gray-600 font-medium">{app.stars.toLocaleString()} reviews</p>
       </div>
-      <div className="flex items-center space-x-2">
-        <Download className="w-5 h-5 text-gray-600" />
-        <span className="text-xl font-bold text-gray-900">{downloads}</span>
-        <span className="text-gray-600">downloads</span>
+      
+      <div className="text-center">
+        <div className="flex items-center justify-center space-x-2 mb-2">
+          <Download className="w-6 h-6 text-blue-600" />
+          <span className="text-3xl font-bold text-gray-900">{downloads}</span>
+        </div>
+        <p className="text-sm text-gray-600 font-medium">Downloads</p>
+      </div>
+      
+      <div className="text-center">
+        <div className="flex items-center justify-center space-x-2 mb-2">
+          <Users className="w-6 h-6 text-green-600" />
+          <span className="text-3xl font-bold text-gray-900">{app.forks}</span>
+        </div>
+        <p className="text-sm text-gray-600 font-medium">Active users</p>
+      </div>
+      
+      <div className="text-center">
+        <div className="flex items-center justify-center space-x-2 mb-2">
+          <Shield className="w-6 h-6 text-purple-600" />
+          <span className="text-3xl font-bold text-gray-900">4+</span>
+        </div>
+        <p className="text-sm text-gray-600 font-medium">Age rating</p>
       </div>
     </div>
   );
