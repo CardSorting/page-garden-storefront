@@ -5,7 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Plus, X, Code, Lightbulb } from 'lucide-react';
+import { Plus, X, Tag, Lightbulb } from 'lucide-react';
 
 interface TechnologiesStepProps {
   formData: {
@@ -19,64 +19,65 @@ interface TechnologiesStepProps {
 const TechnologiesStep: React.FC<TechnologiesStepProps> = ({ formData, updateFormData, onNext, onBack }) => {
   const [tagInput, setTagInput] = useState('');
 
-  const popularTechs = [
-    'React', 'Vue.js', 'Angular', 'JavaScript', 'TypeScript',
-    'HTML', 'CSS', 'Tailwind CSS', 'Bootstrap', 'Node.js',
-    'Python', 'Java', 'C++', 'PHP', 'Ruby'
+  const popularTags = [
+    'Responsive Design', 'Mobile Friendly', 'Dark Mode', 'Animations', 
+    'Interactive', 'Real-time', 'Offline Support', 'Touch Friendly',
+    'Fast Loading', 'Minimalist', 'Colorful', 'Professional',
+    'Data Visualization', 'Social Features', 'User Authentication', 'Search'
   ];
 
-  const addTechnology = (tech?: string) => {
-    const techToAdd = tech || tagInput.trim();
-    if (techToAdd && !formData.technologies.includes(techToAdd)) {
+  const addTag = (tag?: string) => {
+    const tagToAdd = tag || tagInput.trim();
+    if (tagToAdd && !formData.technologies.includes(tagToAdd)) {
       updateFormData({
-        technologies: [...formData.technologies, techToAdd]
+        technologies: [...formData.technologies, tagToAdd]
       });
       setTagInput('');
     }
   };
 
-  const removeTechnology = (tech: string) => {
+  const removeTag = (tag: string) => {
     updateFormData({
-      technologies: formData.technologies.filter(t => t !== tech)
+      technologies: formData.technologies.filter(t => t !== tag)
     });
   };
 
   const handleKeyPress = (e: React.KeyboardEvent) => {
     if (e.key === 'Enter') {
       e.preventDefault();
-      addTechnology();
+      addTag();
     }
   };
 
   return (
     <div className="max-w-2xl mx-auto">
       <div className="text-center mb-8">
-        <h2 className="text-3xl font-bold text-gray-900 mb-2">Add technologies</h2>
-        <p className="text-lg text-gray-600">Help users find your app by adding relevant technologies</p>
+        <h2 className="text-3xl font-bold text-gray-900 mb-2">Add features & highlights</h2>
+        <p className="text-lg text-gray-600">Help users discover what makes your app special</p>
       </div>
 
       <Card className="shadow-lg border-0">
         <CardHeader>
           <CardTitle className="flex items-center space-x-2">
-            <Code className="w-5 h-5 text-gray-700" />
-            <span>Technologies Used</span>
+            <Tag className="w-5 h-5 text-gray-700" />
+            <span>App Features</span>
           </CardTitle>
           <CardDescription>
-            Add the programming languages, frameworks, and tools you used
+            Add tags that describe your app's features, design, and user experience
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-6">
           <div>
-            <Label className="text-base font-medium">Add Technology</Label>
+            <Label className="text-base font-medium">Add Feature Tag</Label>
             <div className="flex gap-2 mt-2">
               <Input
                 value={tagInput}
                 onChange={(e) => setTagInput(e.target.value)}
                 onKeyPress={handleKeyPress}
-                placeholder="e.g., React, TypeScript, Tailwind CSS"
+                placeholder="e.g., Mobile Friendly, Dark Mode, Real-time"
                 className="text-base"
               />
-              <Button type="button" onClick={() => addTechnology()} size="default">
+              <Button type="button" onClick={() => addTag()} size="default">
                 <Plus className="w-4 h-4" />
               </Button>
             </div>
@@ -84,14 +85,14 @@ const TechnologiesStep: React.FC<TechnologiesStepProps> = ({ formData, updateFor
 
           {formData.technologies.length > 0 && (
             <div>
-              <Label className="text-base font-medium">Selected Technologies</Label>
+              <Label className="text-base font-medium">Selected Features</Label>
               <div className="flex flex-wrap gap-2 mt-2">
-                {formData.technologies.map(tech => (
-                  <Badge key={tech} variant="secondary" className="flex items-center gap-1 text-sm py-1 px-3">
-                    {tech}
+                {formData.technologies.map(tag => (
+                  <Badge key={tag} variant="secondary" className="flex items-center gap-1 text-sm py-1 px-3">
+                    {tag}
                     <X 
                       className="w-3 h-3 cursor-pointer hover:text-red-500" 
-                      onClick={() => removeTechnology(tech)}
+                      onClick={() => removeTag(tag)}
                     />
                   </Badge>
                 ))}
@@ -103,21 +104,21 @@ const TechnologiesStep: React.FC<TechnologiesStepProps> = ({ formData, updateFor
             <div className="flex items-start space-x-3">
               <Lightbulb className="w-5 h-5 text-gray-600 mt-0.5 flex-shrink-0" />
               <div>
-                <h4 className="font-medium text-gray-900 mb-2">Popular Technologies</h4>
+                <h4 className="font-medium text-gray-900 mb-2">Popular Features</h4>
                 <div className="flex flex-wrap gap-2">
-                  {popularTechs
-                    .filter(tech => !formData.technologies.includes(tech))
-                    .slice(0, 10)
-                    .map(tech => (
+                  {popularTags
+                    .filter(tag => !formData.technologies.includes(tag))
+                    .slice(0, 12)
+                    .map(tag => (
                     <Button
-                      key={tech}
+                      key={tag}
                       variant="outline"
                       size="sm"
-                      onClick={() => addTechnology(tech)}
+                      onClick={() => addTag(tag)}
                       className="text-xs h-7"
                     >
                       <Plus className="w-3 h-3 mr-1" />
-                      {tech}
+                      {tag}
                     </Button>
                   ))}
                 </div>

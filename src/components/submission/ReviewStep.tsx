@@ -95,12 +95,12 @@ const ReviewStep: React.FC<ReviewStepProps> = ({ formData, onBack, onSubmit, isS
           <div>
             <div className="flex items-center space-x-3 mb-3">
               <Tag className="w-5 h-5 text-gray-600" />
-              <h3 className="text-lg font-semibold text-gray-900">Technologies</h3>
+              <h3 className="text-lg font-semibold text-gray-900">Features & Highlights</h3>
             </div>
             <div className="flex flex-wrap gap-2">
-              {formData.technologies.map(tech => (
-                <Badge key={tech} variant="outline" className="text-sm">
-                  {tech}
+              {formData.technologies.map(feature => (
+                <Badge key={feature} variant="outline" className="text-sm">
+                  {feature}
                 </Badge>
               ))}
             </div>
