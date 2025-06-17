@@ -1,6 +1,7 @@
 
 import React from 'react';
 import ProfileSidebar from './sidebar/ProfileSidebar';
+import DiscoverySidebar from './sidebar/DiscoverySidebar';
 
 interface ProfileLayoutProps {
   children: React.ReactNode;
@@ -18,16 +19,7 @@ const ProfileLayout = ({ children }: ProfileLayoutProps) => {
       </div>
 
       {/* Right Discovery Sidebar */}
-      <div className="w-80 p-6 space-y-6">
-        <div className="bg-white rounded-xl border border-gray-200 overflow-hidden">
-          <div className="p-4 border-b border-gray-200">
-            <h3 className="font-semibold text-gray-900">What's happening</h3>
-          </div>
-          <div className="p-4 text-sm text-gray-600">
-            Discover trending apps and connect with developers
-          </div>
-        </div>
-      </div>
+      <DiscoverySidebar />
     </div>
   );
 };
