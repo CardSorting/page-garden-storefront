@@ -86,8 +86,10 @@ const ProfileLayout = ({ children }: ProfileLayoutProps) => {
         const userId = app.user_id;
         if (!acc[userId]) {
           acc[userId] = {
-            ...app.profiles,
             userId,
+            full_name: app.profiles?.full_name || null,
+            username: app.profiles?.username || null,
+            avatar_url: app.profiles?.avatar_url || null,
             appCount: 0
           };
         }
