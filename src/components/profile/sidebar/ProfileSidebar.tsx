@@ -1,7 +1,6 @@
-
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Home, User, Search, Settings, Bell, Mail, Bookmark, Users } from 'lucide-react';
+import { Home, User, Search, Settings, Bell, Mail, Bookmark } from 'lucide-react';
 
 const ProfileSidebar = () => {
   const location = useLocation();
@@ -12,7 +11,6 @@ const ProfileSidebar = () => {
     { icon: Bell, label: 'Notifications', href: '/notifications' },
     { icon: Mail, label: 'Messages', href: '/messages' },
     { icon: Bookmark, label: 'Bookmarks', href: '/profile?tab=bookmarks' },
-    { icon: Users, label: 'Communities', href: '/communities' },
     { icon: User, label: 'Profile', href: '/profile' },
     { icon: Settings, label: 'Settings', href: '/settings' },
   ];
