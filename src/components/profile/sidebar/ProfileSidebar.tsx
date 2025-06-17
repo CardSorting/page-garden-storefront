@@ -1,3 +1,4 @@
+
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Home, User, Settings, Bell, Mail, Bookmark } from 'lucide-react';
@@ -15,11 +16,11 @@ const ProfileSidebar = () => {
   ];
 
   return (
-    <div className="w-64 h-screen sticky top-0 border-r border-gray-200 bg-white">
-      <div className="p-6">
+    <div className="w-64 xl:w-80 h-screen sticky top-0 border-r border-gray-200 bg-white">
+      <div className="p-4 xl:p-6">
         {/* Logo/Brand */}
-        <div className="mb-8">
-          <h1 className="text-2xl font-bold text-gray-900">AppStore</h1>
+        <div className="mb-6 xl:mb-8">
+          <h1 className="text-xl xl:text-2xl font-bold text-gray-900">AppStore</h1>
         </div>
 
         {/* Navigation */}
@@ -32,24 +33,24 @@ const ProfileSidebar = () => {
               <Link
                 key={item.label}
                 to={item.href}
-                className={`flex items-center space-x-3 px-4 py-3 rounded-full transition-colors ${
+                className={`flex items-center space-x-3 px-3 xl:px-4 py-2 xl:py-3 rounded-full transition-colors ${
                   isActive
                     ? 'bg-blue-50 text-blue-600 font-medium'
                     : 'text-gray-700 hover:bg-gray-100'
                 }`}
               >
-                <item.icon className="w-6 h-6" />
-                <span className="text-lg">{item.label}</span>
+                <item.icon className="w-5 xl:w-6 h-5 xl:h-6" />
+                <span className="text-base xl:text-lg">{item.label}</span>
               </Link>
             );
           })}
         </nav>
 
-        {/* Tweet Button */}
-        <div className="mt-8">
+        {/* Submit App Button */}
+        <div className="mt-6 xl:mt-8">
           <Link
             to="/submit-app"
-            className="w-full bg-blue-500 hover:bg-blue-600 text-white font-medium py-3 px-6 rounded-full text-center block transition-colors"
+            className="w-full bg-blue-500 hover:bg-blue-600 text-white font-medium py-2 xl:py-3 px-4 xl:px-6 rounded-full text-center block transition-colors text-sm xl:text-base"
           >
             Submit App
           </Link>

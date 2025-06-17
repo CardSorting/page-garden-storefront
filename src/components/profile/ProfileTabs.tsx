@@ -42,15 +42,15 @@ const ProfileTabs = ({ likedCount, bookmarkedCount }: ProfileTabsProps) => {
           <button
             key={tab.id}
             onClick={() => handleTabChange(tab.id)}
-            className={`flex-1 flex items-center justify-center space-x-2 py-4 px-6 font-medium text-sm transition-colors relative ${
+            className={`flex-1 flex items-center justify-center space-x-2 py-3 sm:py-4 px-3 sm:px-6 font-medium text-xs sm:text-sm transition-colors relative ${
               activeTab === tab.id
                 ? 'text-blue-600'
                 : 'text-gray-500 hover:text-gray-700'
             }`}
           >
-            <tab.icon className="w-5 h-5" />
+            <tab.icon className="w-4 h-4 sm:w-5 sm:h-5" />
             <span>{tab.label}</span>
-            <span className="text-xs bg-gray-100 px-2 py-1 rounded-full">
+            <span className="text-xs bg-gray-100 px-1.5 sm:px-2 py-0.5 sm:py-1 rounded-full">
               {tab.count}
             </span>
             {activeTab === tab.id && (

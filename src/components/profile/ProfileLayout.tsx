@@ -10,16 +10,20 @@ interface ProfileLayoutProps {
 const ProfileLayout = ({ children }: ProfileLayoutProps) => {
   return (
     <div className="min-h-screen bg-gray-50 flex">
-      {/* Left Sidebar Navigation */}
-      <ProfileSidebar />
+      {/* Left Sidebar Navigation - Hidden on mobile */}
+      <div className="hidden lg:block">
+        <ProfileSidebar />
+      </div>
 
-      {/* Main Content */}
-      <div className="flex-1 max-w-2xl mx-auto bg-white border-x border-gray-200">
+      {/* Main Content - Full width on mobile, constrained on desktop */}
+      <div className="flex-1 w-full lg:max-w-2xl lg:mx-auto bg-white lg:border-x border-gray-200">
         {children}
       </div>
 
-      {/* Right Discovery Sidebar */}
-      <DiscoverySidebar />
+      {/* Right Discovery Sidebar - Hidden on mobile */}
+      <div className="hidden xl:block">
+        <DiscoverySidebar />
+      </div>
     </div>
   );
 };
