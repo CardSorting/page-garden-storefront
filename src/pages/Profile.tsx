@@ -10,6 +10,23 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
 import { generateSlug } from '@/utils/slugUtils';
 
+interface AppWithProfile {
+  id: string;
+  name: string;
+  description: string;
+  category: string;
+  image_url: string | null;
+  like_count: number | null;
+  view_count: number | null;
+  created_at: string;
+  user_id: string;
+  profiles: {
+    full_name: string | null;
+    username: string | null;
+    avatar_url: string | null;
+  } | null;
+}
+
 const Profile = () => {
   const { user } = useAuth();
   const [activeTab, setActiveTab] = useState<'likes' | 'bookmarks'>('likes');
@@ -17,14 +34,14 @@ const Profile = () => {
   // Get user's liked apps
   const { data: likedApps = [], isLoading: likesLoading } = useQuery({
     queryKey: ['user-liked-apps', user?.id],
-    queryFn: async () => {
+    queryFn: async (): Promise<AppWithProfile[]> => {
       if (!user) return [];
       
       const { data, error } = await supabase
         .from('app_interactions')
         .select(`
           app_id,
-          apps (
+          apps!inner (
             id,
             name,
             description,
@@ -45,7 +62,7 @@ const Profile = () => {
         .eq('interaction_type', 'like');
 
       if (error) throw error;
-      return data.map(item => item.apps).filter(app => app !== null);
+      return data.map(item => item.apps).filter((app): app is AppWithProfile => app !== null);
     },
     enabled: !!user
   });
@@ -53,14 +70,14 @@ const Profile = () => {
   // Get user's bookmarked apps
   const { data: bookmarkedApps = [], isLoading: bookmarksLoading } = useQuery({
     queryKey: ['user-bookmarked-apps', user?.id],
-    queryFn: async () => {
+    queryFn: async (): Promise<AppWithProfile[]> => {
       if (!user) return [];
       
       const { data, error } = await supabase
         .from('app_interactions')
         .select(`
           app_id,
-          apps (
+          apps!inner (
             id,
             name,
             description,
@@ -81,7 +98,7 @@ const Profile = () => {
         .eq('interaction_type', 'bookmark');
 
       if (error) throw error;
-      return data.map(item => item.apps).filter(app => app !== null);
+      return data.map(item => item.apps).filter((app): app is AppWithProfile => app !== null);
     },
     enabled: !!user
   });
