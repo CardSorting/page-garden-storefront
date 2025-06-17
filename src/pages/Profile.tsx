@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { useQuery } from '@tanstack/react-query';
@@ -37,32 +36,53 @@ const Profile = () => {
     queryFn: async (): Promise<AppWithProfile[]> => {
       if (!user) return [];
       
-      const { data, error } = await supabase
+      // First get the app interactions
+      const { data: interactions, error: interactionsError } = await supabase
         .from('app_interactions')
-        .select(`
-          app_id,
-          apps!inner (
-            id,
-            name,
-            description,
-            category,
-            image_url,
-            like_count,
-            view_count,
-            created_at,
-            user_id,
-            profiles!apps_user_id_fkey (
-              full_name,
-              username,
-              avatar_url
-            )
-          )
-        `)
+        .select('app_id')
         .eq('user_id', user.id)
         .eq('interaction_type', 'like');
 
-      if (error) throw error;
-      return data.map(item => item.apps).filter((app): app is AppWithProfile => app !== null);
+      if (interactionsError) throw interactionsError;
+      if (!interactions || interactions.length === 0) return [];
+
+      const appIds = interactions.map(item => item.app_id);
+
+      // Then get the apps with their profiles
+      const { data: apps, error: appsError } = await supabase
+        .from('apps')
+        .select(`
+          id,
+          name,
+          description,
+          category,
+          image_url,
+          like_count,
+          view_count,
+          created_at,
+          user_id
+        `)
+        .in('id', appIds);
+
+      if (appsError) throw appsError;
+      if (!apps) return [];
+
+      // Get unique user IDs from apps
+      const userIds = [...new Set(apps.map(app => app.user_id))];
+
+      // Get profiles for those users
+      const { data: profiles, error: profilesError } = await supabase
+        .from('profiles')
+        .select('id, full_name, username, avatar_url')
+        .in('id', userIds);
+
+      if (profilesError) throw profilesError;
+
+      // Combine apps with their profiles
+      return apps.map(app => ({
+        ...app,
+        profiles: profiles?.find(profile => profile.id === app.user_id) || null
+      }));
     },
     enabled: !!user
   });
@@ -73,32 +93,53 @@ const Profile = () => {
     queryFn: async (): Promise<AppWithProfile[]> => {
       if (!user) return [];
       
-      const { data, error } = await supabase
+      // First get the app interactions
+      const { data: interactions, error: interactionsError } = await supabase
         .from('app_interactions')
-        .select(`
-          app_id,
-          apps!inner (
-            id,
-            name,
-            description,
-            category,
-            image_url,
-            like_count,
-            view_count,
-            created_at,
-            user_id,
-            profiles!apps_user_id_fkey (
-              full_name,
-              username,
-              avatar_url
-            )
-          )
-        `)
+        .select('app_id')
         .eq('user_id', user.id)
         .eq('interaction_type', 'bookmark');
 
-      if (error) throw error;
-      return data.map(item => item.apps).filter((app): app is AppWithProfile => app !== null);
+      if (interactionsError) throw interactionsError;
+      if (!interactions || interactions.length === 0) return [];
+
+      const appIds = interactions.map(item => item.app_id);
+
+      // Then get the apps with their profiles
+      const { data: apps, error: appsError } = await supabase
+        .from('apps')
+        .select(`
+          id,
+          name,
+          description,
+          category,
+          image_url,
+          like_count,
+          view_count,
+          created_at,
+          user_id
+        `)
+        .in('id', appIds);
+
+      if (appsError) throw appsError;
+      if (!apps) return [];
+
+      // Get unique user IDs from apps
+      const userIds = [...new Set(apps.map(app => app.user_id))];
+
+      // Get profiles for those users
+      const { data: profiles, error: profilesError } = await supabase
+        .from('profiles')
+        .select('id, full_name, username, avatar_url')
+        .in('id', userIds);
+
+      if (profilesError) throw profilesError;
+
+      // Combine apps with their profiles
+      return apps.map(app => ({
+        ...app,
+        profiles: profiles?.find(profile => profile.id === app.user_id) || null
+      }));
     },
     enabled: !!user
   });
