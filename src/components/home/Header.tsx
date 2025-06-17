@@ -37,6 +37,12 @@ const Header: React.FC<HeaderProps> = ({ user, onSignOut }) => {
                   <div className="w-2 h-2 bg-green-500 rounded-full"></div>
                   <span>Welcome, {user.email}</span>
                 </div>
+                <Button asChild variant="outline">
+                  <Link to="/profile">
+                    <User className="w-4 h-4 mr-2" />
+                    Profile
+                  </Link>
+                </Button>
                 <Button asChild className="bg-blue-600 hover:bg-blue-700 text-white">
                   <Link to="/submit-app">
                     <Plus className="w-4 h-4 mr-2" />

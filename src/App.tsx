@@ -10,6 +10,7 @@ import Auth from "./pages/Auth";
 import SubmitApp from "./pages/SubmitApp";
 import AppListing from "./pages/AppListing";
 import AppIframe from "./pages/AppIframe";
+import Profile from "./pages/Profile";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -27,6 +28,7 @@ const App = () => (
             <Route path="/submit-app" element={<SubmitApp />} />
             <Route path="/app/:slug" element={<AppListing />} />
             <Route path="/app-iframe/:slug" element={<AppIframe />} />
+            <Route path="/profile" element={<Profile />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
