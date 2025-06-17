@@ -166,21 +166,19 @@ const Profile = () => {
 
   return (
     <ProfileLayout>
-      <div className="max-w-2xl mx-auto">
-        <ProfileHeader 
-          likedCount={likedApps.length} 
-          bookmarkedCount={bookmarkedApps.length} 
-        />
-        <ProfileTabs 
-          likedCount={likedApps.length} 
-          bookmarkedCount={bookmarkedApps.length} 
-        />
-        <AppsList 
-          likedApps={likedApps}
-          bookmarkedApps={bookmarkedApps}
-          isLoading={likesLoading || bookmarksLoading}
-        />
-      </div>
+      <ProfileHeader 
+        likedCount={likedApps.length} 
+        bookmarkedCount={bookmarkedApps.length} 
+      />
+      <ProfileTabs 
+        likedCount={likedApps.length} 
+        bookmarkedCount={bookmarkedApps.length} 
+      />
+      <AppsList 
+        likedApps={likedApps}
+        bookmarkedApps={bookmarkedApps}
+        isLoading={likesLoading || bookmarksLoading}
+      />
     </ProfileLayout>
   );
 };

@@ -14,12 +14,7 @@ const FeaturedDevelopers = () => {
       const { data, error } = await supabase
         .from('apps')
         .select(`
-          user_id,
-          profiles!inner(
-            full_name,
-            username,
-            avatar_url
-          )
+          user_id
         `)
         .limit(20);
 
@@ -31,9 +26,6 @@ const FeaturedDevelopers = () => {
         if (!acc[userId]) {
           acc[userId] = {
             userId,
-            full_name: app.profiles?.full_name || null,
-            username: app.profiles?.username || null,
-            avatar_url: app.profiles?.avatar_url || null,
             appCount: 0
           };
         }
@@ -41,7 +33,30 @@ const FeaturedDevelopers = () => {
         return acc;
       }, {});
 
+      // Get unique user IDs
+      const userIds = Object.keys(developerApps);
+      
+      if (userIds.length === 0) return [];
+
+      // Fetch profiles separately
+      const { data: profiles, error: profilesError } = await supabase
+        .from('profiles')
+        .select('id, full_name, username, avatar_url')
+        .in('id', userIds);
+
+      if (profilesError) throw profilesError;
+
+      // Combine the data
       return Object.values(developerApps)
+        .map((dev: any) => {
+          const profile = profiles?.find(p => p.id === dev.userId);
+          return {
+            ...dev,
+            full_name: profile?.full_name || null,
+            username: profile?.username || null,
+            avatar_url: profile?.avatar_url || null
+          };
+        })
         .sort((a: any, b: any) => b.appCount - a.appCount)
         .slice(0, 4);
     }
