@@ -2,7 +2,7 @@
 import React from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Card, CardContent } from '@/components/ui/card';
-import { Heart, Bookmark, ExternalLink } from 'lucide-react';
+import { Heart, Bookmark, ExternalLink, Code } from 'lucide-react';
 import { generateSlug } from '@/utils/slugUtils';
 
 interface AppWithProfile {
@@ -25,16 +25,36 @@ interface AppWithProfile {
 interface AppsListProps {
   likedApps: AppWithProfile[];
   bookmarkedApps: AppWithProfile[];
+  publishedApps: AppWithProfile[];
   isLoading: boolean;
 }
 
-const AppsList = ({ likedApps, bookmarkedApps, isLoading }: AppsListProps) => {
+const AppsList = ({ likedApps, bookmarkedApps, publishedApps, isLoading }: AppsListProps) => {
   const [searchParams] = useSearchParams();
-  const activeTab = searchParams.get('tab') || 'likes';
+  const activeTab = searchParams.get('tab') || 'published';
   
-  const currentApps = activeTab === 'likes' ? likedApps : bookmarkedApps;
-  const emptyStateIcon = activeTab === 'likes' ? Heart : Bookmark;
-  const emptyStateText = activeTab === 'likes' ? 'liked' : 'bookmarked';
+  let currentApps: AppWithProfile[];
+  let emptyStateIcon;
+  let emptyStateText: string;
+  
+  switch (activeTab) {
+    case 'likes':
+      currentApps = likedApps;
+      emptyStateIcon = Heart;
+      emptyStateText = 'liked';
+      break;
+    case 'bookmarks':
+      currentApps = bookmarkedApps;
+      emptyStateIcon = Bookmark;
+      emptyStateText = 'bookmarked';
+      break;
+    case 'published':
+    default:
+      currentApps = publishedApps;
+      emptyStateIcon = Code;
+      emptyStateText = 'published';
+      break;
+  }
 
   if (isLoading) {
     return (
@@ -52,22 +72,66 @@ const AppsList = ({ likedApps, bookmarkedApps, isLoading }: AppsListProps) => {
 
   if (currentApps.length === 0) {
     const EmptyIcon = emptyStateIcon;
+    const getEmptyStateMessage = () => {
+      switch (emptyStateText) {
+        case 'published':
+          return 'No published apps yet';
+        case 'liked':
+          return 'No liked apps yet';
+        case 'bookmarked':
+          return 'No bookmarked apps yet';
+        default:
+          return `No ${emptyStateText} apps yet`;
+      }
+    };
+
+    const getEmptyStateDescription = () => {
+      switch (emptyStateText) {
+        case 'published':
+          return 'Start creating and sharing your apps with the community!';
+        case 'liked':
+          return 'Start exploring and like apps you find interesting!';
+        case 'bookmarked':
+          return 'Start exploring and bookmark apps you find interesting!';
+        default:
+          return `Start exploring and ${emptyStateText === 'liked' ? 'like' : 'bookmark'} apps you find interesting!`;
+      }
+    };
+
+    const getActionText = () => {
+      switch (emptyStateText) {
+        case 'published':
+          return 'Submit App';
+        default:
+          return 'Explore Apps';
+      }
+    };
+
+    const getActionLink = () => {
+      switch (emptyStateText) {
+        case 'published':
+          return '/submit-app';
+        default:
+          return '/';
+      }
+    };
+
     return (
       <div className="flex flex-col items-center justify-center py-12 sm:py-16 px-4 sm:px-6">
         <div className="w-12 h-12 sm:w-16 sm:h-16 bg-gray-100 rounded-full flex items-center justify-center mb-4 sm:mb-6">
           <EmptyIcon className="w-6 h-6 sm:w-8 sm:h-8 text-gray-400" />
         </div>
         <h3 className="text-lg sm:text-xl font-semibold text-gray-900 mb-2">
-          No {emptyStateText} apps yet
+          {getEmptyStateMessage()}
         </h3>
         <p className="text-gray-600 text-center mb-4 sm:mb-6 max-w-md text-sm sm:text-base">
-          Start exploring and {emptyStateText === 'liked' ? 'like' : 'bookmark'} apps you find interesting!
+          {getEmptyStateDescription()}
         </p>
         <Link
-          to="/"
+          to={getActionLink()}
           className="bg-blue-600 hover:bg-blue-700 text-white px-4 sm:px-6 py-2 sm:py-3 rounded-full font-medium transition-colors text-sm sm:text-base"
         >
-          Explore Apps
+          {getActionText()}
         </Link>
       </div>
     );

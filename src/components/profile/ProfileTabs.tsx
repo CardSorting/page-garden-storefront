@@ -1,19 +1,20 @@
 
 import React from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { Heart, Bookmark } from 'lucide-react';
+import { Heart, Bookmark, Code } from 'lucide-react';
 
 interface ProfileTabsProps {
   likedCount: number;
   bookmarkedCount: number;
+  publishedCount: number;
 }
 
-const ProfileTabs = ({ likedCount, bookmarkedCount }: ProfileTabsProps) => {
+const ProfileTabs = ({ likedCount, bookmarkedCount, publishedCount }: ProfileTabsProps) => {
   const [searchParams, setSearchParams] = useSearchParams();
-  const activeTab = searchParams.get('tab') || 'likes';
+  const activeTab = searchParams.get('tab') || 'published';
 
   const handleTabChange = (tab: string) => {
-    if (tab === 'likes') {
+    if (tab === 'published') {
       setSearchParams({});
     } else {
       setSearchParams({ tab });
@@ -21,6 +22,12 @@ const ProfileTabs = ({ likedCount, bookmarkedCount }: ProfileTabsProps) => {
   };
 
   const tabs = [
+    {
+      id: 'published',
+      label: 'My Apps',
+      icon: Code,
+      count: publishedCount,
+    },
     {
       id: 'likes',
       label: 'Likes',

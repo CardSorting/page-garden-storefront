@@ -1,3 +1,4 @@
+
 import React from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { useQuery } from '@tanstack/react-query';
@@ -29,6 +30,50 @@ interface AppWithProfile {
 
 const Profile = () => {
   const { user } = useAuth();
+
+  // Get user's published apps
+  const { data: publishedApps = [], isLoading: publishedLoading } = useQuery({
+    queryKey: ['user-published-apps', user?.id],
+    queryFn: async (): Promise<AppWithProfile[]> => {
+      if (!user) return [];
+      
+      // Get apps published by the user
+      const { data: apps, error: appsError } = await supabase
+        .from('apps')
+        .select(`
+          id,
+          name,
+          description,
+          category,
+          image_url,
+          like_count,
+          view_count,
+          created_at,
+          user_id
+        `)
+        .eq('user_id', user.id)
+        .order('created_at', { ascending: false });
+
+      if (appsError) throw appsError;
+      if (!apps) return [];
+
+      // Get the user's profile
+      const { data: profiles, error: profilesError } = await supabase
+        .from('profiles')
+        .select('id, full_name, username, avatar_url')
+        .eq('id', user.id)
+        .single();
+
+      if (profilesError) console.error('Error fetching profile:', profilesError);
+
+      // Combine apps with profile data
+      return apps.map(app => ({
+        ...app,
+        profiles: profiles || null
+      }));
+    },
+    enabled: !!user
+  });
 
   // Get user's liked apps
   const { data: likedApps = [], isLoading: likesLoading } = useQuery({
@@ -172,12 +217,14 @@ const Profile = () => {
       />
       <ProfileTabs 
         likedCount={likedApps.length} 
-        bookmarkedCount={bookmarkedApps.length} 
+        bookmarkedCount={bookmarkedApps.length}
+        publishedCount={publishedApps.length}
       />
       <AppsList 
         likedApps={likedApps}
         bookmarkedApps={bookmarkedApps}
-        isLoading={likesLoading || bookmarksLoading}
+        publishedApps={publishedApps}
+        isLoading={likesLoading || bookmarksLoading || publishedLoading}
       />
     </ProfileLayout>
   );
