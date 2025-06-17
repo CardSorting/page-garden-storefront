@@ -1,18 +1,45 @@
 
 import React from 'react';
 import { useAuth } from '@/contexts/AuthContext';
+import { useQuery } from '@tanstack/react-query';
+import { supabase } from '@/integrations/supabase/client';
 import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
 import { Calendar } from 'lucide-react';
+import FollowButton from './FollowButton';
 
 interface ProfileHeaderProps {
   likedCount: number;
   bookmarkedCount: number;
+  userId?: string; // Optional userId for viewing other profiles
 }
 
-const ProfileHeader = ({ likedCount, bookmarkedCount }: ProfileHeaderProps) => {
+const ProfileHeader = ({ likedCount, bookmarkedCount, userId }: ProfileHeaderProps) => {
   const { user } = useAuth();
+  const targetUserId = userId || user?.id;
+  const isOwnProfile = !userId || userId === user?.id;
 
-  if (!user) return null;
+  // Get user profile data including follower/following counts
+  const { data: profileData } = useQuery({
+    queryKey: ['user-profile', targetUserId],
+    queryFn: async () => {
+      if (!targetUserId) return null;
+      
+      const { data, error } = await supabase
+        .from('profiles')
+        .select('*')
+        .eq('id', targetUserId)
+        .single();
+
+      if (error) throw error;
+      return data;
+    },
+    enabled: !!targetUserId
+  });
+
+  if (!user && isOwnProfile) return null;
+
+  const displayUser = isOwnProfile ? user : null;
+  const displayProfile = profileData;
 
   return (
     <div className="border-b border-gray-200">
@@ -21,39 +48,64 @@ const ProfileHeader = ({ likedCount, bookmarkedCount }: ProfileHeaderProps) => {
       
       {/* Profile Info */}
       <div className="px-6 pb-6">
-        {/* Avatar */}
-        <div className="relative -mt-16 mb-4">
+        {/* Avatar and Follow Button */}
+        <div className="flex items-end justify-between -mt-16 mb-4">
           <Avatar className="w-32 h-32 border-4 border-white shadow-lg">
-            <AvatarImage src={user.user_metadata?.avatar_url} alt={user.email} />
+            <AvatarImage 
+              src={displayUser?.user_metadata?.avatar_url || displayProfile?.avatar_url} 
+              alt={displayUser?.email || displayProfile?.full_name} 
+            />
             <AvatarFallback className="bg-gradient-to-br from-blue-500 to-purple-600 text-white text-4xl font-bold">
-              {user.email?.[0]?.toUpperCase()}
+              {(displayUser?.email?.[0] || displayProfile?.full_name?.[0] || displayProfile?.username?.[0])?.toUpperCase()}
             </AvatarFallback>
           </Avatar>
+          
+          {!isOwnProfile && targetUserId && (
+            <div className="mb-4">
+              <FollowButton userId={targetUserId} />
+            </div>
+          )}
         </div>
 
         {/* User Details */}
         <div className="mb-4">
           <h1 className="text-2xl font-bold text-gray-900 mb-1">
-            {user.user_metadata?.full_name || user.email}
+            {displayProfile?.full_name || displayUser?.user_metadata?.full_name || displayUser?.email}
           </h1>
-          <p className="text-gray-500 mb-3">@{user.email?.split('@')[0]}</p>
+          <p className="text-gray-500 mb-3">
+            @{displayProfile?.username || displayUser?.email?.split('@')[0]}
+          </p>
           
           <div className="flex items-center text-gray-500 text-sm mb-4">
             <Calendar className="w-4 h-4 mr-2" />
-            <span>Joined {new Date(user.created_at).toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}</span>
+            <span>
+              Joined {new Date(displayUser?.created_at || displayProfile?.created_at || Date.now()).toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}
+            </span>
           </div>
         </div>
 
         {/* Stats */}
         <div className="flex items-center space-x-6 text-sm">
           <div className="flex items-center space-x-1">
-            <span className="font-bold text-gray-900">{likedCount}</span>
-            <span className="text-gray-500">Likes</span>
+            <span className="font-bold text-gray-900">{displayProfile?.following_count || 0}</span>
+            <span className="text-gray-500">Following</span>
           </div>
           <div className="flex items-center space-x-1">
-            <span className="font-bold text-gray-900">{bookmarkedCount}</span>
-            <span className="text-gray-500">Bookmarks</span>
+            <span className="font-bold text-gray-900">{displayProfile?.follower_count || 0}</span>
+            <span className="text-gray-500">Followers</span>
           </div>
+          {isOwnProfile && (
+            <>
+              <div className="flex items-center space-x-1">
+                <span className="font-bold text-gray-900">{likedCount}</span>
+                <span className="text-gray-500">Likes</span>
+              </div>
+              <div className="flex items-center space-x-1">
+                <span className="font-bold text-gray-900">{bookmarkedCount}</span>
+                <span className="text-gray-500">Bookmarks</span>
+              </div>
+            </>
+          )}
         </div>
       </div>
     </div>

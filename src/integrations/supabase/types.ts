@@ -105,6 +105,8 @@ export type Database = {
         Row: {
           avatar_url: string | null
           created_at: string | null
+          follower_count: number | null
+          following_count: number | null
           full_name: string | null
           github_avatar_url: string | null
           github_connected_at: string | null
@@ -116,6 +118,8 @@ export type Database = {
         Insert: {
           avatar_url?: string | null
           created_at?: string | null
+          follower_count?: number | null
+          following_count?: number | null
           full_name?: string | null
           github_avatar_url?: string | null
           github_connected_at?: string | null
@@ -127,6 +131,8 @@ export type Database = {
         Update: {
           avatar_url?: string | null
           created_at?: string | null
+          follower_count?: number | null
+          following_count?: number | null
           full_name?: string | null
           github_avatar_url?: string | null
           github_connected_at?: string | null
@@ -177,6 +183,27 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      user_follows: {
+        Row: {
+          created_at: string
+          follower_id: string
+          following_id: string
+          id: string
+        }
+        Insert: {
+          created_at?: string
+          follower_id: string
+          following_id: string
+          id?: string
+        }
+        Update: {
+          created_at?: string
+          follower_id?: string
+          following_id?: string
+          id?: string
+        }
+        Relationships: []
       }
     }
     Views: {
