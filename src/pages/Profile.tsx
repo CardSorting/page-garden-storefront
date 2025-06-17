@@ -34,7 +34,7 @@ const Profile = () => {
             view_count,
             created_at,
             user_id,
-            profiles (
+            profiles!apps_user_id_fkey (
               full_name,
               username,
               avatar_url
@@ -70,7 +70,7 @@ const Profile = () => {
             view_count,
             created_at,
             user_id,
-            profiles (
+            profiles!apps_user_id_fkey (
               full_name,
               username,
               avatar_url
@@ -249,7 +249,7 @@ const Profile = () => {
                           <span>{app.view_count || 0} views</span>
                         </div>
                         <span>
-                          by {app.profiles?.[0]?.full_name || app.profiles?.[0]?.username || 'Anonymous'}
+                          by {app.profiles?.full_name || app.profiles?.username || 'Anonymous'}
                         </span>
                       </div>
                     </div>
