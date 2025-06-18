@@ -28,24 +28,49 @@ export const SocialShare: React.FC<SocialShareProps> = ({
   const shareData = {
     url: encodeURIComponent(url),
     title: encodeURIComponent(title),
-    description: encodeURIComponent(description || `Discover ${title} - A powerful web application built by talented developers. Try it now on EggPlays!`),
+    description: encodeURIComponent(description || `🚀 Discover "${title}" - An incredible indie web app showcasing the power of creative development. Built by passionate developers and shared on EggPlays!`),
   };
 
-  // Enhanced sharing text for better SEO and engagement
-  const twitterText = encodeURIComponent(`🚀 Just discovered "${title}" on EggPlays! ${description ? description : `Amazing web app that you need to check out.`} #EggPlays #WebDev #OpenSource`);
-  const linkedinText = encodeURIComponent(`Professional recommendation: "${title}" - ${description || `An innovative web application showcasing excellent development skills.`} Perfect for developers and tech enthusiasts.`);
+  // Enhanced sharing text optimized for indie dev community and SEO
+  const twitterText = encodeURIComponent(`🔥 Just discovered "${title}" on @EggPlays! 
+
+${description ? description : `Mind-blowing indie web app that showcases what passionate developers can create.`} 
+
+Perfect example of #buildinpublic magic ✨
+
+#IndieWeb #WebDev #BuildInPublic #IndieDev #CreativeCoding #EggPlays
+
+Try it now 👇`);
+
+  const linkedinText = encodeURIComponent(`🚀 Excited to share: "${title}" on EggPlays
+
+${description || `An outstanding example of indie web development showcasing innovative thinking and technical excellence.`}
+
+This is what happens when passionate developers build in public and push the boundaries of what's possible on the web.
+
+The indie development scene continues to amaze with projects like this. Worth checking out for anyone interested in creative web applications and the #buildinpublic movement.
+
+#IndieWeb #WebDevelopment #BuildInPublic #Innovation #TechCommunity #CreativeCoding`);
+
+  const facebookText = encodeURIComponent(`🎯 Found something amazing: "${title}" on EggPlays!
+
+${description || `This indie web app is a perfect example of what happens when creativity meets code. Built by passionate developers who aren't afraid to experiment and share their work.`}
+
+The indie development community never ceases to amaze me. Projects like this show the incredible innovation happening when developers build in public.
+
+#BuildInPublic #IndieWeb #WebDev #Innovation`);
 
   const socialPlatforms = [
     {
       name: 'Twitter',
       icon: Twitter,
-      url: `https://twitter.com/intent/tweet?text=${twitterText}&url=${shareData.url}&hashtags=EggPlays,WebDev,OpenSource`,
+      url: `https://twitter.com/intent/tweet?text=${twitterText}&url=${shareData.url}`,
       color: 'text-blue-400 hover:text-blue-500',
     },
     {
       name: 'Facebook',
       icon: Facebook,
-      url: `https://www.facebook.com/sharer/sharer.php?u=${shareData.url}&quote=${encodeURIComponent(`Check out "${title}" - ${description || 'An amazing web application on EggPlays!'}`)}`,
+      url: `https://www.facebook.com/sharer/sharer.php?u=${shareData.url}&quote=${facebookText}`,
       color: 'text-blue-600 hover:text-blue-700',
     },
     {
@@ -65,8 +90,8 @@ export const SocialShare: React.FC<SocialShareProps> = ({
       await navigator.clipboard.writeText(url);
       setCopied(true);
       toast({
-        title: "Link copied to clipboard!",
-        description: `Share "${title}" with your network and help others discover this amazing app.`,
+        title: "🚀 Link copied to clipboard!",
+        description: `Spread the word about "${title}" and help fellow developers discover this amazing indie creation. The #buildinpublic community will love this!`,
       });
       setTimeout(() => setCopied(false), 3000);
     } catch (error) {
@@ -82,8 +107,8 @@ export const SocialShare: React.FC<SocialShareProps> = ({
     if (navigator.share) {
       try {
         await navigator.share({
-          title: `${title} - EggPlays`,
-          text: description || `Discover this amazing web application: ${title}. Built with passion and shared on EggPlays.`,
+          title: `${title} - Indie Web App on EggPlays`,
+          text: description || `🔥 Check out this incredible indie web app: "${title}". Built with passion by creative developers and shared on EggPlays. Perfect example of the #buildinpublic movement! #IndieWeb #WebDev #CreativeCoding`,
           url: url,
         });
       } catch (error) {
@@ -101,16 +126,16 @@ export const SocialShare: React.FC<SocialShareProps> = ({
             variant="ghost"
             size="icon"
             className="rounded-full hover:bg-gray-100 transition-colors"
-            title={`Share ${title}`}
+            title={`Share ${title} with the indie dev community`}
           >
             <Share className="w-5 h-5" />
           </Button>
         </DropdownMenuTrigger>
-        <DropdownMenuContent align="end" className="w-56">
+        <DropdownMenuContent align="end" className="w-64">
           {navigator.share && (
             <DropdownMenuItem onClick={handleNativeShare} className="cursor-pointer">
               <Share className="w-4 h-4 mr-2" />
-              Share App
+              Share with System
             </DropdownMenuItem>
           )}
           {socialPlatforms.map((platform) => (
@@ -129,7 +154,7 @@ export const SocialShare: React.FC<SocialShareProps> = ({
             ) : (
               <Copy className="w-4 h-4 mr-2" />
             )}
-            {copied ? 'Link Copied!' : 'Copy Share Link'}
+            {copied ? 'Link Copied! 🚀' : 'Copy Share Link'}
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
@@ -142,13 +167,13 @@ export const SocialShare: React.FC<SocialShareProps> = ({
         <Button
           variant="outline"
           className="flex items-center space-x-2 rounded-full px-6 py-2 border-2 hover:bg-gray-50 transition-all"
-          title={`Share ${title} with your network`}
+          title={`Share ${title} with the indie development community and help spread the #buildinpublic love`}
         >
           <Share className="w-5 h-5" />
           <span className="font-medium">Share App</span>
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-56">
+      <DropdownMenuContent align="end" className="w-64">
         {navigator.share && (
           <DropdownMenuItem onClick={handleNativeShare} className="cursor-pointer">
             <Share className="w-4 h-4 mr-2" />
@@ -171,7 +196,7 @@ export const SocialShare: React.FC<SocialShareProps> = ({
           ) : (
             <Copy className="w-4 h-4 mr-2" />
           )}
-          {copied ? 'Link Copied!' : 'Copy Share Link'}
+          {copied ? 'Link Copied! 🚀' : 'Copy Share Link'}
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
