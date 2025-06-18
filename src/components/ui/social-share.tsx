@@ -41,23 +41,25 @@ Perfect example of #BuildInPublic magic ✨
 
 Try it now 👇`);
 
-  const linkedinText = encodeURIComponent(`🚀 Excited to share: "${title}" on EggPlays
+  const linkedinText = encodeURIComponent(`🚀 Just discovered "${title}" on EggPlays
 
-${description || `An outstanding example of indie web development showcasing innovative thinking and technical excellence.`}
+${description || `An incredible indie web app showcasing innovative thinking and technical excellence. This is what happens when passionate developers #BuildInPublic and push creative boundaries.`}
 
-This is what happens when passionate developers #BuildInPublic and push the boundaries of what's possible on the web.
+Perfect example of the indie development scene at its finest. The creativity and innovation in the #BuildInPublic community continues to amaze me.
 
-The indie development scene continues to amaze with projects like this. Worth checking out for anyone interested in creative web applications and the indie dev movement.
+Worth checking out for anyone interested in creative web applications and the indie dev movement.
 
-#IndieWeb #WebDevelopment #Innovation #TechCommunity #CreativeCoding #EggPlays`);
+#IndieWeb #WebDevelopment #BuildInPublic #Innovation #TechCommunity #CreativeCoding #EggPlays`);
 
-  const facebookText = encodeURIComponent(`🎯 Found something amazing: "${title}" on EggPlays!
+  const facebookText = encodeURIComponent(`🔥 Just discovered "${title}" on EggPlays!
 
-${description || `This indie web app is a perfect example of what happens when creativity meets code. Built by passionate developers who aren't afraid to experiment and share their work.`}
+${description || `This incredible indie web app showcases what happens when creativity meets code. Built by passionate developers who #BuildInPublic and aren't afraid to experiment.`}
 
-The indie development community never ceases to amaze me. Projects like this show the incredible innovation happening when developers #BuildInPublic.
+The indie development community never ceases to amaze me. Projects like this demonstrate the incredible innovation happening when developers share their journey and build in public.
 
-#IndieWeb #WebDev #Innovation #CreativeCoding`);
+Perfect example of #BuildInPublic magic ✨
+
+#IndieWeb #WebDev #BuildInPublic #Innovation #CreativeCoding #EggPlays`);
 
   const socialPlatforms = [
     {
