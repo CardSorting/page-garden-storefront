@@ -1,7 +1,8 @@
 
 import React, { useState, useCallback } from 'react';
-import { Upload, X, Image, Play, FileImage } from 'lucide-react';
+import { Upload, X, Image, Play, FileImage, Youtube } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/contexts/AuthContext';
 import { toast } from '@/hooks/use-toast';
@@ -16,13 +17,15 @@ interface MediaFile {
 }
 
 interface MediaUploaderProps {
-  onMediaChange: (media: { screenshots: string[]; icon_url?: string }) => void;
+  onMediaChange: (media: { screenshots: string[]; icon_url?: string; youtube_url?: string }) => void;
   maxFiles?: number;
   acceptedTypes?: string[];
   allowIcon?: boolean;
+  allowYouTube?: boolean;
   existingMedia?: {
     screenshots?: string[];
     icon_url?: string;
+    youtube_url?: string;
   };
 }
 
@@ -31,11 +34,13 @@ const MediaUploader: React.FC<MediaUploaderProps> = ({
   maxFiles = 5,
   acceptedTypes = ['image/*', 'video/*'],
   allowIcon = true,
+  allowYouTube = true,
   existingMedia = {}
 }) => {
   const { user } = useAuth();
   const [mediaFiles, setMediaFiles] = useState<MediaFile[]>([]);
   const [iconFile, setIconFile] = useState<MediaFile | null>(null);
+  const [youtubeUrl, setYoutubeUrl] = useState(existingMedia.youtube_url || '');
   const [uploading, setUploading] = useState(false);
 
   const createMediaFile = (file: File): MediaFile => ({
@@ -44,6 +49,11 @@ const MediaUploader: React.FC<MediaUploaderProps> = ({
     url: URL.createObjectURL(file),
     type: file.type.startsWith('image/') ? 'image' : 'video'
   });
+
+  const validateYouTubeUrl = (url: string): boolean => {
+    const youtubeRegex = /^(https?:\/\/)?(www\.)?(youtube\.com|youtu\.be)\/.+/;
+    return youtubeRegex.test(url);
+  };
 
   const uploadFile = async (file: File, path: string): Promise<string | null> => {
     try {
@@ -105,6 +115,16 @@ const MediaUploader: React.FC<MediaUploaderProps> = ({
     }
   }, [user]);
 
+  const handleYouTubeUrlChange = (url: string) => {
+    setYoutubeUrl(url);
+    // Immediately notify parent of YouTube URL changes
+    onMediaChange({
+      screenshots: mediaFiles.filter(f => f.uploadPath).map(f => f.uploadPath!),
+      icon_url: iconFile?.uploadPath,
+      youtube_url: url || undefined
+    });
+  };
+
   const removeMediaFile = (id: string) => {
     setMediaFiles(prev => {
       const file = prev.find(f => f.id === id);
@@ -162,7 +182,8 @@ const MediaUploader: React.FC<MediaUploaderProps> = ({
       // Notify parent component
       onMediaChange({
         screenshots: validScreenshots,
-        icon_url: iconUrl || undefined
+        icon_url: iconUrl || undefined,
+        youtube_url: youtubeUrl || undefined
       });
 
       toast({
@@ -220,6 +241,31 @@ const MediaUploader: React.FC<MediaUploaderProps> = ({
                 <p className="text-sm text-gray-600">Click to upload app icon</p>
                 <p className="text-xs text-gray-400">PNG, JPG up to 5MB</p>
               </label>
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* YouTube Video Section */}
+      {allowYouTube && (
+        <div>
+          <h4 className="text-sm font-medium mb-3">Demo Video (Optional)</h4>
+          <div className="space-y-3">
+            <div className="flex items-center space-x-3">
+              <Youtube className="w-5 h-5 text-red-600" />
+              <Input
+                type="url"
+                placeholder="https://youtube.com/watch?v=..."
+                value={youtubeUrl}
+                onChange={(e) => handleYouTubeUrlChange(e.target.value)}
+                className="flex-1"
+              />
+            </div>
+            {youtubeUrl && !validateYouTubeUrl(youtubeUrl) && (
+              <p className="text-sm text-red-600">Please enter a valid YouTube URL</p>
+            )}
+            {youtubeUrl && validateYouTubeUrl(youtubeUrl) && (
+              <p className="text-sm text-green-600">✓ Valid YouTube URL</p>
             )}
           </div>
         </div>

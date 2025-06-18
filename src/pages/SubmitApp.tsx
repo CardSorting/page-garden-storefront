@@ -24,7 +24,8 @@ const SubmitApp = () => {
     demo_url: '',
     technologies: [] as string[],
     screenshots: [] as string[],
-    icon_url: ''
+    icon_url: '',
+    youtube_url: ''
   });
 
   // Redirect if not authenticated
@@ -56,9 +57,13 @@ const SubmitApp = () => {
       technologies: formData.technologies,
       screenshots: formData.screenshots,
       icon_url: formData.icon_url || null,
+      youtube_url: formData.youtube_url || null,
       stars: 0,
       forks: 0,
-      image_url: formData.screenshots[0] || null // Use first screenshot as main image
+      image_url: formData.screenshots[0] || null, // Use first screenshot as main image
+      media_urls: {
+        youtube_url: formData.youtube_url || null
+      }
     });
 
     toast({

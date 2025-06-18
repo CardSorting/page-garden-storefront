@@ -31,7 +31,8 @@ const CompactSubmissionDialog: React.FC<CompactSubmissionDialogProps> = ({
     demo_url: '',
     technologies: [] as string[],
     screenshots: [] as string[],
-    icon_url: ''
+    icon_url: '',
+    youtube_url: ''
   });
 
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -63,7 +64,11 @@ const CompactSubmissionDialog: React.FC<CompactSubmissionDialogProps> = ({
         technologies: formData.technologies,
         screenshots: formData.screenshots,
         icon_url: formData.icon_url || null,
-        image_url: formData.screenshots[0] || null
+        youtube_url: formData.youtube_url || null,
+        image_url: formData.screenshots[0] || null,
+        media_urls: {
+          youtube_url: formData.youtube_url || null
+        }
       });
       
       // Reset form
@@ -74,7 +79,8 @@ const CompactSubmissionDialog: React.FC<CompactSubmissionDialogProps> = ({
         demo_url: '',
         technologies: [],
         screenshots: [],
-        icon_url: ''
+        icon_url: '',
+        youtube_url: ''
       });
       setCurrentStep(1);
       setErrors({});
@@ -103,16 +109,18 @@ const CompactSubmissionDialog: React.FC<CompactSubmissionDialogProps> = ({
         return (
           <div className="space-y-4">
             <div className="text-center mb-4">
-              <h4 className="text-md font-medium mb-2">Add Screenshots (Optional)</h4>
-              <p className="text-sm text-gray-600">Upload screenshots to showcase your app</p>
+              <h4 className="text-md font-medium mb-2">Add Screenshots & Media (Optional)</h4>
+              <p className="text-sm text-gray-600">Upload screenshots, icon, or add a demo video</p>
             </div>
             <MediaUploader
               onMediaChange={updateFormData}
               maxFiles={3}
               allowIcon={true}
+              allowYouTube={true}
               existingMedia={{
                 screenshots: formData.screenshots,
-                icon_url: formData.icon_url
+                icon_url: formData.icon_url,
+                youtube_url: formData.youtube_url
               }}
             />
           </div>

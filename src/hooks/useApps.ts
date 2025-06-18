@@ -26,6 +26,7 @@ export interface App {
   like_count: number;
   bookmark_count: number;
   review_count: number;
+  youtube_url?: string | null;
   owner?: {
     name: string;
     avatar: string;
@@ -68,7 +69,7 @@ export const useApps = () => {
         return {
           ...app,
           screenshots: app.screenshots || [],
-          media_urls: app.media_urls || {},
+          media_urls: (app.media_urls as Record<string, any>) || {},
           owner: {
             name: profile?.full_name || profile?.username || 'Anonymous',
             avatar: profile?.avatar_url || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=40&h=40&fit=crop&crop=face'

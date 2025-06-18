@@ -6,6 +6,7 @@ interface MediaStepProps {
   formData: {
     screenshots: string[];
     icon_url?: string;
+    youtube_url?: string;
   };
   updateFormData: (updates: any) => void;
   onNext: () => void;
@@ -18,7 +19,7 @@ const MediaStep: React.FC<MediaStepProps> = ({
   onNext, 
   onBack 
 }) => {
-  const handleMediaChange = (media: { screenshots: string[]; icon_url?: string }) => {
+  const handleMediaChange = (media: { screenshots: string[]; icon_url?: string; youtube_url?: string }) => {
     updateFormData(media);
   };
 
@@ -29,7 +30,7 @@ const MediaStep: React.FC<MediaStepProps> = ({
       <div className="text-center mb-6">
         <h3 className="text-lg font-semibold mb-2">Add Screenshots & Media</h3>
         <p className="text-gray-600">
-          Showcase your app with screenshots and an optional icon to attract users
+          Showcase your app with screenshots, an optional icon, and demo video
         </p>
       </div>
 
@@ -37,9 +38,11 @@ const MediaStep: React.FC<MediaStepProps> = ({
         onMediaChange={handleMediaChange}
         maxFiles={5}
         allowIcon={true}
+        allowYouTube={true}
         existingMedia={{
           screenshots: formData.screenshots,
-          icon_url: formData.icon_url
+          icon_url: formData.icon_url,
+          youtube_url: formData.youtube_url
         }}
       />
 
