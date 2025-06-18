@@ -21,7 +21,7 @@ const AppCard: React.FC<AppCardProps> = ({ app }) => {
     if ((e.target as HTMLElement).closest('button, a')) {
       return;
     }
-    navigate(`/app/${appSlug}`);
+    navigate(`/app/${appSlug}/details`);
   };
 
   return (
@@ -91,7 +91,7 @@ const AppCard: React.FC<AppCardProps> = ({ app }) => {
         <Button asChild size="sm" className="w-full bg-blue-600 hover:bg-blue-700 mt-auto text-xs sm:text-sm">
           <Link to={`/app/${appSlug}`}>
             <ExternalLink className="w-3 h-3 sm:w-4 sm:h-4 mr-1" />
-            View App
+            Launch App
           </Link>
         </Button>
       </CardContent>

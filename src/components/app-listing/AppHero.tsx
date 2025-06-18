@@ -60,7 +60,7 @@ export const AppHero: React.FC<AppHeroProps> = ({ app, isMobile = false, showAct
         
         {showActions && (
           <Button 
-            onClick={() => navigate(`/app-iframe/${appSlug}`)}
+            onClick={() => navigate(`/app/${appSlug}`)}
             size="lg" 
             className="w-full h-12 bg-gradient-to-r from-orange-600 to-amber-700 hover:from-orange-700 hover:to-amber-800 rounded-2xl text-base font-semibold shadow-lg hover:shadow-xl transition-all duration-200"
           >
@@ -115,7 +115,7 @@ export const AppHero: React.FC<AppHeroProps> = ({ app, isMobile = false, showAct
         {showActions && (
           <div className="flex items-center space-x-4">
             <Button 
-              onClick={() => navigate(`/app-iframe/${appSlug}`)}
+              onClick={() => navigate(`/app/${appSlug}`)}
               size="lg" 
               className="px-10 py-4 bg-gradient-to-r from-orange-600 to-amber-700 hover:from-orange-700 hover:to-amber-800 rounded-2xl text-lg font-semibold shadow-xl hover:shadow-2xl transition-all duration-200"
             >

@@ -1,4 +1,3 @@
-
 import React from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { ArrowLeft, Egg, Share, MoreVertical } from 'lucide-react';
@@ -110,8 +109,8 @@ const AppIframe = () => {
               </div>
               <div className="flex items-center space-x-2">
                 <Button asChild variant="outline" size="sm" className="hidden sm:inline-flex">
-                  <Link to={`/app/${appSlug}`}>
-                    Back to App
+                  <Link to={`/app/${appSlug}/details`}>
+                    App Details
                   </Link>
                 </Button>
                 <Button asChild variant="ghost" size="icon" className="w-8 h-8 sm:w-10 sm:h-10 rounded-full hover:bg-gray-100 transition-colors">
@@ -131,8 +130,8 @@ const AppIframe = () => {
             <p className="text-sm text-gray-500">App: {app.name}</p>
             <div className="mt-6 sm:hidden">
               <Button asChild variant="outline" className="w-full">
-                <Link to={`/app/${appSlug}`}>
-                  Back to App Details
+                <Link to={`/app/${appSlug}/details`}>
+                  View App Details
                 </Link>
               </Button>
             </div>
@@ -185,8 +184,8 @@ const AppIframe = () => {
               <div className="hidden sm:flex items-center space-x-4">
                 <AppActions appId={app.id} appName={app.name} compact={true} />
                 <Button asChild variant="outline" size="sm">
-                  <Link to={`/app/${appSlug}`}>
-                    Back to App
+                  <Link to={`/app/${appSlug}/details`}>
+                    App Details
                   </Link>
                 </Button>
               </div>
@@ -204,7 +203,7 @@ const AppIframe = () => {
       {/* Mobile bottom navigation for app details (mobile only) */}
       <div className="sm:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 px-4 py-2 z-40">
         <Button asChild variant="outline" size="sm" className="w-full">
-          <Link to={`/app/${appSlug}`}>
+          <Link to={`/app/${appSlug}/details`}>
             View App Details
           </Link>
         </Button>
