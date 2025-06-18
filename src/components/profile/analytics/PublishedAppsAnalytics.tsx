@@ -2,7 +2,7 @@
 import React from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Eye, Heart, Bookmark, Star, Calendar, BarChart3, Apps } from 'lucide-react';
+import { Eye, Heart, Bookmark, Star, Calendar, BarChart3, Package } from 'lucide-react';
 import { App } from '@/hooks/useApps';
 import AnalyticsOverview from './AnalyticsOverview';
 
@@ -16,7 +16,7 @@ const PublishedAppsAnalytics: React.FC<PublishedAppsAnalyticsProps> = ({ publish
       <Card className="border-0 shadow-lg">
         <CardContent className="text-center py-16">
           <div className="w-24 h-24 bg-gradient-to-br from-gray-100 to-gray-200 rounded-full flex items-center justify-center mx-auto mb-6">
-            <Apps className="w-12 h-12 text-gray-400" />
+            <Package className="w-12 h-12 text-gray-400" />
           </div>
           <h3 className="text-2xl font-semibold text-gray-900 mb-3">No Apps Published Yet</h3>
           <p className="text-gray-500 max-w-md mx-auto mb-6 text-lg">
@@ -97,7 +97,7 @@ const PublishedAppsAnalytics: React.FC<PublishedAppsAnalyticsProps> = ({ publish
       <Card className="border-0 shadow-lg">
         <CardHeader>
           <CardTitle className="flex items-center space-x-2">
-            <Apps className="w-5 h-5 text-gray-700" />
+            <Package className="w-5 h-5 text-gray-700" />
             <span>Individual App Performance</span>
           </CardTitle>
         </CardHeader>
@@ -110,7 +110,7 @@ const PublishedAppsAnalytics: React.FC<PublishedAppsAnalyticsProps> = ({ publish
                     {app.icon_url ? (
                       <img src={app.icon_url} alt={app.name} className="w-12 h-12 rounded-lg object-cover" />
                     ) : (
-                      <Apps className="w-8 h-8 text-gray-400" />
+                      <Package className="w-8 h-8 text-gray-400" />
                     )}
                   </div>
                   
