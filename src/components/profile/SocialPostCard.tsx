@@ -7,6 +7,10 @@ import { Button } from "@/components/ui/button";
 import { Link, useNavigate } from 'react-router-dom';
 import { App } from '@/hooks/useApps';
 import { generateSlug } from '@/utils/slugUtils';
+import { useAppInteractions } from '@/hooks/useAppInteractions';
+import { useAuth } from '@/contexts/AuthContext';
+import { toast } from '@/hooks/use-toast';
+import { cn } from '@/lib/utils';
 
 interface SocialPostCardProps {
   app: App;
@@ -14,7 +18,9 @@ interface SocialPostCardProps {
 
 const SocialPostCard: React.FC<SocialPostCardProps> = ({ app }) => {
   const navigate = useNavigate();
+  const { user } = useAuth();
   const appSlug = generateSlug(app.name);
+  const { isLiked, isBookmarked, toggleLike, toggleBookmark, isToggling } = useAppInteractions(app.id);
 
   const handleCardClick = (e: React.MouseEvent) => {
     // Don't trigger navigation if clicking on interactive elements
@@ -22,6 +28,73 @@ const SocialPostCard: React.FC<SocialPostCardProps> = ({ app }) => {
       return;
     }
     navigate(`/app/${appSlug}/details`);
+  };
+
+  const handleLike = () => {
+    if (!user) {
+      toast({
+        title: "Sign in required",
+        description: "Please sign in to like apps.",
+        variant: "destructive"
+      });
+      return;
+    }
+    toggleLike();
+  };
+
+  const handleBookmark = () => {
+    if (!user) {
+      toast({
+        title: "Sign in required",
+        description: "Please sign in to bookmark apps.",
+        variant: "destructive"
+      });
+      return;
+    }
+    toggleBookmark();
+  };
+
+  const handleComment = () => {
+    // Navigate to app details page where comments/reviews are shown
+    navigate(`/app/${appSlug}/details#reviews`);
+  };
+
+  const handleShare = async () => {
+    const shareUrl = `${window.location.origin}/app/${appSlug}/details`;
+    const shareData = {
+      title: app.name,
+      text: app.description,
+      url: shareUrl,
+    };
+
+    try {
+      if (navigator.share && navigator.canShare && navigator.canShare(shareData)) {
+        await navigator.share(shareData);
+      } else {
+        // Fallback to copying URL to clipboard
+        await navigator.clipboard.writeText(shareUrl);
+        toast({
+          title: "Link copied!",
+          description: "App link has been copied to your clipboard.",
+        });
+      }
+    } catch (error) {
+      console.error('Error sharing:', error);
+      // Fallback: copy to clipboard
+      try {
+        await navigator.clipboard.writeText(shareUrl);
+        toast({
+          title: "Link copied!",
+          description: "App link has been copied to your clipboard.",
+        });
+      } catch (clipboardError) {
+        toast({
+          title: "Share failed",
+          description: "Unable to share or copy link.",
+          variant: "destructive"
+        });
+      }
+    }
   };
 
   const formatNumber = (num: number) => {
@@ -122,23 +195,51 @@ const SocialPostCard: React.FC<SocialPostCardProps> = ({ app }) => {
         {/* Action Buttons */}
         <div className="flex items-center justify-between">
           <div className="flex items-center space-x-1">
-            <Button variant="ghost" size="sm" className="text-gray-600 hover:text-red-500 hover:bg-red-50">
-              <Heart className="w-4 h-4 mr-1" />
-              Like
+            <Button 
+              variant="ghost" 
+              size="sm" 
+              onClick={handleLike}
+              disabled={isToggling}
+              className={cn(
+                "text-gray-600 hover:bg-red-50 transition-colors",
+                isLiked ? "text-red-500 hover:text-red-600" : "hover:text-red-500"
+              )}
+            >
+              <Heart className={cn("w-4 h-4 mr-1", isLiked && "fill-current")} />
+              {isLiked ? 'Liked' : 'Like'}
             </Button>
-            <Button variant="ghost" size="sm" className="text-gray-600 hover:text-blue-500 hover:bg-blue-50">
+            <Button 
+              variant="ghost" 
+              size="sm" 
+              onClick={handleComment}
+              className="text-gray-600 hover:text-blue-500 hover:bg-blue-50"
+            >
               <MessageCircle className="w-4 h-4 mr-1" />
               Comment
             </Button>
-            <Button variant="ghost" size="sm" className="text-gray-600 hover:text-green-500 hover:bg-green-50">
+            <Button 
+              variant="ghost" 
+              size="sm" 
+              onClick={handleShare}
+              className="text-gray-600 hover:text-green-500 hover:bg-green-50"
+            >
               <Share className="w-4 h-4 mr-1" />
               Share
             </Button>
           </div>
           
           <div className="flex items-center space-x-2">
-            <Button variant="ghost" size="sm" className="text-gray-600 hover:text-yellow-500 hover:bg-yellow-50">
-              <Bookmark className="w-4 h-4" />
+            <Button 
+              variant="ghost" 
+              size="sm" 
+              onClick={handleBookmark}
+              disabled={isToggling}
+              className={cn(
+                "text-gray-600 hover:bg-yellow-50 transition-colors",
+                isBookmarked ? "text-yellow-600 hover:text-yellow-700" : "hover:text-yellow-500"
+              )}
+            >
+              <Bookmark className={cn("w-4 h-4", isBookmarked && "fill-current")} />
             </Button>
             <Button asChild size="sm" className="bg-blue-600 hover:bg-blue-700">
               <Link to={`/app/${appSlug}`}>
