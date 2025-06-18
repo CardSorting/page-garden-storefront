@@ -1,9 +1,11 @@
+
 import React from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { ArrowLeft, Github } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useApps } from '@/hooks/useApps';
 import { findAppBySlug, generateSlug } from '@/utils/slugUtils';
+import { AppActions } from '@/components/app-listing/AppActions';
 
 const AppIframe = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -142,6 +144,7 @@ const AppIframe = () => {
               <span className="text-gray-500">- {app.name} by {app.owner?.name}</span>
             </div>
             <div className="flex items-center space-x-4">
+              <AppActions appId={app.id} appName={app.name} compact={true} />
               <Button asChild variant="outline">
                 <Link to={`/app/${appSlug}`}>
                   Back to App
