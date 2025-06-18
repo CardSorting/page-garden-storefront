@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Calendar, MapPin, Globe, Edit3 } from 'lucide-react';
 import FollowButton from './FollowButton';
 import EditProfileDialog from './EditProfileDialog';
-import BadgeDisplay from './BadgeDisplay';
+import { BadgeDisplay } from './BadgeDisplay';
 
 interface ProfileHeaderProps {
   likedCount: number;

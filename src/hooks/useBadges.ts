@@ -28,7 +28,7 @@ export const useBadges = (userId?: string) => {
       // Get published apps count and total metrics
       const { data: apps } = await supabase
         .from('apps')
-        .select('like_count, view_count')
+        .select('id, like_count, view_count')
         .eq('user_id', userId);
 
       // Get follower count from profile
