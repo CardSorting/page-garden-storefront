@@ -64,8 +64,19 @@ const SocialPostCard: React.FC<SocialPostCardProps> = ({ app }) => {
   const handleComment = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
-    // Navigate to app details page where comments/reviews are shown
-    navigate(`/app/${appSlug}/details#reviews`);
+    
+    if (!user) {
+      toast({
+        title: "Sign in required",
+        description: "Please sign in to comment on apps.",
+        variant: "destructive"
+      });
+      return;
+    }
+    
+    // Use window.open to open the app details page in a new tab to avoid redirect loops
+    const detailsUrl = `/app/${appSlug}/details#reviews`;
+    window.open(detailsUrl, '_blank');
   };
 
   const handleShare = async (e: React.MouseEvent) => {
