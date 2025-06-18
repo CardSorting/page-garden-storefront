@@ -2,6 +2,7 @@
 import React from 'react';
 import { useSearchParams } from 'react-router-dom';
 import AppCard from '@/components/home/AppCard';
+import SocialPostCard from './SocialPostCard';
 import { App } from '@/hooks/useApps';
 
 interface AppsListProps {
@@ -56,10 +57,11 @@ const AppsList = ({ likedApps, bookmarkedApps, publishedApps, isLoading }: AppsL
   }
 
   return (
-    <div className="p-3 sm:p-4 lg:p-6">
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4 lg:gap-6">
+    <div className="max-w-2xl mx-auto px-4 py-6">
+      {/* Social Media Style Single Column Layout */}
+      <div className="space-y-0">
         {apps.map((app) => (
-          <AppCard key={app.id} app={app} />
+          <SocialPostCard key={app.id} app={app} />
         ))}
       </div>
     </div>
