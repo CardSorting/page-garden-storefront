@@ -23,7 +23,7 @@ export const AppHero: React.FC<AppHeroProps> = ({ app, isMobile = false, showAct
       <div className="space-y-4">
         <div className="flex items-start space-x-4">
           <div className="relative flex-shrink-0">
-            <div className="w-20 h-20 rounded-2xl overflow-hidden shadow-lg bg-gradient-to-br from-blue-500 to-purple-600">
+            <div className="w-20 h-20 rounded-2xl overflow-hidden shadow-lg bg-gradient-to-br from-orange-500 to-amber-600">
               {app.image_url ? (
                 <img src={app.image_url} alt={app.name} className="w-full h-full object-cover" />
               ) : (
@@ -41,10 +41,10 @@ export const AppHero: React.FC<AppHeroProps> = ({ app, isMobile = false, showAct
                 <AvatarImage src={app.owner?.avatar} />
                 <AvatarFallback className="text-xs">{app.owner?.name?.[0]}</AvatarFallback>
               </Avatar>
-              <span className="text-sm text-blue-600 font-medium">{app.owner?.name}</span>
+              <span className="text-sm text-orange-600 font-medium">{app.owner?.name}</span>
             </div>
             <div className="flex items-center space-x-2">
-              <Badge variant="secondary" className="text-xs px-2 py-1 bg-blue-50 text-blue-700 border-blue-200">
+              <Badge variant="secondary" className="text-xs px-2 py-1 bg-orange-50 text-orange-700 border-orange-200">
                 {app.category}
               </Badge>
               <div className="flex items-center space-x-1">
@@ -59,7 +59,7 @@ export const AppHero: React.FC<AppHeroProps> = ({ app, isMobile = false, showAct
           <Button 
             onClick={() => navigate(`/app-iframe/${appSlug}`)}
             size="lg" 
-            className="w-full h-12 bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 rounded-2xl text-base font-semibold shadow-lg hover:shadow-xl transition-all duration-200"
+            className="w-full h-12 bg-gradient-to-r from-orange-600 to-amber-700 hover:from-orange-700 hover:to-amber-800 rounded-2xl text-base font-semibold shadow-lg hover:shadow-xl transition-all duration-200"
           >
             <Play className="w-5 h-5 mr-2" />
             Launch App
@@ -72,7 +72,7 @@ export const AppHero: React.FC<AppHeroProps> = ({ app, isMobile = false, showAct
   return (
     <div className="flex items-start space-x-8">
       <div className="relative flex-shrink-0">
-        <div className="w-40 h-40 rounded-4xl overflow-hidden shadow-2xl bg-gradient-to-br from-blue-500 to-purple-600 ring-1 ring-black/5">
+        <div className="w-40 h-40 rounded-4xl overflow-hidden shadow-2xl bg-gradient-to-br from-orange-500 to-amber-600 ring-1 ring-black/5">
           {app.image_url ? (
             <img src={app.image_url} alt={app.name} className="w-full h-full object-cover" />
           ) : (
@@ -97,7 +97,7 @@ export const AppHero: React.FC<AppHeroProps> = ({ app, isMobile = false, showAct
             <AvatarFallback className="text-lg font-semibold">{app.owner?.name?.[0]}</AvatarFallback>
           </Avatar>
           <div>
-            <span className="text-xl text-blue-600 font-semibold">{app.owner?.name}</span>
+            <span className="text-xl text-orange-600 font-semibold">{app.owner?.name}</span>
             <p className="text-sm text-gray-500">Developer</p>
           </div>
           <div className="flex items-center space-x-1">
@@ -114,7 +114,7 @@ export const AppHero: React.FC<AppHeroProps> = ({ app, isMobile = false, showAct
             <Button 
               onClick={() => navigate(`/app-iframe/${appSlug}`)}
               size="lg" 
-              className="px-10 py-4 bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 rounded-2xl text-lg font-semibold shadow-xl hover:shadow-2xl transition-all duration-200"
+              className="px-10 py-4 bg-gradient-to-r from-orange-600 to-amber-700 hover:from-orange-700 hover:to-amber-800 rounded-2xl text-lg font-semibold shadow-xl hover:shadow-2xl transition-all duration-200"
             >
               <Play className="w-5 h-5 mr-2" />
               Launch App

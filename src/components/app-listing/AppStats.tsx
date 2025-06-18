@@ -24,8 +24,8 @@ export const AppStats: React.FC<AppStatsProps> = ({ app, isMobile = false }) => 
       icon: Eye,
       value: formatNumber(app.view_count || 0),
       label: 'Views',
-      color: 'text-blue-600',
-      bg: 'bg-blue-50'
+      color: 'text-orange-600',
+      bg: 'bg-orange-50'
     },
     {
       icon: Heart,
@@ -52,8 +52,8 @@ export const AppStats: React.FC<AppStatsProps> = ({ app, isMobile = false }) => 
       icon: Star,
       value: '4.5',
       label: 'Rating',
-      color: 'text-orange-500',
-      bg: 'bg-orange-50'
+      color: 'text-amber-500',
+      bg: 'bg-amber-50'
     }
   ];
 

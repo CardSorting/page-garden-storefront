@@ -37,7 +37,7 @@ export const AppInfoCard: React.FC<AppInfoCardProps> = ({ app, showDescription =
         <div className="space-y-5">
           <div className="flex items-center justify-between py-2">
             <div className="flex items-center space-x-3">
-              <Calendar className="w-5 h-5 text-blue-600" />
+              <Calendar className="w-5 h-5 text-orange-600" />
               <span className="text-sm font-medium text-gray-600">Updated</span>
             </div>
             <span className="text-sm font-semibold text-gray-900">{formatDate(app.updated_at || app.created_at)}</span>
@@ -54,7 +54,7 @@ export const AppInfoCard: React.FC<AppInfoCardProps> = ({ app, showDescription =
           {!showDescription && (
             <div className="flex items-center justify-between py-2">
               <div className="flex items-center space-x-3">
-                <Users className="w-5 h-5 text-orange-600" />
+                <Users className="w-5 h-5 text-amber-600" />
                 <span className="text-sm font-medium text-gray-600">Age rating</span>
               </div>
               <span className="text-sm font-semibold text-gray-900">4+</span>

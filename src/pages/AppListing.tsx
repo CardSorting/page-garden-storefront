@@ -47,7 +47,7 @@ const AppListing = () => {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-gray-50 to-white">
+      <div className="min-h-screen bg-gradient-to-br from-orange-50 via-amber-50 to-yellow-50">
         <div className="animate-pulse">
           {/* Modern loading skeleton */}
           <div className="h-16 bg-white border-b border-gray-100"></div>
@@ -77,14 +77,14 @@ const AppListing = () => {
 
   if (!app) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-gray-50 to-white flex items-center justify-center">
+      <div className="min-h-screen bg-gradient-to-br from-orange-50 via-amber-50 to-yellow-50 flex items-center justify-center">
         <div className="text-center max-w-md mx-auto px-6">
-          <div className="w-32 h-32 bg-gradient-to-br from-gray-100 to-gray-200 rounded-full flex items-center justify-center mx-auto mb-8 shadow-lg">
-            <ExternalLink className="w-16 h-16 text-gray-400" />
+          <div className="w-32 h-32 bg-gradient-to-br from-orange-100 to-amber-200 rounded-full flex items-center justify-center mx-auto mb-8 shadow-lg">
+            <ExternalLink className="w-16 h-16 text-orange-400" />
           </div>
           <h1 className="text-4xl font-bold text-gray-900 mb-4">App Not Found</h1>
           <p className="text-gray-600 mb-8 text-lg leading-relaxed">The app you're looking for doesn't exist or has been removed.</p>
-          <Button asChild size="lg" className="px-8 py-3 rounded-full bg-black text-white hover:bg-gray-800 shadow-lg">
+          <Button asChild size="lg" className="px-8 py-3 rounded-full bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white shadow-lg">
             <Link to="/">
               <ArrowLeft className="w-5 h-5 mr-2" />
               Back to Store
@@ -109,7 +109,7 @@ const AppListing = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 via-white to-blue-50/20">
+    <div className="min-h-screen bg-gradient-to-br from-orange-50 via-amber-50 to-yellow-50">
       {/* Modern Navigation Header */}
       <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-xl border-b border-gray-100/50 shadow-sm">
         <div className="max-w-6xl mx-auto flex items-center justify-between px-4 py-3">
@@ -136,7 +136,7 @@ const AppListing = () => {
             {/* App Header Section */}
             <div className="flex items-start space-x-4 lg:space-x-6">
               <div className="relative flex-shrink-0">
-                <div className="w-20 h-20 lg:w-32 lg:h-32 rounded-3xl lg:rounded-4xl overflow-hidden shadow-xl bg-gradient-to-br from-blue-500 to-purple-600 ring-1 ring-black/5">
+                <div className="w-20 h-20 lg:w-32 lg:h-32 rounded-3xl lg:rounded-4xl overflow-hidden shadow-xl bg-gradient-to-br from-orange-500 to-amber-600 ring-1 ring-black/5">
                   {app.image_url ? (
                     <img src={app.image_url} alt={app.name} className="w-full h-full object-cover" />
                   ) : (
@@ -150,7 +150,7 @@ const AppListing = () => {
               <div className="flex-1 min-w-0">
                 <h1 className="text-2xl lg:text-4xl font-bold text-gray-900 mb-2 lg:mb-3 leading-tight">{app.name}</h1>
                 <div className="flex items-center space-x-3 mb-3 lg:mb-4">
-                  <span className="text-blue-600 font-medium text-sm lg:text-base">{app.owner?.name}</span>
+                  <span className="text-orange-600 font-medium text-sm lg:text-base">{app.owner?.name}</span>
                   <span className="w-1 h-1 bg-gray-300 rounded-full"></span>
                   <span className="text-gray-500 text-sm lg:text-base">{app.category}</span>
                 </div>
@@ -159,7 +159,7 @@ const AppListing = () => {
                 <Button 
                   onClick={() => window.location.href = `/app-iframe/${appSlug}`}
                   size="lg" 
-                  className="w-full lg:w-auto px-8 py-3 bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 rounded-2xl text-base font-semibold shadow-lg hover:shadow-xl transition-all duration-200"
+                  className="w-full lg:w-auto px-8 py-3 bg-gradient-to-r from-orange-600 to-amber-700 hover:from-orange-700 hover:to-amber-800 rounded-2xl text-base font-semibold shadow-lg hover:shadow-xl transition-all duration-200"
                 >
                   <Play className="w-5 h-5 mr-2" />
                   Launch App
@@ -214,7 +214,7 @@ const AppListing = () => {
                   {!userReview && (
                     <Button
                       onClick={() => setShowReviewForm(!showReviewForm)}
-                      className="bg-blue-600 hover:bg-blue-700 rounded-xl"
+                      className="bg-orange-600 hover:bg-orange-700 rounded-xl"
                     >
                       Write Review
                     </Button>
