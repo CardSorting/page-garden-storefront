@@ -3,7 +3,7 @@ import React from 'react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
-import { Calendar, MapPin, Globe } from 'lucide-react';
+import { Calendar, MapPin, Globe, Users, Heart } from 'lucide-react';
 import { App } from '@/hooks/useApps';
 import { useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
@@ -42,6 +42,16 @@ export const DeveloperCard: React.FC<DeveloperCardProps> = ({ app }) => {
     }
   };
 
+  const handleWebsiteClick = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    if (profileData?.website) {
+      const websiteUrl = profileData.website.startsWith('http') 
+        ? profileData.website 
+        : `https://${profileData.website}`;
+      window.open(websiteUrl, '_blank');
+    }
+  };
+
   // Use real profile data
   const displayName = profileData?.full_name || profileData?.username || 'Anonymous Developer';
   const displayUsername = profileData?.username || 'developer';
@@ -54,95 +64,106 @@ export const DeveloperCard: React.FC<DeveloperCardProps> = ({ app }) => {
   const followerCount = profileData?.follower_count || 0;
 
   return (
-    <Card className="shadow-lg border-0 bg-white/80 backdrop-blur-sm hover:shadow-xl transition-all duration-200">
-      <CardContent className="p-6">
-        <h3 className="text-lg font-semibold text-gray-900 mb-4">Developer</h3>
-        
-        {/* Profile Card */}
-        <div className="space-y-4">
-          {/* Header with Avatar and Basic Info */}
-          <div className="flex items-start space-x-4">
-            <Avatar className="w-16 h-16 ring-2 ring-white shadow-lg">
-              <AvatarImage 
-                src={displayAvatar} 
-                alt={displayName} 
-              />
-              <AvatarFallback className="bg-gradient-to-br from-blue-500 to-purple-600 text-white text-lg font-bold">
-                {displayName[0]?.toUpperCase()}
-              </AvatarFallback>
-            </Avatar>
-            
-            <div className="flex-1">
-              <h4 className="text-lg font-bold text-gray-900 mb-1">
-                {displayName}
-              </h4>
-              <p className="text-gray-500 text-sm mb-2">
-                @{displayUsername}
-              </p>
-              
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={handleProfileClick}
-                className="text-xs"
-              >
-                View Profile
-              </Button>
-            </div>
+    <Card className="overflow-hidden border-0 bg-white/95 backdrop-blur-md shadow-lg hover:shadow-xl transition-all duration-300 ease-out transform hover:scale-[1.02] active:scale-[0.98]">
+      <CardContent className="p-0">
+        {/* Header */}
+        <div className="px-5 pt-5 pb-3">
+          <div className="flex items-center justify-between mb-3">
+            <h3 className="text-lg font-semibold text-gray-900 tracking-tight">Developer</h3>
+            <div className="w-2 h-2 bg-green-500 rounded-full shadow-sm"></div>
           </div>
-
-          {/* Bio */}
-          {displayBio && (
-            <p className="text-gray-700 text-sm leading-relaxed">
-              {displayBio}
-            </p>
-          )}
-
-          {/* Profile details */}
-          <div className="flex flex-wrap items-center gap-3 text-gray-500 text-xs">
-            <div className="flex items-center">
-              <Calendar className="w-3 h-3 mr-1" />
-              <span>
-                Joined {joinedDate.toLocaleDateString('en-US', { month: 'short', year: 'numeric' })}
-              </span>
-            </div>
-            
-            {displayLocation && (
-              <div className="flex items-center">
-                <MapPin className="w-3 h-3 mr-1" />
-                <span>{displayLocation}</span>
+          
+          {/* Main Profile Section */}
+          <div 
+            className="group cursor-pointer"
+            onClick={handleProfileClick}
+          >
+            <div className="flex items-start space-x-4 mb-4">
+              {/* Avatar with enhanced styling */}
+              <div className="relative">
+                <Avatar className="w-14 h-14 ring-3 ring-white shadow-lg group-hover:ring-blue-100 transition-all duration-200">
+                  <AvatarImage 
+                    src={displayAvatar} 
+                    alt={displayName}
+                    className="object-cover"
+                  />
+                  <AvatarFallback className="bg-gradient-to-br from-blue-500 to-purple-600 text-white text-lg font-semibold">
+                    {displayName.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2)}
+                  </AvatarFallback>
+                </Avatar>
+                {/* Online indicator */}
+                <div className="absolute -bottom-0.5 -right-0.5 w-4 h-4 bg-green-500 border-2 border-white rounded-full shadow-sm"></div>
               </div>
+              
+              {/* Name and username */}
+              <div className="flex-1 min-w-0">
+                <h4 className="text-base font-semibold text-gray-900 mb-0.5 truncate group-hover:text-blue-600 transition-colors duration-200">
+                  {displayName}
+                </h4>
+                <p className="text-sm text-gray-500 mb-2 truncate">
+                  @{displayUsername}
+                </p>
+                
+                {/* Quick stats */}
+                <div className="flex items-center space-x-4 text-xs text-gray-500">
+                  <div className="flex items-center space-x-1">
+                    <Users className="w-3 h-3" />
+                    <span className="font-medium text-gray-900">{followerCount}</span>
+                    <span>followers</span>
+                  </div>
+                  <div className="w-1 h-1 bg-gray-300 rounded-full"></div>
+                  <div className="flex items-center space-x-1">
+                    <span className="font-medium text-gray-900">{followingCount}</span>
+                    <span>following</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Bio */}
+            {displayBio && (
+              <p className="text-sm text-gray-700 leading-relaxed mb-4 line-clamp-2 group-hover:text-gray-900 transition-colors duration-200">
+                {displayBio}
+              </p>
             )}
-          </div>
 
-          {/* Stats */}
-          <div className="flex items-center gap-4 text-xs">
-            <div className="flex items-center space-x-1">
-              <span className="font-bold text-gray-900">{followingCount}</span>
-              <span className="text-gray-500">Following</span>
-            </div>
-            <div className="flex items-center space-x-1">
-              <span className="font-bold text-gray-900">{followerCount}</span>
-              <span className="text-gray-500">Followers</span>
+            {/* Meta information */}
+            <div className="flex flex-wrap items-center gap-3 text-xs text-gray-500 mb-4">
+              <div className="flex items-center space-x-1">
+                <Calendar className="w-3 h-3 text-gray-400" />
+                <span>Joined {joinedDate.toLocaleDateString('en-US', { month: 'short', year: 'numeric' })}</span>
+              </div>
+              
+              {displayLocation && (
+                <>
+                  <div className="w-1 h-1 bg-gray-300 rounded-full"></div>
+                  <div className="flex items-center space-x-1">
+                    <MapPin className="w-3 h-3 text-gray-400" />
+                    <span className="truncate max-w-[120px]">{displayLocation}</span>
+                  </div>
+                </>
+              )}
             </div>
           </div>
+        </div>
 
-          {/* Website button */}
+        {/* Action buttons */}
+        <div className="px-5 pb-5 space-y-2">
+          <Button 
+            onClick={handleProfileClick}
+            className="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2.5 rounded-xl transition-all duration-200 shadow-sm hover:shadow-md active:scale-95"
+          >
+            View Profile
+          </Button>
+          
           {displayWebsite && (
             <Button 
               variant="outline" 
-              size="sm" 
-              className="w-full text-xs"
-              onClick={(e) => {
-                e.stopPropagation();
-                const websiteUrl = displayWebsite.startsWith('http') 
-                  ? displayWebsite 
-                  : `https://${displayWebsite}`;
-                window.open(websiteUrl, '_blank');
-              }}
+              onClick={handleWebsiteClick}
+              className="w-full border-gray-200 hover:bg-gray-50 text-gray-700 font-medium py-2.5 rounded-xl transition-all duration-200 hover:border-gray-300 active:scale-95"
             >
-              <Globe className="w-3 h-3 mr-1" />
-              Website
+              <Globe className="w-4 h-4 mr-2 text-gray-500" />
+              Visit Website
             </Button>
           )}
         </div>
