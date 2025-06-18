@@ -20,7 +20,7 @@ const ProfileSidebar = () => {
       <div className="p-4 xl:p-6">
         {/* Logo/Brand */}
         <div className="mb-6 xl:mb-8">
-          <h1 className="text-xl xl:text-2xl font-bold text-gray-900">AppStore</h1>
+          <h1 className="text-xl xl:text-2xl font-bold text-gray-900">EggPlays</h1>
         </div>
 
         {/* Navigation */}

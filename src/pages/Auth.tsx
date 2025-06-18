@@ -45,10 +45,10 @@ const Auth = () => {
             <Github className="w-6 h-6 text-white" />
           </div>
           <CardTitle className="text-2xl bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-            GitHub App Store
+            EggPlays
           </CardTitle>
           <CardDescription>
-            Sign in with your GitHub account to showcase and discover amazing apps
+            Sign in with your GitHub account to showcase and discover amazing games and apps
           </CardDescription>
         </CardHeader>
 

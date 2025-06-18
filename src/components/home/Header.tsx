@@ -19,8 +19,8 @@ const Header: React.FC<HeaderProps> = ({ user, onSignOut }) => {
               <Github className="w-4 h-4 sm:w-6 sm:h-6 text-white" />
             </div>
             <h1 className="text-lg sm:text-2xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-              <span className="hidden sm:inline">GitHub App Store</span>
-              <span className="sm:hidden">App Store</span>
+              <span className="hidden sm:inline">EggPlays</span>
+              <span className="sm:hidden">EggPlays</span>
             </h1>
           </div>
           

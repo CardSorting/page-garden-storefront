@@ -28,24 +28,24 @@ export const SocialShare: React.FC<SocialShareProps> = ({
   const shareData = {
     url: encodeURIComponent(url),
     title: encodeURIComponent(title),
-    description: encodeURIComponent(description || `Discover ${title} - A powerful web application built by talented developers. Try it now on GitHub App Store!`),
+    description: encodeURIComponent(description || `Discover ${title} - A powerful web application built by talented developers. Try it now on EggPlays!`),
   };
 
   // Enhanced sharing text for better SEO and engagement
-  const twitterText = encodeURIComponent(`🚀 Just discovered "${title}" on GitHub App Store! ${description ? description : `Amazing web app that you need to check out.`} #GitHubAppStore #WebDev #OpenSource`);
+  const twitterText = encodeURIComponent(`🚀 Just discovered "${title}" on EggPlays! ${description ? description : `Amazing web app that you need to check out.`} #EggPlays #WebDev #OpenSource`);
   const linkedinText = encodeURIComponent(`Professional recommendation: "${title}" - ${description || `An innovative web application showcasing excellent development skills.`} Perfect for developers and tech enthusiasts.`);
 
   const socialPlatforms = [
     {
       name: 'Twitter',
       icon: Twitter,
-      url: `https://twitter.com/intent/tweet?text=${twitterText}&url=${shareData.url}&hashtags=GitHubAppStore,WebDev,OpenSource`,
+      url: `https://twitter.com/intent/tweet?text=${twitterText}&url=${shareData.url}&hashtags=EggPlays,WebDev,OpenSource`,
       color: 'text-blue-400 hover:text-blue-500',
     },
     {
       name: 'Facebook',
       icon: Facebook,
-      url: `https://www.facebook.com/sharer/sharer.php?u=${shareData.url}&quote=${encodeURIComponent(`Check out "${title}" - ${description || 'An amazing web application on GitHub App Store!'}`)}`,
+      url: `https://www.facebook.com/sharer/sharer.php?u=${shareData.url}&quote=${encodeURIComponent(`Check out "${title}" - ${description || 'An amazing web application on EggPlays!'}`)}`,
       color: 'text-blue-600 hover:text-blue-700',
     },
     {
@@ -82,8 +82,8 @@ export const SocialShare: React.FC<SocialShareProps> = ({
     if (navigator.share) {
       try {
         await navigator.share({
-          title: `${title} - GitHub App Store`,
-          text: description || `Discover this amazing web application: ${title}. Built with passion and shared on GitHub App Store.`,
+          title: `${title} - EggPlays`,
+          text: description || `Discover this amazing web application: ${title}. Built with passion and shared on EggPlays.`,
           url: url,
         });
       } catch (error) {
