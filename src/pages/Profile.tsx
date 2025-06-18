@@ -1,9 +1,8 @@
-
 import React from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
-import { Link } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 import { User, ArrowLeft } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import ProfileLayout from '@/components/profile/ProfileLayout';
@@ -30,12 +29,15 @@ interface AppWithProfile {
 
 const Profile = () => {
   const { user } = useAuth();
+  const { userId } = useParams<{ userId: string }>();
+  const targetUserId = userId || user?.id;
+  const isOwnProfile = !userId || userId === user?.id;
 
   // Get user's published apps
   const { data: publishedApps = [], isLoading: publishedLoading } = useQuery({
-    queryKey: ['user-published-apps', user?.id],
+    queryKey: ['user-published-apps', targetUserId],
     queryFn: async (): Promise<AppWithProfile[]> => {
-      if (!user) return [];
+      if (!targetUserId) return [];
       
       // Get apps published by the user
       const { data: apps, error: appsError } = await supabase
@@ -51,7 +53,7 @@ const Profile = () => {
           created_at,
           user_id
         `)
-        .eq('user_id', user.id)
+        .eq('user_id', targetUserId)
         .order('created_at', { ascending: false });
 
       if (appsError) throw appsError;
@@ -61,7 +63,7 @@ const Profile = () => {
       const { data: profiles, error: profilesError } = await supabase
         .from('profiles')
         .select('id, full_name, username, avatar_url')
-        .eq('id', user.id)
+        .eq('id', targetUserId)
         .single();
 
       if (profilesError) console.error('Error fetching profile:', profilesError);
@@ -72,20 +74,20 @@ const Profile = () => {
         profiles: profiles || null
       }));
     },
-    enabled: !!user
+    enabled: !!targetUserId
   });
 
-  // Get user's liked apps
+  // Only get liked/bookmarked apps for own profile
   const { data: likedApps = [], isLoading: likesLoading } = useQuery({
-    queryKey: ['user-liked-apps', user?.id],
+    queryKey: ['user-liked-apps', targetUserId],
     queryFn: async (): Promise<AppWithProfile[]> => {
-      if (!user) return [];
+      if (!targetUserId || !isOwnProfile) return [];
       
       // First get the app interactions
       const { data: interactions, error: interactionsError } = await supabase
         .from('app_interactions')
         .select('app_id')
-        .eq('user_id', user.id)
+        .eq('user_id', targetUserId)
         .eq('interaction_type', 'like');
 
       if (interactionsError) throw interactionsError;
@@ -129,20 +131,19 @@ const Profile = () => {
         profiles: profiles?.find(profile => profile.id === app.user_id) || null
       }));
     },
-    enabled: !!user
+    enabled: !!targetUserId && isOwnProfile
   });
 
-  // Get user's bookmarked apps
   const { data: bookmarkedApps = [], isLoading: bookmarksLoading } = useQuery({
-    queryKey: ['user-bookmarked-apps', user?.id],
+    queryKey: ['user-bookmarked-apps', targetUserId],
     queryFn: async (): Promise<AppWithProfile[]> => {
-      if (!user) return [];
+      if (!targetUserId || !isOwnProfile) return [];
       
       // First get the app interactions
       const { data: interactions, error: interactionsError } = await supabase
         .from('app_interactions')
         .select('app_id')
-        .eq('user_id', user.id)
+        .eq('user_id', targetUserId)
         .eq('interaction_type', 'bookmark');
 
       if (interactionsError) throw interactionsError;
@@ -186,10 +187,30 @@ const Profile = () => {
         profiles: profiles?.find(profile => profile.id === app.user_id) || null
       }));
     },
-    enabled: !!user
+    enabled: !!targetUserId && isOwnProfile
   });
 
-  if (!user) {
+  if (!targetUserId) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-gray-50 to-white flex items-center justify-center">
+        <div className="text-center max-w-md mx-auto px-6">
+          <div className="w-32 h-32 bg-gradient-to-br from-gray-100 to-gray-200 rounded-full flex items-center justify-center mx-auto mb-8 shadow-lg">
+            <User className="w-16 h-16 text-gray-400" />
+          </div>
+          <h1 className="text-4xl font-bold text-gray-900 mb-4">User Not Found</h1>
+          <p className="text-gray-600 mb-8 text-lg leading-relaxed">The user profile you're looking for doesn't exist.</p>
+          <Button asChild size="lg" className="px-8 py-3 rounded-full bg-black text-white hover:bg-gray-800 shadow-lg">
+            <Link to="/">
+              <ArrowLeft className="w-5 h-5 mr-2" />
+              Go Home
+            </Link>
+          </Button>
+        </div>
+      </div>
+    );
+  }
+
+  if (!user && isOwnProfile) {
     return (
       <div className="min-h-screen bg-gradient-to-br from-gray-50 to-white flex items-center justify-center">
         <div className="text-center max-w-md mx-auto px-6">
@@ -213,7 +234,8 @@ const Profile = () => {
     <ProfileLayout>
       <ProfileHeader 
         likedCount={likedApps.length} 
-        bookmarkedCount={bookmarkedApps.length} 
+        bookmarkedCount={bookmarkedApps.length}
+        userId={userId}
       />
       <ProfileTabs 
         likedCount={likedApps.length} 
