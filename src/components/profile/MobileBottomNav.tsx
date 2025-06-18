@@ -1,7 +1,7 @@
 
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Home, User, Settings, Bell, Mail, Bookmark } from 'lucide-react';
+import { Home, User, Bell, Mail, Bookmark } from 'lucide-react';
 
 const MobileBottomNav = () => {
   const location = useLocation();
@@ -12,7 +12,6 @@ const MobileBottomNav = () => {
     { icon: Mail, label: 'Messages', href: '/messages' },
     { icon: Bookmark, label: 'Bookmarks', href: '/profile?tab=bookmarks' },
     { icon: User, label: 'Profile', href: '/profile' },
-    { icon: Settings, label: 'Settings', href: '/settings' },
   ];
 
   return (
