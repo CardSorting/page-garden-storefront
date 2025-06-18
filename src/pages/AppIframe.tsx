@@ -1,5 +1,6 @@
+
 import React from 'react';
-import { useParams, Link } from 'react-router-dom';
+import { useParams, Link, useNavigate } from 'react-router-dom';
 import { ArrowLeft, Egg, Share, MoreVertical } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useApps } from '@/hooks/useApps';
@@ -9,12 +10,23 @@ import { AppActions } from '@/components/app-listing/AppActions';
 const AppIframe = () => {
   const { slug } = useParams<{ slug: string }>();
   const { apps, isLoading } = useApps();
+  const navigate = useNavigate();
 
   console.log('AppIframe - App slug:', slug);
   console.log('AppIframe - All apps:', apps);
 
   const app = slug ? findAppBySlug(apps, slug) : null;
+  const appSlug = app ? generateSlug(app.name) : '';
   console.log('AppIframe - Found app:', app);
+
+  // Navigate back to app details page
+  const handleBackNavigation = () => {
+    if (appSlug) {
+      navigate(`/app/${appSlug}/details`);
+    } else {
+      navigate('/'); // Fallback to home if no app found
+    }
+  };
 
   if (isLoading) {
     return (
@@ -31,10 +43,8 @@ const AppIframe = () => {
                   EggPlays
                 </h1>
               </div>
-              <Button asChild variant="ghost" size="icon" className="w-8 h-8 sm:w-10 sm:h-10 rounded-full hover:bg-gray-100 transition-colors">
-                <Link to="/">
-                  <ArrowLeft className="w-4 h-4 sm:w-5 sm:h-5" />
-                </Link>
+              <Button variant="ghost" size="icon" onClick={handleBackNavigation} className="w-8 h-8 sm:w-10 sm:h-10 rounded-full hover:bg-gray-100 transition-colors">
+                <ArrowLeft className="w-4 h-4 sm:w-5 sm:h-5" />
               </Button>
             </div>
           </div>
@@ -62,10 +72,8 @@ const AppIframe = () => {
                   EggPlays
                 </h1>
               </div>
-              <Button asChild variant="ghost" size="icon" className="w-8 h-8 sm:w-10 sm:h-10 rounded-full hover:bg-gray-100 transition-colors">
-                <Link to="/">
-                  <ArrowLeft className="w-4 h-4 sm:w-5 sm:h-5" />
-                </Link>
+              <Button variant="ghost" size="icon" onClick={handleBackNavigation} className="w-8 h-8 sm:w-10 sm:h-10 rounded-full hover:bg-gray-100 transition-colors">
+                <ArrowLeft className="w-4 h-4 sm:w-5 sm:h-5" />
               </Button>
             </div>
           </div>
@@ -83,7 +91,6 @@ const AppIframe = () => {
 
   // Use demo_url if available, otherwise use github_url, otherwise show placeholder
   const iframeUrl = app.demo_url || app.github_url;
-  const appSlug = generateSlug(app.name);
   
   if (!iframeUrl) {
     return (
@@ -113,10 +120,8 @@ const AppIframe = () => {
                     App Details
                   </Link>
                 </Button>
-                <Button asChild variant="ghost" size="icon" className="w-8 h-8 sm:w-10 sm:h-10 rounded-full hover:bg-gray-100 transition-colors">
-                  <Link to="/">
-                    <ArrowLeft className="w-4 h-4 sm:w-5 sm:h-5" />
-                  </Link>
+                <Button variant="ghost" size="icon" onClick={handleBackNavigation} className="w-8 h-8 sm:w-10 sm:h-10 rounded-full hover:bg-gray-100 transition-colors">
+                  <ArrowLeft className="w-4 h-4 sm:w-5 sm:h-5" />
                 </Button>
               </div>
             </div>
@@ -190,10 +195,8 @@ const AppIframe = () => {
                 </Button>
               </div>
               
-              <Button asChild variant="ghost" size="icon" className="w-8 h-8 sm:w-10 sm:h-10 rounded-full hover:bg-gray-100 transition-colors">
-                <Link to="/">
-                  <ArrowLeft className="w-4 h-4 sm:w-5 sm:h-5" />
-                </Link>
+              <Button variant="ghost" size="icon" onClick={handleBackNavigation} className="w-8 h-8 sm:w-10 sm:h-10 rounded-full hover:bg-gray-100 transition-colors">
+                <ArrowLeft className="w-4 h-4 sm:w-5 sm:h-5" />
               </Button>
             </div>
           </div>
