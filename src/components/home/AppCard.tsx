@@ -1,6 +1,6 @@
 
 import React from 'react';
-import { Star, Users, Calendar, ExternalLink } from 'lucide-react';
+import { Star, Users, Calendar, ExternalLink, Eye, Heart } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -22,6 +22,16 @@ const AppCard: React.FC<AppCardProps> = ({ app }) => {
       return;
     }
     navigate(`/app/${appSlug}/details`);
+  };
+
+  const formatNumber = (num: number) => {
+    if (num >= 1000000) {
+      return `${(num / 1000000).toFixed(1)}M`;
+    }
+    if (num >= 1000) {
+      return `${(num / 1000).toFixed(1)}K`;
+    }
+    return num.toString();
   };
 
   return (
@@ -56,23 +66,26 @@ const AppCard: React.FC<AppCardProps> = ({ app }) => {
       <CardContent className="pt-0 px-4 sm:px-6 pb-4 sm:pb-6 flex-1 flex flex-col">
         <div className="flex items-center space-x-3 sm:space-x-4 text-xs sm:text-sm text-gray-500 mb-3 sm:mb-4">
           <div className="flex items-center space-x-1">
+            <Eye className="w-3 h-3 sm:w-4 sm:h-4 text-orange-400" />
+            <span>{formatNumber(app.view_count || 0)}</span>
+          </div>
+          <div className="flex items-center space-x-1">
+            <Heart className="w-3 h-3 sm:w-4 sm:h-4 text-red-400" />
+            <span>{formatNumber(app.like_count || 0)}</span>
+          </div>
+          <div className="flex items-center space-x-1">
             <Star className="w-3 h-3 sm:w-4 sm:h-4 text-yellow-400 fill-current" />
-            <span>{app.stars}</span>
-          </div>
-          <div className="flex items-center space-x-1">
-            <Users className="w-3 h-3 sm:w-4 sm:h-4" />
-            <span>{app.forks}</span>
-          </div>
-          <div className="flex items-center space-x-1">
-            <Calendar className="w-3 h-3 sm:w-4 sm:h-4" />
-            <span className="hidden sm:inline">{new Date(app.created_at).toLocaleDateString()}</span>
-            <span className="sm:hidden">{new Date(app.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}</span>
+            <span>{formatNumber(app.review_count || 0)}</span>
           </div>
         </div>
 
         <div className="flex items-center space-x-2 mb-3 sm:mb-4">
           <img src={app.owner?.avatar} alt={app.owner?.name} className="w-5 h-5 sm:w-6 sm:h-6 rounded-full" />
           <span className="text-xs sm:text-sm text-gray-600 truncate">{app.owner?.name}</span>
+          <span className="text-xs text-gray-400">•</span>
+          <span className="text-xs text-gray-400">
+            {new Date(app.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
+          </span>
         </div>
 
         <div className="flex flex-wrap gap-1 mb-3 sm:mb-4">
