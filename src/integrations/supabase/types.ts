@@ -104,6 +104,7 @@ export type Database = {
       profiles: {
         Row: {
           avatar_url: string | null
+          bio: string | null
           created_at: string | null
           follower_count: number | null
           following_count: number | null
@@ -112,11 +113,14 @@ export type Database = {
           github_connected_at: string | null
           github_username: string | null
           id: string
+          location: string | null
           updated_at: string | null
           username: string | null
+          website: string | null
         }
         Insert: {
           avatar_url?: string | null
+          bio?: string | null
           created_at?: string | null
           follower_count?: number | null
           following_count?: number | null
@@ -125,11 +129,14 @@ export type Database = {
           github_connected_at?: string | null
           github_username?: string | null
           id: string
+          location?: string | null
           updated_at?: string | null
           username?: string | null
+          website?: string | null
         }
         Update: {
           avatar_url?: string | null
+          bio?: string | null
           created_at?: string | null
           follower_count?: number | null
           following_count?: number | null
@@ -138,8 +145,10 @@ export type Database = {
           github_connected_at?: string | null
           github_username?: string | null
           id?: string
+          location?: string | null
           updated_at?: string | null
           username?: string | null
+          website?: string | null
         }
         Relationships: []
       }

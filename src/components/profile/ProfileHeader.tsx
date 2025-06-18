@@ -1,11 +1,13 @@
 
-import React from 'react';
+import React, { useState } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
-import { Calendar } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Calendar, MapPin, Globe, Edit3 } from 'lucide-react';
 import FollowButton from './FollowButton';
+import EditProfileDialog from './EditProfileDialog';
 
 interface ProfileHeaderProps {
   likedCount: number;
@@ -17,6 +19,7 @@ const ProfileHeader = ({ likedCount, bookmarkedCount, userId }: ProfileHeaderPro
   const { user } = useAuth();
   const targetUserId = userId || user?.id;
   const isOwnProfile = !userId || userId === user?.id;
+  const [editDialogOpen, setEditDialogOpen] = useState(false);
 
   // Get user profile data including follower/following counts
   const { data: profileData } = useQuery({
@@ -48,7 +51,7 @@ const ProfileHeader = ({ likedCount, bookmarkedCount, userId }: ProfileHeaderPro
       
       {/* Profile Info */}
       <div className="px-4 sm:px-6 pb-4 sm:pb-6">
-        {/* Avatar and Follow Button */}
+        {/* Avatar and Follow/Edit Button */}
         <div className="flex items-end justify-between -mt-12 sm:-mt-16 mb-4">
           <Avatar className="w-24 h-24 sm:w-32 sm:h-32 border-4 border-white shadow-lg">
             <AvatarImage 
@@ -60,11 +63,21 @@ const ProfileHeader = ({ likedCount, bookmarkedCount, userId }: ProfileHeaderPro
             </AvatarFallback>
           </Avatar>
           
-          {!isOwnProfile && targetUserId && (
-            <div className="mb-4">
+          <div className="mb-4">
+            {isOwnProfile ? (
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => setEditDialogOpen(true)}
+                className="flex items-center space-x-2"
+              >
+                <Edit3 className="w-4 h-4" />
+                <span>Edit Profile</span>
+              </Button>
+            ) : targetUserId && (
               <FollowButton userId={targetUserId} />
-            </div>
-          )}
+            )}
+          </div>
         </div>
 
         {/* User Details */}
@@ -76,11 +89,42 @@ const ProfileHeader = ({ likedCount, bookmarkedCount, userId }: ProfileHeaderPro
             @{displayProfile?.username || displayUser?.email?.split('@')[0]}
           </p>
           
-          <div className="flex items-center text-gray-500 text-xs sm:text-sm mb-4">
-            <Calendar className="w-3 h-3 sm:w-4 sm:h-4 mr-2" />
-            <span>
-              Joined {new Date(displayUser?.created_at || displayProfile?.created_at || Date.now()).toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}
-            </span>
+          {/* Bio */}
+          {displayProfile?.bio && (
+            <p className="text-gray-700 mb-3 text-sm sm:text-base">
+              {displayProfile.bio}
+            </p>
+          )}
+
+          {/* Profile Details */}
+          <div className="flex flex-wrap items-center gap-4 text-gray-500 text-xs sm:text-sm mb-4">
+            <div className="flex items-center">
+              <Calendar className="w-3 h-3 sm:w-4 sm:h-4 mr-2" />
+              <span>
+                Joined {new Date(displayUser?.created_at || displayProfile?.created_at || Date.now()).toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}
+              </span>
+            </div>
+            
+            {displayProfile?.location && (
+              <div className="flex items-center">
+                <MapPin className="w-3 h-3 sm:w-4 sm:h-4 mr-2" />
+                <span>{displayProfile.location}</span>
+              </div>
+            )}
+            
+            {displayProfile?.website && (
+              <div className="flex items-center">
+                <Globe className="w-3 h-3 sm:w-4 sm:h-4 mr-2" />
+                <a 
+                  href={displayProfile.website.startsWith('http') ? displayProfile.website : `https://${displayProfile.website}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-blue-600 hover:underline"
+                >
+                  {displayProfile.website.replace(/^https?:\/\//, '')}
+                </a>
+              </div>
+            )}
           </div>
         </div>
 
@@ -108,6 +152,19 @@ const ProfileHeader = ({ likedCount, bookmarkedCount, userId }: ProfileHeaderPro
           )}
         </div>
       </div>
+
+      {/* Edit Profile Dialog */}
+      {isOwnProfile && (
+        <EditProfileDialog
+          open={editDialogOpen}
+          onOpenChange={setEditDialogOpen}
+          initialData={{
+            bio: displayProfile?.bio,
+            location: displayProfile?.location,
+            website: displayProfile?.website,
+          }}
+        />
+      )}
     </div>
   );
 };
