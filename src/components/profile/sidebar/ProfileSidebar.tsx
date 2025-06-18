@@ -3,19 +3,17 @@ import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Home, User, Settings, Bell, Mail, Bookmark, Egg, Award } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
-import { BadgeDisplay } from '@/components/profile/BadgeDisplay';
-import { useBadges } from '@/hooks/useBadges';
 
 const ProfileSidebar = () => {
   const location = useLocation();
   const { user } = useAuth();
-  const { earnedBadges } = useBadges(user?.id);
 
   const navigationItems = [
     { icon: Home, label: 'Home', href: '/' },
     { icon: Bell, label: 'Notifications', href: '/notifications' },
     { icon: Mail, label: 'Messages', href: '/messages' },
     { icon: Bookmark, label: 'Bookmarks', href: '/profile?tab=bookmarks' },
+    { icon: Award, label: 'Badges', href: '/badges' },
     { icon: User, label: 'Profile', href: '/profile' },
     { icon: Settings, label: 'Settings', href: '/settings' },
   ];
@@ -53,22 +51,6 @@ const ProfileSidebar = () => {
             );
           })}
         </nav>
-
-        {/* Badges Section */}
-        {user && earnedBadges.length > 0 && (
-          <div className="mt-6 xl:mt-8 p-3 xl:p-4 bg-gradient-to-br from-orange-50 to-amber-50 rounded-lg border border-orange-200">
-            <div className="flex items-center space-x-2 mb-3">
-              <Award className="w-4 h-4 xl:w-5 xl:h-5 text-orange-600" />
-              <h3 className="font-semibold text-orange-800 text-sm xl:text-base">Your Badges</h3>
-            </div>
-            <div className="flex items-center justify-between">
-              <BadgeDisplay userId={user.id} size="sm" maxVisible={3} />
-              <span className="text-xs xl:text-sm text-orange-600 font-medium">
-                {earnedBadges.length} earned
-              </span>
-            </div>
-          </div>
-        )}
 
         {/* Submit App Button */}
         <div className="mt-6 xl:mt-8">
