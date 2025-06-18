@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { useApps } from '@/hooks/useApps';
 import { findAppBySlug } from '@/utils/slugUtils';
 import SocialPostCard from '@/components/profile/SocialPostCard';
+import ProfileLayout from '@/components/profile/ProfileLayout';
 
 const PostDetails = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -16,7 +17,7 @@ const PostDetails = () => {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-gray-50">
+      <ProfileLayout>
         <div className="animate-pulse">
           <div className="h-16 bg-white border-b border-gray-100"></div>
           <div className="max-w-2xl mx-auto px-4 py-8">
@@ -26,29 +27,31 @@ const PostDetails = () => {
             </div>
           </div>
         </div>
-      </div>
+      </ProfileLayout>
     );
   }
 
   if (!app) {
     return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
-        <div className="text-center">
-          <h1 className="text-2xl font-bold text-gray-900 mb-4">Post Not Found</h1>
-          <p className="text-gray-600 mb-6">The post you're looking for doesn't exist.</p>
-          <Button asChild>
-            <Link to="/">
-              <ArrowLeft className="w-4 h-4 mr-2" />
-              Back to Feed
-            </Link>
-          </Button>
+      <ProfileLayout>
+        <div className="min-h-screen flex items-center justify-center">
+          <div className="text-center">
+            <h1 className="text-2xl font-bold text-gray-900 mb-4">Post Not Found</h1>
+            <p className="text-gray-600 mb-6">The post you're looking for doesn't exist.</p>
+            <Button asChild>
+              <Link to="/">
+                <ArrowLeft className="w-4 h-4 mr-2" />
+                Back to Feed
+              </Link>
+            </Button>
+          </div>
         </div>
-      </div>
+      </ProfileLayout>
     );
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <ProfileLayout>
       {/* Header */}
       <header className="sticky top-0 z-50 bg-white border-b border-gray-200">
         <div className="max-w-2xl mx-auto px-4 py-3">
@@ -72,7 +75,7 @@ const PostDetails = () => {
       <div className="max-w-2xl mx-auto">
         <SocialPostCard app={app} isDetailView={true} />
       </div>
-    </div>
+    </ProfileLayout>
   );
 };
 
