@@ -1,4 +1,3 @@
-
 import React from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { useQuery } from '@tanstack/react-query';
@@ -306,7 +305,6 @@ const Profile = () => {
         likedCount={likedApps.length} 
         bookmarkedCount={bookmarkedApps.length}
         publishedCount={publishedApps.length}
-        badgeCount={earnedBadges.length}
       />
       <AppsList 
         likedApps={likedApps}

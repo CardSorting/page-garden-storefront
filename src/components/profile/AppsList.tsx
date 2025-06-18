@@ -2,7 +2,6 @@
 import React from 'react';
 import { useSearchParams } from 'react-router-dom';
 import AppCard from '@/components/home/AppCard';
-import BadgesTab from './BadgesTab';
 import { App } from '@/hooks/useApps';
 
 interface AppsListProps {
@@ -13,13 +12,9 @@ interface AppsListProps {
   userId?: string;
 }
 
-const AppsList = ({ likedApps, bookmarkedApps, publishedApps, isLoading, userId }: AppsListProps) => {
+const AppsList = ({ likedApps, bookmarkedApps, publishedApps, isLoading }: AppsListProps) => {
   const [searchParams] = useSearchParams();
   const activeTab = searchParams.get('tab') || 'published';
-
-  if (activeTab === 'badges') {
-    return <BadgesTab userId={userId} />;
-  }
 
   let apps: App[] = [];
   let emptyMessage = '';
