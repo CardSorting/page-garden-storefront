@@ -10,7 +10,7 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { useApps } from '@/hooks/useApps';
-import { findAppBySlug } from '@/utils/slugUtils';
+import { findAppBySlug, generateSlug } from '@/utils/slugUtils';
 import SocialPostCard from '@/components/profile/SocialPostCard';
 import ProfileLayout from '@/components/profile/ProfileLayout';
 import { useAuth } from '@/contexts/AuthContext';
@@ -24,6 +24,7 @@ const PostDetails = () => {
   const [isScrolled, setIsScrolled] = useState(false);
 
   const app = slug ? findAppBySlug(apps, slug) : null;
+  const appSlug = app ? generateSlug(app.name) : '';
 
   // Handle scroll for header styling
   useEffect(() => {
@@ -34,6 +35,15 @@ const PostDetails = () => {
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  // Navigate back to app details page
+  const handleBackNavigation = () => {
+    if (appSlug) {
+      navigate(`/app/${appSlug}/details`);
+    } else {
+      navigate(-1); // Fallback to browser back if no app found
+    }
+  };
 
   // Handle share functionality
   const handleShare = async () => {
@@ -143,7 +153,7 @@ const PostDetails = () => {
               <Button
                 variant="ghost"
                 size="icon"
-                onClick={() => navigate(-1)}
+                onClick={handleBackNavigation}
                 className="rounded-full hover:bg-gray-100 transition-colors"
               >
                 <ArrowLeft className="w-5 h-5" />
