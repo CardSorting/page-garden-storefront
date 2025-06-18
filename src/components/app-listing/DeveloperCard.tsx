@@ -5,14 +5,26 @@ import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { ChevronRight, Github, Globe } from 'lucide-react';
 import { App } from '@/hooks/useApps';
+import { useNavigate } from 'react-router-dom';
 
 interface DeveloperCardProps {
   app: App;
 }
 
 export const DeveloperCard: React.FC<DeveloperCardProps> = ({ app }) => {
+  const navigate = useNavigate();
+
+  const handleProfileClick = () => {
+    if (app.user_id) {
+      navigate(`/profile/${app.user_id}`);
+    }
+  };
+
   return (
-    <Card className="shadow-lg border-0 bg-white/80 backdrop-blur-sm hover:shadow-xl transition-shadow duration-200">
+    <Card 
+      className="shadow-lg border-0 bg-white/80 backdrop-blur-sm hover:shadow-xl transition-all duration-200 cursor-pointer hover:bg-white/90"
+      onClick={handleProfileClick}
+    >
       <CardContent className="p-8">
         <div className="flex items-center justify-between mb-6">
           <div className="flex items-center space-x-4">
@@ -29,11 +41,31 @@ export const DeveloperCard: React.FC<DeveloperCardProps> = ({ app }) => {
         </div>
         
         <div className="flex items-center space-x-3">
-          <Button variant="outline" size="sm" className="flex-1 rounded-full">
+          <Button 
+            variant="outline" 
+            size="sm" 
+            className="flex-1 rounded-full"
+            onClick={(e) => {
+              e.stopPropagation();
+              if (app.github_url) {
+                window.open(app.github_url, '_blank');
+              }
+            }}
+          >
             <Github className="w-4 h-4 mr-2" />
             GitHub
           </Button>
-          <Button variant="outline" size="sm" className="flex-1 rounded-full">
+          <Button 
+            variant="outline" 
+            size="sm" 
+            className="flex-1 rounded-full"
+            onClick={(e) => {
+              e.stopPropagation();
+              // This could link to the developer's website if we had that data
+              // For now, it's disabled since we don't store developer website info
+            }}
+            disabled
+          >
             <Globe className="w-4 h-4 mr-2" />
             Website
           </Button>
