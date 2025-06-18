@@ -29,6 +29,7 @@ const CompactSubmissionDialog: React.FC<CompactSubmissionDialogProps> = ({
     description: '',
     category: 'Portfolio',
     demo_url: '',
+    github_url: '',
     technologies: [] as string[],
     screenshots: [] as string[],
     icon_url: '',
@@ -59,7 +60,7 @@ const CompactSubmissionDialog: React.FC<CompactSubmissionDialogProps> = ({
         name: formData.name,
         description: formData.description,
         category: formData.category,
-        github_url: formData.demo_url, // Use demo_url as github_url for compatibility
+        github_url: formData.github_url || formData.demo_url, // Use github_url if provided, fallback to demo_url
         demo_url: formData.demo_url,
         technologies: formData.technologies,
         screenshots: formData.screenshots,
@@ -77,6 +78,7 @@ const CompactSubmissionDialog: React.FC<CompactSubmissionDialogProps> = ({
         description: '',
         category: 'Portfolio',
         demo_url: '',
+        github_url: '',
         technologies: [],
         screenshots: [],
         icon_url: '',

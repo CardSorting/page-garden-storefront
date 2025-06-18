@@ -4,11 +4,12 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { ExternalLink, AlertCircle } from 'lucide-react';
+import { ExternalLink, AlertCircle, Github } from 'lucide-react';
 
 interface RepositoryStepProps {
   formData: {
     demo_url: string;
+    github_url?: string;
   };
   updateFormData: (updates: any) => void;
   onNext: () => void;
@@ -19,18 +20,18 @@ const RepositoryStep: React.FC<RepositoryStepProps> = ({ formData, updateFormDat
   return (
     <div className="max-w-2xl mx-auto">
       <div className="text-center mb-8">
-        <h2 className="text-3xl font-bold text-gray-900 mb-2">Add your app link</h2>
-        <p className="text-lg text-gray-600">Share the live URL where users can access your app</p>
+        <h2 className="text-3xl font-bold text-gray-900 mb-2">Add your app links</h2>
+        <p className="text-lg text-gray-600">Share the live URL and optionally your source code repository</p>
       </div>
 
       <Card className="shadow-lg border-0">
         <CardHeader>
           <CardTitle className="flex items-center space-x-2">
             <ExternalLink className="w-5 h-5 text-gray-700" />
-            <span>App URL</span>
+            <span>App Links</span>
           </CardTitle>
           <CardDescription>
-            Provide the link where users can view and use your application
+            Provide links where users can access your app and view the source code
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-6">
@@ -48,6 +49,23 @@ const RepositoryStep: React.FC<RepositoryStepProps> = ({ formData, updateFormDat
             />
             <p className="text-sm text-gray-500 mt-1">
               This is where users will go to try your app
+            </p>
+          </div>
+
+          <div>
+            <Label htmlFor="github_url" className="text-base font-medium flex items-center gap-2">
+              <Github className="w-4 h-4 text-gray-600" />
+              GitHub Repository URL (Optional)
+            </Label>
+            <Input
+              id="github_url"
+              value={formData.github_url || ''}
+              onChange={(e) => updateFormData({ github_url: e.target.value })}
+              placeholder="https://github.com/username/repo"
+              className="mt-2 text-base"
+            />
+            <p className="text-sm text-gray-500 mt-1">
+              Link to your source code repository for developers to explore
             </p>
           </div>
 

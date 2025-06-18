@@ -1,4 +1,3 @@
-
 import React from 'react';
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -12,6 +11,7 @@ interface ReviewStepProps {
     description: string;
     category: string;
     demo_url: string;
+    github_url?: string;
     technologies: string[];
   };
   onBack: () => void;
@@ -57,7 +57,7 @@ const ReviewStep: React.FC<ReviewStepProps> = ({ formData, onBack, onSubmit, isS
           <div>
             <div className="flex items-center space-x-3 mb-3">
               <Globe className="w-5 h-5 text-gray-600" />
-              <h3 className="text-lg font-semibold text-gray-900">App URL</h3>
+              <h3 className="text-lg font-semibold text-gray-900">App Links</h3>
             </div>
             <div className="space-y-2">
               <div className="flex items-center space-x-2 text-sm">
@@ -72,6 +72,20 @@ const ReviewStep: React.FC<ReviewStepProps> = ({ formData, onBack, onSubmit, isS
                   {formData.demo_url}
                 </a>
               </div>
+              {formData.github_url && (
+                <div className="flex items-center space-x-2 text-sm">
+                  <Tag className="w-4 h-4 text-gray-600" />
+                  <span className="font-medium">Source Code:</span>
+                  <a 
+                    href={formData.github_url} 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="text-blue-600 hover:text-blue-800 underline"
+                  >
+                    {formData.github_url}
+                  </a>
+                </div>
+              )}
             </div>
           </div>
 

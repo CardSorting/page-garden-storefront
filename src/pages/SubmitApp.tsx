@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowLeft, Globe } from 'lucide-react';
@@ -22,6 +21,7 @@ const SubmitApp = () => {
     description: '',
     category: 'Portfolio',
     demo_url: '',
+    github_url: '',
     technologies: [] as string[],
     screenshots: [] as string[],
     icon_url: '',
@@ -52,7 +52,7 @@ const SubmitApp = () => {
       name: formData.name,
       description: formData.description,
       category: formData.category,
-      github_url: formData.demo_url, // Use demo_url as github_url for compatibility
+      github_url: formData.github_url || formData.demo_url, // Use github_url if provided, fallback to demo_url
       demo_url: formData.demo_url,
       technologies: formData.technologies,
       screenshots: formData.screenshots,
