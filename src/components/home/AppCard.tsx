@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Link, useNavigate } from 'react-router-dom';
 import { App } from '@/hooks/useApps';
 import { generateSlug } from '@/utils/slugUtils';
+import { formatNumber } from '@/utils/formatUtils';
 
 interface AppCardProps {
   app: App;
@@ -22,16 +23,6 @@ const AppCard: React.FC<AppCardProps> = ({ app }) => {
       return;
     }
     navigate(`/app/${appSlug}/details`);
-  };
-
-  const formatNumber = (num: number) => {
-    if (num >= 1000000) {
-      return `${(num / 1000000).toFixed(1)}M`;
-    }
-    if (num >= 1000) {
-      return `${(num / 1000).toFixed(1)}K`;
-    }
-    return num.toString();
   };
 
   return (

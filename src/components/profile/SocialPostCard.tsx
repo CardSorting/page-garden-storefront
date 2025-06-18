@@ -11,6 +11,7 @@ import { useAppInteractions } from '@/hooks/useAppInteractions';
 import { useAuth } from '@/contexts/AuthContext';
 import { toast } from '@/hooks/use-toast';
 import { cn } from '@/lib/utils';
+import { formatNumber, formatDate } from '@/utils/formatUtils';
 
 interface SocialPostCardProps {
   app: App;
@@ -108,16 +109,6 @@ const SocialPostCard: React.FC<SocialPostCardProps> = ({ app }) => {
     }
   };
 
-  const formatNumber = (num: number) => {
-    if (num >= 1000000) {
-      return `${(num / 1000000).toFixed(1)}M`;
-    }
-    if (num >= 1000) {
-      return `${(num / 1000).toFixed(1)}K`;
-    }
-    return num.toString();
-  };
-
   return (
     <Card className="w-full mb-6 border-0 shadow-sm hover:shadow-md transition-shadow duration-200">
       {/* Post Header */}
@@ -138,11 +129,7 @@ const SocialPostCard: React.FC<SocialPostCardProps> = ({ app }) => {
               </Badge>
             </div>
             <p className="text-sm text-gray-500">
-              {new Date(app.created_at).toLocaleDateString('en-US', { 
-                month: 'short', 
-                day: 'numeric',
-                year: 'numeric'
-              })}
+              {formatDate(app.created_at)}
             </p>
           </div>
         </div>
@@ -263,16 +250,6 @@ const SocialPostCard: React.FC<SocialPostCardProps> = ({ app }) => {
       </CardContent>
     </Card>
   );
-};
-
-const formatNumber = (num: number) => {
-  if (num >= 1000000) {
-    return `${(num / 1000000).toFixed(1)}M`;
-  }
-  if (num >= 1000) {
-    return `${(num / 1000).toFixed(1)}K`;
-  }
-  return num.toString();
 };
 
 export default SocialPostCard;
