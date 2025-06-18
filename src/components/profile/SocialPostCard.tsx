@@ -1,5 +1,5 @@
 
-import React from 'react';
+import React, { useState } from 'react';
 import { Star, Users, Calendar, ExternalLink, Eye, Heart, MessageCircle, Share, Bookmark } from 'lucide-react';
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -12,6 +12,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { toast } from '@/hooks/use-toast';
 import { cn } from '@/lib/utils';
 import { formatNumber, formatDate } from '@/utils/formatUtils';
+import { CommentSection } from './CommentSection';
 
 interface SocialPostCardProps {
   app: App;
@@ -22,6 +23,7 @@ const SocialPostCard: React.FC<SocialPostCardProps> = ({ app }) => {
   const { user } = useAuth();
   const appSlug = generateSlug(app.name);
   const { isLiked, isBookmarked, toggleLike, toggleBookmark, isToggling } = useAppInteractions(app.id);
+  const [showComments, setShowComments] = useState(false);
 
   const handleCardClick = (e: React.MouseEvent) => {
     // Don't trigger navigation if clicking on interactive elements
@@ -74,9 +76,7 @@ const SocialPostCard: React.FC<SocialPostCardProps> = ({ app }) => {
       return;
     }
     
-    // Use window.open to open the app details page in a new tab to avoid redirect loops
-    const detailsUrl = `/app/${appSlug}/details#reviews`;
-    window.open(detailsUrl, '_blank');
+    setShowComments(!showComments);
   };
 
   const handleShare = async (e: React.MouseEvent) => {
@@ -221,7 +221,10 @@ const SocialPostCard: React.FC<SocialPostCardProps> = ({ app }) => {
               variant="ghost" 
               size="sm" 
               onClick={handleComment}
-              className="text-gray-600 hover:text-blue-500 hover:bg-blue-50"
+              className={cn(
+                "text-gray-600 hover:text-blue-500 hover:bg-blue-50",
+                showComments && "text-blue-500 bg-blue-50"
+              )}
             >
               <MessageCircle className="w-4 h-4 mr-1" />
               Comment
@@ -259,6 +262,13 @@ const SocialPostCard: React.FC<SocialPostCardProps> = ({ app }) => {
           </div>
         </div>
       </CardContent>
+
+      {/* Comment Section */}
+      <CommentSection 
+        appId={app.id}
+        isOpen={showComments}
+        onClose={() => setShowComments(false)}
+      />
     </Card>
   );
 };
