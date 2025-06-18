@@ -7,6 +7,7 @@ import StepIndicator from './StepIndicator';
 import BasicInfoStep from './BasicInfoStep';
 import RepositoryInfoStep from './RepositoryInfoStep';
 import TechnologiesInfoStep from './TechnologiesInfoStep';
+import MediaUploader from '@/components/media/MediaUploader';
 import { validateStep } from './ValidationUtils';
 
 interface CompactSubmissionDialogProps {
@@ -28,7 +29,9 @@ const CompactSubmissionDialog: React.FC<CompactSubmissionDialogProps> = ({
     description: '',
     category: 'Portfolio',
     demo_url: '',
-    technologies: [] as string[]
+    technologies: [] as string[],
+    screenshots: [] as string[],
+    icon_url: ''
   });
 
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -47,7 +50,7 @@ const CompactSubmissionDialog: React.FC<CompactSubmissionDialogProps> = ({
   };
 
   const handleSubmit = () => {
-    const validation = validateStep(3, formData);
+    const validation = validateStep(4, formData);
     setErrors(validation.errors);
     
     if (validation.isValid) {
@@ -57,7 +60,10 @@ const CompactSubmissionDialog: React.FC<CompactSubmissionDialogProps> = ({
         category: formData.category,
         github_url: formData.demo_url, // Use demo_url as github_url for compatibility
         demo_url: formData.demo_url,
-        technologies: formData.technologies
+        technologies: formData.technologies,
+        screenshots: formData.screenshots,
+        icon_url: formData.icon_url || null,
+        image_url: formData.screenshots[0] || null
       });
       
       // Reset form
@@ -66,7 +72,9 @@ const CompactSubmissionDialog: React.FC<CompactSubmissionDialogProps> = ({
         description: '',
         category: 'Portfolio',
         demo_url: '',
-        technologies: []
+        technologies: [],
+        screenshots: [],
+        icon_url: ''
       });
       setCurrentStep(1);
       setErrors({});
@@ -93,6 +101,24 @@ const CompactSubmissionDialog: React.FC<CompactSubmissionDialogProps> = ({
         );
       case 3:
         return (
+          <div className="space-y-4">
+            <div className="text-center mb-4">
+              <h4 className="text-md font-medium mb-2">Add Screenshots (Optional)</h4>
+              <p className="text-sm text-gray-600">Upload screenshots to showcase your app</p>
+            </div>
+            <MediaUploader
+              onMediaChange={updateFormData}
+              maxFiles={3}
+              allowIcon={true}
+              existingMedia={{
+                screenshots: formData.screenshots,
+                icon_url: formData.icon_url
+              }}
+            />
+          </div>
+        );
+      case 4:
+        return (
           <TechnologiesInfoStep 
             formData={formData} 
             updateFormData={updateFormData}
@@ -117,7 +143,7 @@ const CompactSubmissionDialog: React.FC<CompactSubmissionDialogProps> = ({
         </DialogHeader>
 
         <div className="py-6">
-          <StepIndicator currentStep={currentStep} totalSteps={3} />
+          <StepIndicator currentStep={currentStep} totalSteps={4} />
           {renderCurrentStep()}
         </div>
 
@@ -130,11 +156,11 @@ const CompactSubmissionDialog: React.FC<CompactSubmissionDialogProps> = ({
           </Button>
           
           <Button 
-            onClick={currentStep === 3 ? handleSubmit : handleNext}
+            onClick={currentStep === 4 ? handleSubmit : handleNext}
             disabled={isSubmitting}
             className="bg-blue-600 hover:bg-blue-700"
           >
-            {isSubmitting ? "Submitting..." : currentStep === 3 ? "Submit App" : "Continue"}
+            {isSubmitting ? "Submitting..." : currentStep === 4 ? "Submit App" : "Continue"}
           </Button>
         </div>
       </DialogContent>

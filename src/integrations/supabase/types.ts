@@ -50,11 +50,14 @@ export type Database = {
           description: string
           forks: number | null
           github_url: string
+          icon_url: string | null
           id: string
           image_url: string | null
           like_count: number | null
+          media_urls: Json | null
           name: string
           review_count: number | null
+          screenshots: string[] | null
           stars: number | null
           technologies: string[] | null
           updated_at: string | null
@@ -69,11 +72,14 @@ export type Database = {
           description: string
           forks?: number | null
           github_url: string
+          icon_url?: string | null
           id?: string
           image_url?: string | null
           like_count?: number | null
+          media_urls?: Json | null
           name: string
           review_count?: number | null
+          screenshots?: string[] | null
           stars?: number | null
           technologies?: string[] | null
           updated_at?: string | null
@@ -88,11 +94,14 @@ export type Database = {
           description?: string
           forks?: number | null
           github_url?: string
+          icon_url?: string | null
           id?: string
           image_url?: string | null
           like_count?: number | null
+          media_urls?: Json | null
           name?: string
           review_count?: number | null
+          screenshots?: string[] | null
           stars?: number | null
           technologies?: string[] | null
           updated_at?: string | null

@@ -8,6 +8,7 @@ import { useApps } from '@/hooks/useApps';
 import { toast } from "@/hooks/use-toast";
 import AppDetailsStep from '@/components/submission/AppDetailsStep';
 import RepositoryStep from '@/components/submission/RepositoryStep';
+import MediaStep from '@/components/submission/MediaStep';
 import TechnologiesStep from '@/components/submission/TechnologiesStep';
 import ReviewStep from '@/components/submission/ReviewStep';
 
@@ -21,7 +22,9 @@ const SubmitApp = () => {
     description: '',
     category: 'Portfolio',
     demo_url: '',
-    technologies: [] as string[]
+    technologies: [] as string[],
+    screenshots: [] as string[],
+    icon_url: ''
   });
 
   // Redirect if not authenticated
@@ -51,9 +54,11 @@ const SubmitApp = () => {
       github_url: formData.demo_url, // Use demo_url as github_url for compatibility
       demo_url: formData.demo_url,
       technologies: formData.technologies,
+      screenshots: formData.screenshots,
+      icon_url: formData.icon_url || null,
       stars: 0,
       forks: 0,
-      image_url: null
+      image_url: formData.screenshots[0] || null // Use first screenshot as main image
     });
 
     toast({
@@ -73,8 +78,9 @@ const SubmitApp = () => {
   const steps = [
     { number: 1, title: "App Details", component: AppDetailsStep },
     { number: 2, title: "App URL", component: RepositoryStep },
-    { number: 3, title: "Features", component: TechnologiesStep },
-    { number: 4, title: "Review", component: ReviewStep }
+    { number: 3, title: "Media", component: MediaStep },
+    { number: 4, title: "Features", component: TechnologiesStep },
+    { number: 5, title: "Review", component: ReviewStep }
   ];
 
   const CurrentStepComponent = steps[currentStep - 1].component;

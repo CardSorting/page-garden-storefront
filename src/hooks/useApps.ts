@@ -19,6 +19,9 @@ export interface App {
   user_id: string;
   technologies: string[];
   image_url: string | null;
+  icon_url: string | null;
+  screenshots: string[];
+  media_urls: Record<string, any>;
   view_count: number;
   like_count: number;
   bookmark_count: number;
@@ -64,6 +67,8 @@ export const useApps = () => {
         const profile = profilesData?.find(p => p.id === app.user_id);
         return {
           ...app,
+          screenshots: app.screenshots || [],
+          media_urls: app.media_urls || {},
           owner: {
             name: profile?.full_name || profile?.username || 'Anonymous',
             avatar: profile?.avatar_url || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=40&h=40&fit=crop&crop=face'
@@ -85,7 +90,9 @@ export const useApps = () => {
           demo_url: newApp.demo_url || newApp.github_url,
           stars: Math.floor(Math.random() * 100),
           forks: Math.floor(Math.random() * 20),
-          image_url: newApp.image_url || 'https://images.unsplash.com/photo-1551650975-87deedd944c3?w=400&h=200&fit=crop',
+          image_url: newApp.image_url || newApp.screenshots?.[0] || 'https://images.unsplash.com/photo-1551650975-87deedd944c3?w=400&h=200&fit=crop',
+          screenshots: newApp.screenshots || [],
+          media_urls: newApp.media_urls || {},
           view_count: 0,
           like_count: 0,
           bookmark_count: 0,
