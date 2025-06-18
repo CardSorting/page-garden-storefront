@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { useQuery } from '@tanstack/react-query';
@@ -8,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Calendar, MapPin, Globe, Edit3 } from 'lucide-react';
 import FollowButton from './FollowButton';
 import EditProfileDialog from './EditProfileDialog';
+import { BadgeDisplay } from './BadgeDisplay';
 
 interface ProfileHeaderProps {
   likedCount: number;
@@ -63,6 +63,11 @@ const ProfileHeader = ({ likedCount, bookmarkedCount, userId }: ProfileHeaderPro
                 {(displayUser?.email?.[0] || displayProfile?.full_name?.[0] || displayProfile?.username?.[0])?.toUpperCase()}
               </AvatarFallback>
             </Avatar>
+            
+            {/* Badges positioned next to avatar */}
+            <div className="absolute -bottom-2 -right-2">
+              <BadgeDisplay userId={targetUserId} size="sm" maxVisible={2} />
+            </div>
           </div>
           
           <div className="mb-4">
@@ -88,6 +93,7 @@ const ProfileHeader = ({ likedCount, bookmarkedCount, userId }: ProfileHeaderPro
             <h1 className="text-xl sm:text-2xl font-bold text-gray-900">
               {displayProfile?.full_name || displayUser?.user_metadata?.full_name || displayUser?.email}
             </h1>
+            <BadgeDisplay userId={targetUserId} size="sm" maxVisible={3} />
           </div>
           
           {/* Username */}
