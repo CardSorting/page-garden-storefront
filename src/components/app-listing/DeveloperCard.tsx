@@ -52,10 +52,10 @@ export const DeveloperCard: React.FC<DeveloperCardProps> = ({ app }) => {
     }
   };
 
-  // Use real profile data
+  // Use GitHub avatar if available, fall back to regular avatar
   const displayName = profileData?.full_name || profileData?.username || 'Anonymous Developer';
   const displayUsername = profileData?.username || 'developer';
-  const displayAvatar = profileData?.avatar_url;
+  const displayAvatar = profileData?.github_avatar_url || profileData?.avatar_url;
   const displayBio = profileData?.bio;
   const displayLocation = profileData?.location;
   const displayWebsite = profileData?.website;
