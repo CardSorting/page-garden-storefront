@@ -76,6 +76,11 @@ const SocialPostCard: React.FC<SocialPostCardProps> = ({ app }) => {
       return;
     }
     
+    // Always expand when clicking comment - Twitter-like behavior
+    setShowComments(true);
+  };
+
+  const handleToggleComments = () => {
     setShowComments(!showComments);
   };
 
@@ -263,13 +268,13 @@ const SocialPostCard: React.FC<SocialPostCardProps> = ({ app }) => {
         </div>
       </CardContent>
 
-      {/* Comment Thread - Always render but conditionally show */}
-      {showComments && (
-        <CommentThread 
-          appId={app.id}
-          initialCommentsCount={0}
-        />
-      )}
+      {/* Comment Thread */}
+      <CommentThread 
+        appId={app.id}
+        initialCommentsCount={0}
+        isExpanded={showComments}
+        onToggle={handleToggleComments}
+      />
     </Card>
   );
 };
