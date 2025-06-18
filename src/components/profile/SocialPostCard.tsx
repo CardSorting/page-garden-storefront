@@ -1,3 +1,4 @@
+
 import React, { useState } from 'react';
 import { Star, Users, Calendar, ExternalLink, Eye, Heart, MessageCircle, Share, Bookmark } from 'lucide-react';
 import { Card, CardContent } from "@/components/ui/card";
@@ -181,7 +182,7 @@ const SocialPostCard: React.FC<SocialPostCardProps> = ({ app }) => {
       )}
 
       {/* Post Actions */}
-      <CardContent className="pt-3 pb-4">
+      <CardContent className="pt-3 pb-0">
         {/* Stats Row */}
         <div className="flex items-center justify-between text-sm text-gray-500 mb-3">
           <div className="flex items-center space-x-4">
@@ -201,7 +202,7 @@ const SocialPostCard: React.FC<SocialPostCardProps> = ({ app }) => {
         </div>
 
         {/* Action Buttons */}
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between pb-3">
           <div className="flex items-center space-x-1">
             <Button 
               variant="ghost" 
@@ -262,12 +263,13 @@ const SocialPostCard: React.FC<SocialPostCardProps> = ({ app }) => {
         </div>
       </CardContent>
 
-      {/* Comment Thread */}
-      <CommentThread 
-        appId={app.id}
-        isOpen={showComments}
-        onClose={() => setShowComments(false)}
-      />
+      {/* Comment Thread - Always render but conditionally show */}
+      {showComments && (
+        <CommentThread 
+          appId={app.id}
+          initialCommentsCount={0}
+        />
+      )}
     </Card>
   );
 };
