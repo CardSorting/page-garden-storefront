@@ -2,9 +2,12 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Home, User, Settings, Bell, Mail, Bookmark, Egg } from 'lucide-react';
+import { useAuth } from '@/contexts/AuthContext';
+import { BadgeDisplay } from '../BadgeDisplay';
 
 const ProfileSidebar = () => {
   const location = useLocation();
+  const { user } = useAuth();
 
   const navigationItems = [
     { icon: Home, label: 'Home', href: '/' },
@@ -48,6 +51,20 @@ const ProfileSidebar = () => {
             );
           })}
         </nav>
+
+        {/* Badges Section */}
+        {user && (
+          <div className="mt-6 xl:mt-8 p-3 xl:p-4 bg-gray-50 rounded-lg">
+            <h3 className="text-sm font-semibold text-gray-700 mb-2">Your Badges</h3>
+            <BadgeDisplay userId={user.id} size="sm" maxVisible={4} />
+            <Link 
+              to="/profile?tab=badges"
+              className="text-xs text-orange-600 hover:text-orange-700 mt-2 block"
+            >
+              View all badges →
+            </Link>
+          </div>
+        )}
 
         {/* Submit App Button */}
         <div className="mt-6 xl:mt-8">
