@@ -12,6 +12,7 @@ import AppListing from "./pages/AppListing";
 import AppIframe from "./pages/AppIframe";
 import Profile from "./pages/Profile";
 import Badges from "./pages/Badges";
+import PostDetails from "./pages/PostDetails";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -29,6 +30,7 @@ const App = () => (
             <Route path="/submit-app" element={<SubmitApp />} />
             <Route path="/app/:slug" element={<AppIframe />} />
             <Route path="/app/:slug/details" element={<AppListing />} />
+            <Route path="/post/:slug" element={<PostDetails />} />
             <Route path="/profile" element={<Profile />} />
             <Route path="/profile/:userId" element={<Profile />} />
             <Route path="/badges" element={<Badges />} />

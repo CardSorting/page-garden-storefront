@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import { Star, Users, Calendar, ExternalLink, Eye, Heart, MessageCircle, Share, Bookmark } from 'lucide-react';
 import { Card, CardContent } from "@/components/ui/card";
@@ -16,20 +15,27 @@ import { CommentThread } from './CommentThread';
 
 interface SocialPostCardProps {
   app: App;
+  isDetailView?: boolean;
 }
 
-const SocialPostCard: React.FC<SocialPostCardProps> = ({ app }) => {
+const SocialPostCard: React.FC<SocialPostCardProps> = ({ app, isDetailView = false }) => {
   const navigate = useNavigate();
   const { user } = useAuth();
   const appSlug = generateSlug(app.name);
   const { isLiked, isBookmarked, toggleLike, toggleBookmark, isToggling } = useAppInteractions(app.id);
-  const [showComments, setShowComments] = useState(false);
+  const [showComments, setShowComments] = useState(isDetailView);
 
   const handleCardClick = (e: React.MouseEvent) => {
-    // Don't trigger navigation if clicking on interactive elements
-    if ((e.target as HTMLElement).closest('button, a')) {
+    // Don't trigger navigation if clicking on interactive elements or already in detail view
+    if ((e.target as HTMLElement).closest('button, a') || isDetailView) {
       return;
     }
+    navigate(`/post/${appSlug}`);
+  };
+
+  const handleAppDetailsClick = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
     navigate(`/app/${appSlug}/details`);
   };
 
@@ -76,8 +82,13 @@ const SocialPostCard: React.FC<SocialPostCardProps> = ({ app }) => {
       return;
     }
     
-    // Always expand when clicking comment - Twitter-like behavior
-    setShowComments(true);
+    if (isDetailView) {
+      // In detail view, always expand comments
+      setShowComments(true);
+    } else {
+      // In feed view, navigate to the post detail page
+      navigate(`/post/${appSlug}`);
+    }
   };
 
   const handleToggleComments = () => {
@@ -126,9 +137,13 @@ const SocialPostCard: React.FC<SocialPostCardProps> = ({ app }) => {
   };
 
   return (
-    <Card className="w-full mb-6 border-0 shadow-sm hover:shadow-md transition-shadow duration-200">
+    <Card className={cn(
+      "w-full border-0 shadow-sm hover:shadow-md transition-shadow duration-200",
+      !isDetailView && "mb-6 cursor-pointer",
+      isDetailView && "mb-0"
+    )}>
       {/* Post Header */}
-      <div className="p-4 pb-3">
+      <div className="p-4 pb-3" onClick={!isDetailView ? handleCardClick : undefined}>
         <div className="flex items-center space-x-3">
           <img 
             src={app.owner?.avatar} 
@@ -152,8 +167,11 @@ const SocialPostCard: React.FC<SocialPostCardProps> = ({ app }) => {
       </div>
 
       {/* Post Content */}
-      <div className="px-4 pb-3">
-        <h2 className="text-lg font-bold text-gray-900 mb-2 cursor-pointer hover:text-blue-600 transition-colors" onClick={handleCardClick}>
+      <div className="px-4 pb-3" onClick={!isDetailView ? handleCardClick : undefined}>
+        <h2 className={cn(
+          "text-lg font-bold text-gray-900 mb-2 transition-colors",
+          !isDetailView && "cursor-pointer hover:text-blue-600"
+        )}>
           {app.name}
         </h2>
         <p className="text-gray-700 text-sm mb-3 line-clamp-3">
@@ -177,7 +195,7 @@ const SocialPostCard: React.FC<SocialPostCardProps> = ({ app }) => {
 
       {/* App Preview Image */}
       {app.image_url && (
-        <div className="cursor-pointer" onClick={handleCardClick}>
+        <div className={cn(!isDetailView && "cursor-pointer")} onClick={!isDetailView ? handleCardClick : undefined}>
           <img 
             src={app.image_url} 
             alt={app.name} 
@@ -228,7 +246,7 @@ const SocialPostCard: React.FC<SocialPostCardProps> = ({ app }) => {
               onClick={handleComment}
               className={cn(
                 "text-gray-600 hover:text-blue-500 hover:bg-blue-50",
-                showComments && "text-blue-500 bg-blue-50"
+                (showComments && isDetailView) && "text-blue-500 bg-blue-50"
               )}
             >
               <MessageCircle className="w-4 h-4 mr-1" />
@@ -264,17 +282,28 @@ const SocialPostCard: React.FC<SocialPostCardProps> = ({ app }) => {
                 Launch
               </Link>
             </Button>
+            {isDetailView && (
+              <Button 
+                variant="outline" 
+                size="sm" 
+                onClick={handleAppDetailsClick}
+              >
+                View Details
+              </Button>
+            )}
           </div>
         </div>
       </CardContent>
 
-      {/* Comment Thread */}
-      <CommentThread 
-        appId={app.id}
-        initialCommentsCount={0}
-        isExpanded={showComments}
-        onToggle={handleToggleComments}
-      />
+      {/* Comment Thread - Only show in detail view or when explicitly opened */}
+      {(isDetailView || showComments) && (
+        <CommentThread 
+          appId={app.id}
+          initialCommentsCount={0}
+          isExpanded={showComments}
+          onToggle={handleToggleComments}
+        />
+      )}
     </Card>
   );
 };
