@@ -1,6 +1,6 @@
 
 import React, { useEffect, useState } from 'react';
-import { useParams, Link } from 'react-router-dom';
+import { useParams, Link, useNavigate } from 'react-router-dom';
 import { ArrowLeft, ExternalLink, Play, Download, Share2, Heart, Bookmark } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
@@ -21,6 +21,7 @@ import { findAppBySlug, generateSlug } from '@/utils/slugUtils';
 
 const AppListing = () => {
   const { slug } = useParams<{ slug: string }>();
+  const navigate = useNavigate();
   const { apps, isLoading, trackView } = useApps();
   const [showReviewForm, setShowReviewForm] = useState(false);
   const [activeSection, setActiveSection] = useState('overview');
@@ -157,7 +158,7 @@ const AppListing = () => {
                 
                 {/* Primary Action Button */}
                 <Button 
-                  onClick={() => window.location.href = `/app-iframe/${appSlug}`}
+                  onClick={() => navigate(`/app/${appSlug}`)}
                   size="lg" 
                   className="w-full lg:w-auto px-8 py-3 bg-gradient-to-r from-orange-600 to-amber-700 hover:from-orange-700 hover:to-amber-800 rounded-2xl text-base font-semibold shadow-lg hover:shadow-xl transition-all duration-200"
                 >
