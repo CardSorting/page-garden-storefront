@@ -12,6 +12,8 @@ export interface Comment {
   content: string;
   created_at: string;
   updated_at: string;
+  upvote_count: number;
+  downvote_count: number;
   commenter?: {
     name: string;
     avatar: string;
@@ -46,6 +48,8 @@ export const useComments = (appId: string) => {
         const profile = profilesData?.find(p => p.id === comment.user_id);
         return {
           ...comment,
+          upvote_count: comment.upvote_count || 0,
+          downvote_count: comment.downvote_count || 0,
           commenter: {
             name: profile?.full_name || profile?.username || 'Anonymous',
             avatar: profile?.avatar_url || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=40&h=40&fit=crop&crop=face'

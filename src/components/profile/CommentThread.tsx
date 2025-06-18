@@ -8,6 +8,7 @@ import { useComments } from '@/hooks/useComments';
 import { useAuth } from '@/contexts/AuthContext';
 import { formatDate } from '@/utils/formatUtils';
 import { cn } from '@/lib/utils';
+import { CommentVoting } from './CommentVoting';
 
 interface CommentThreadProps {
   appId: string;
@@ -225,7 +226,7 @@ export const CommentThread: React.FC<CommentThreadProps> = ({
             ) : (
               <div className="space-y-3">
                 {comments.map((comment) => (
-                  <Card key={comment.id} className="border-0 shadow-sm bg-white hover:shadow-md transition-shadow">
+                  <Card key={comment.id} className="border-0 shadow-sm bg-white hover:shadow-md transition-shadow group">
                     <CardContent className="p-4">
                       <div className="flex items-start space-x-3">
                         <img
@@ -258,6 +259,12 @@ export const CommentThread: React.FC<CommentThreadProps> = ({
                             {comment.content}
                           </p>
                         </div>
+                        <CommentVoting
+                          commentId={comment.id}
+                          upvoteCount={comment.upvote_count}
+                          downvoteCount={comment.downvote_count}
+                          className="flex-shrink-0"
+                        />
                       </div>
                     </CardContent>
                   </Card>

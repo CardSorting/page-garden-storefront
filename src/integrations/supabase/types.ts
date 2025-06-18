@@ -14,24 +14,30 @@ export type Database = {
           app_id: string
           content: string
           created_at: string | null
+          downvote_count: number | null
           id: string
           updated_at: string | null
+          upvote_count: number | null
           user_id: string
         }
         Insert: {
           app_id: string
           content: string
           created_at?: string | null
+          downvote_count?: number | null
           id?: string
           updated_at?: string | null
+          upvote_count?: number | null
           user_id: string
         }
         Update: {
           app_id?: string
           content?: string
           created_at?: string | null
+          downvote_count?: number | null
           id?: string
           updated_at?: string | null
+          upvote_count?: number | null
           user_id?: string
         }
         Relationships: [
@@ -144,6 +150,41 @@ export type Database = {
           view_count?: number | null
         }
         Relationships: []
+      }
+      comment_votes: {
+        Row: {
+          comment_id: string
+          created_at: string | null
+          id: string
+          updated_at: string | null
+          user_id: string
+          vote_type: string
+        }
+        Insert: {
+          comment_id: string
+          created_at?: string | null
+          id?: string
+          updated_at?: string | null
+          user_id: string
+          vote_type: string
+        }
+        Update: {
+          comment_id?: string
+          created_at?: string | null
+          id?: string
+          updated_at?: string | null
+          user_id?: string
+          vote_type?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "comment_votes_comment_id_fkey"
+            columns: ["comment_id"]
+            isOneToOne: false
+            referencedRelation: "app_comments"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       profiles: {
         Row: {
