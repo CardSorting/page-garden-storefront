@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import { Share, Facebook, Twitter, Linkedin, Copy, Check } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -32,13 +31,13 @@ export const SocialShare: React.FC<SocialShareProps> = ({
   };
 
   // Enhanced sharing text optimized for indie dev community and SEO
-  const twitterText = encodeURIComponent(`🔥 Just discovered "${title}" on @EggPlays! 
+  const twitterText = encodeURIComponent(`🔥 Just discovered "${title}" on @EggPlaysApp! 
 
 ${description ? description : `Mind-blowing indie web app that showcases what passionate developers can create.`} 
 
-Perfect example of #buildinpublic magic ✨
+Perfect example of #BuildInPublic magic ✨
 
-#IndieWeb #WebDev #BuildInPublic #IndieDev #CreativeCoding #EggPlays
+#IndieWeb #WebDev #IndieDev #CreativeCoding #EggPlays
 
 Try it now 👇`);
 
@@ -46,19 +45,19 @@ Try it now 👇`);
 
 ${description || `An outstanding example of indie web development showcasing innovative thinking and technical excellence.`}
 
-This is what happens when passionate developers build in public and push the boundaries of what's possible on the web.
+This is what happens when passionate developers #BuildInPublic and push the boundaries of what's possible on the web.
 
-The indie development scene continues to amaze with projects like this. Worth checking out for anyone interested in creative web applications and the #buildinpublic movement.
+The indie development scene continues to amaze with projects like this. Worth checking out for anyone interested in creative web applications and the indie dev movement.
 
-#IndieWeb #WebDevelopment #BuildInPublic #Innovation #TechCommunity #CreativeCoding`);
+#IndieWeb #WebDevelopment #Innovation #TechCommunity #CreativeCoding #EggPlays`);
 
   const facebookText = encodeURIComponent(`🎯 Found something amazing: "${title}" on EggPlays!
 
 ${description || `This indie web app is a perfect example of what happens when creativity meets code. Built by passionate developers who aren't afraid to experiment and share their work.`}
 
-The indie development community never ceases to amaze me. Projects like this show the incredible innovation happening when developers build in public.
+The indie development community never ceases to amaze me. Projects like this show the incredible innovation happening when developers #BuildInPublic.
 
-#BuildInPublic #IndieWeb #WebDev #Innovation`);
+#IndieWeb #WebDev #Innovation #CreativeCoding`);
 
   const socialPlatforms = [
     {
@@ -91,7 +90,7 @@ The indie development community never ceases to amaze me. Projects like this sho
       setCopied(true);
       toast({
         title: "🚀 Link copied to clipboard!",
-        description: `Spread the word about "${title}" and help fellow developers discover this amazing indie creation. The #buildinpublic community will love this!`,
+        description: `Spread the word about "${title}" and help fellow developers discover this amazing indie creation. The #BuildInPublic community will love this!`,
       });
       setTimeout(() => setCopied(false), 3000);
     } catch (error) {
@@ -108,7 +107,7 @@ The indie development community never ceases to amaze me. Projects like this sho
       try {
         await navigator.share({
           title: `${title} - Indie Web App on EggPlays`,
-          text: description || `🔥 Check out this incredible indie web app: "${title}". Built with passion by creative developers and shared on EggPlays. Perfect example of the #buildinpublic movement! #IndieWeb #WebDev #CreativeCoding`,
+          text: description || `🔥 Check out this incredible indie web app: "${title}". Built with passion by creative developers and shared on EggPlays. Perfect example of the #BuildInPublic movement! #IndieWeb #WebDev #CreativeCoding`,
           url: url,
         });
       } catch (error) {
@@ -167,7 +166,7 @@ The indie development community never ceases to amaze me. Projects like this sho
         <Button
           variant="outline"
           className="flex items-center space-x-2 rounded-full px-6 py-2 border-2 hover:bg-gray-50 transition-all"
-          title={`Share ${title} with the indie development community and help spread the #buildinpublic love`}
+          title={`Share ${title} with the indie development community and help spread the #BuildInPublic love`}
         >
           <Share className="w-5 h-5" />
           <span className="font-medium">Share App</span>
