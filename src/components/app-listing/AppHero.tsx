@@ -18,14 +18,17 @@ export const AppHero: React.FC<AppHeroProps> = ({ app, isMobile = false, showAct
   const navigate = useNavigate();
   const appSlug = generateSlug(app.name);
 
+  // Use icon_url if available, otherwise fallback to image_url or default
+  const appIcon = app.icon_url || app.image_url;
+
   if (isMobile) {
     return (
       <div className="space-y-4">
         <div className="flex items-start space-x-4">
           <div className="relative flex-shrink-0">
             <div className="w-20 h-20 rounded-2xl overflow-hidden shadow-lg bg-gradient-to-br from-orange-500 to-amber-600">
-              {app.image_url ? (
-                <img src={app.image_url} alt={app.name} className="w-full h-full object-cover" />
+              {appIcon ? (
+                <img src={appIcon} alt={app.name} className="w-full h-full object-cover" />
               ) : (
                 <div className="w-full h-full flex items-center justify-center text-white">
                   <ExternalLink className="w-8 h-8" />
@@ -73,8 +76,8 @@ export const AppHero: React.FC<AppHeroProps> = ({ app, isMobile = false, showAct
     <div className="flex items-start space-x-8">
       <div className="relative flex-shrink-0">
         <div className="w-40 h-40 rounded-4xl overflow-hidden shadow-2xl bg-gradient-to-br from-orange-500 to-amber-600 ring-1 ring-black/5">
-          {app.image_url ? (
-            <img src={app.image_url} alt={app.name} className="w-full h-full object-cover" />
+          {appIcon ? (
+            <img src={appIcon} alt={app.name} className="w-full h-full object-cover" />
           ) : (
             <div className="w-full h-full flex items-center justify-center text-white">
               <ExternalLink className="w-16 h-16" />

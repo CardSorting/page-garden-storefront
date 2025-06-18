@@ -22,33 +22,23 @@ export const AppPreview: React.FC<AppPreviewProps> = ({ app }) => {
   const [current, setCurrent] = useState(0);
   const appSlug = generateSlug(app.name);
 
-  // Mock screenshots - in a real app, these would come from the app data
-  const screenshots = [
-    {
-      id: 1,
-      url: 'https://images.unsplash.com/photo-1551650975-87deedd944c3?w=800&h=600&fit=crop',
-      alt: 'App Screenshot 1',
-      type: 'desktop'
-    },
-    {
-      id: 2,
-      url: 'https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?w=600&h=800&fit=crop',
-      alt: 'App Screenshot 2',
-      type: 'mobile'
-    },
-    {
-      id: 3,
-      url: 'https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=800&h=600&fit=crop',
-      alt: 'App Screenshot 3',
-      type: 'desktop'
-    },
-    {
-      id: 4,
-      url: 'https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&h=800&fit=crop',
-      alt: 'App Screenshot 4',
-      type: 'tablet'
-    }
-  ];
+  // Use actual screenshots from the app, fallback to placeholder if none exist
+  const screenshots = app.screenshots && app.screenshots.length > 0 
+    ? app.screenshots.map((url, index) => ({
+        id: index + 1,
+        url,
+        alt: `${app.name} Screenshot ${index + 1}`,
+        type: 'desktop' // Default type since we don't store device type
+      }))
+    : [
+        // Fallback screenshots if none are provided
+        {
+          id: 1,
+          url: app.image_url || 'https://images.unsplash.com/photo-1551650975-87deedd944c3?w=800&h=600&fit=crop',
+          alt: `${app.name} Preview`,
+          type: 'desktop'
+        }
+      ];
 
   React.useEffect(() => {
     if (!api) {
@@ -71,14 +61,41 @@ export const AppPreview: React.FC<AppPreviewProps> = ({ app }) => {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <h3 className="text-lg font-semibold text-gray-900">Screenshots & Media</h3>
-        <Button 
-          onClick={() => window.open(`/app-iframe/${appSlug}`, '_blank')}
-          className="bg-blue-600 hover:bg-blue-700 rounded-xl w-full sm:w-auto"
-        >
-          <Play className="w-4 h-4 mr-2" />
-          Launch App
-        </Button>
+        <div className="flex gap-2">
+          {/* YouTube Video Button */}
+          {app.youtube_url && (
+            <Button 
+              onClick={() => window.open(app.youtube_url!, '_blank')}
+              variant="outline"
+              className="rounded-xl"
+            >
+              <Play className="w-4 h-4 mr-2" />
+              Watch Demo
+            </Button>
+          )}
+          
+          {/* Launch App Button */}
+          <Button 
+            onClick={() => window.open(`/app-iframe/${appSlug}`, '_blank')}
+            className="bg-blue-600 hover:bg-blue-700 rounded-xl"
+          >
+            <Play className="w-4 h-4 mr-2" />
+            Launch App
+          </Button>
+        </div>
       </div>
+
+      {/* YouTube Video Embed (if available) */}
+      {app.youtube_url && (
+        <div className="aspect-video bg-gradient-to-br from-gray-50 to-gray-100 rounded-2xl overflow-hidden shadow-xl border border-gray-200/50 ring-1 ring-black/5 mb-6">
+          <iframe
+            src={`https://www.youtube.com/embed/${app.youtube_url.includes('youtube.com') ? new URL(app.youtube_url).searchParams.get('v') : app.youtube_url.split('/').pop()}`}
+            title={`${app.name} Demo Video`}
+            className="w-full h-full"
+            allowFullScreen
+          />
+        </div>
+      )}
 
       {/* Screenshots Carousel */}
       <div className="relative">
@@ -155,7 +172,15 @@ export const AppPreview: React.FC<AppPreviewProps> = ({ app }) => {
           <span className="w-1 h-1 bg-gray-300 rounded-full hidden sm:block"></span>
           <span className="hidden sm:block">{app.category}</span>
         </div>
-        <span className="text-blue-600 font-medium">{screenshots.length} images</span>
+        <div className="flex items-center space-x-2">
+          {app.youtube_url && (
+            <>
+              <span className="text-red-600 font-medium">Video available</span>
+              <span className="w-1 h-1 bg-gray-300 rounded-full"></span>
+            </>
+          )}
+          <span className="text-blue-600 font-medium">{screenshots.length} images</span>
+        </div>
       </div>
     </div>
   );
