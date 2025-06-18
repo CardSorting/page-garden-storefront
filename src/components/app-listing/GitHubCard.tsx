@@ -1,5 +1,5 @@
 
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Github, Star, GitFork, ExternalLink } from 'lucide-react';
@@ -9,7 +9,15 @@ interface GitHubCardProps {
   app: App;
 }
 
+interface GitHubRepoData {
+  stargazers_count: number;
+  forks_count: number;
+}
+
 export const GitHubCard: React.FC<GitHubCardProps> = ({ app }) => {
+  const [repoData, setRepoData] = useState<GitHubRepoData | null>(null);
+  const [loading, setLoading] = useState(true);
+
   if (!app.github_url) {
     return null;
   }
@@ -25,6 +33,45 @@ export const GitHubCard: React.FC<GitHubCardProps> = ({ app }) => {
       return 'Repository';
     }
   };
+
+  // Extract owner and repo from GitHub URL
+  const getOwnerAndRepo = (url: string) => {
+    try {
+      const parts = url.split('/');
+      const owner = parts[parts.length - 2];
+      const repo = parts[parts.length - 1];
+      return { owner, repo };
+    } catch {
+      return null;
+    }
+  };
+
+  useEffect(() => {
+    const fetchGitHubData = async () => {
+      const ownerRepo = getOwnerAndRepo(app.github_url);
+      if (!ownerRepo) {
+        setLoading(false);
+        return;
+      }
+
+      try {
+        const response = await fetch(`https://api.github.com/repos/${ownerRepo.owner}/${ownerRepo.repo}`);
+        if (response.ok) {
+          const data = await response.json();
+          setRepoData({
+            stargazers_count: data.stargazers_count,
+            forks_count: data.forks_count
+          });
+        }
+      } catch (error) {
+        console.error('Error fetching GitHub data:', error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchGitHubData();
+  }, [app.github_url]);
 
   return (
     <Card className="shadow-lg border-0 bg-white/80 backdrop-blur-sm hover:shadow-xl transition-shadow duration-200">
@@ -56,11 +103,19 @@ export const GitHubCard: React.FC<GitHubCardProps> = ({ app }) => {
           <div className="flex items-center space-x-6 text-sm text-gray-600">
             <div className="flex items-center space-x-1">
               <Star className="w-4 h-4" />
-              <span>{app.stars || 0} stars</span>
+              {loading ? (
+                <span>Loading...</span>
+              ) : (
+                <span>{repoData?.stargazers_count || 0} stars</span>
+              )}
             </div>
             <div className="flex items-center space-x-1">
               <GitFork className="w-4 h-4" />
-              <span>{app.forks || 0} forks</span>
+              {loading ? (
+                <span>Loading...</span>
+              ) : (
+                <span>{repoData?.forks_count || 0} forks</span>
+              )}
             </div>
           </div>
           
