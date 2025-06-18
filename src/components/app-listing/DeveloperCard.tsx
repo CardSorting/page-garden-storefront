@@ -35,15 +35,17 @@ export const DeveloperCard: React.FC<DeveloperCardProps> = ({ app }) => {
   });
 
   const handleProfileClick = () => {
-    if (app.user_id) {
+    if (profileData?.username) {
+      navigate(`/profile/${profileData.username}`);
+    } else if (app.user_id) {
       navigate(`/profile/${app.user_id}`);
     }
   };
 
-  // Use real profile data or fallback to app owner data
-  const displayName = profileData?.full_name || profileData?.username || app.owner?.name || 'Anonymous Developer';
-  const displayUsername = profileData?.username || app.owner?.name?.toLowerCase().replace(/\s+/g, '') || 'developer';
-  const displayAvatar = profileData?.avatar_url || app.owner?.avatar;
+  // Use real profile data
+  const displayName = profileData?.full_name || profileData?.username || 'Anonymous Developer';
+  const displayUsername = profileData?.username || 'developer';
+  const displayAvatar = profileData?.avatar_url;
   const displayBio = profileData?.bio;
   const displayLocation = profileData?.location;
   const displayWebsite = profileData?.website;
@@ -56,24 +58,27 @@ export const DeveloperCard: React.FC<DeveloperCardProps> = ({ app }) => {
       <CardContent className="p-6">
         <h3 className="text-lg font-semibold text-gray-900 mb-4">Developer</h3>
         
-        {/* Mini Profile Card */}
+        {/* Profile Card */}
         <div className="space-y-4">
-          {/* Cover area (mini version) */}
-          <div className="h-16 bg-gradient-to-r from-blue-400 to-purple-500 rounded-lg"></div>
-          
-          {/* Profile info */}
-          <div className="relative -mt-8 px-4">
-            {/* Avatar */}
-            <div className="flex items-end justify-between mb-3">
-              <Avatar className="w-16 h-16 border-4 border-white shadow-lg">
-                <AvatarImage 
-                  src={displayAvatar} 
-                  alt={displayName} 
-                />
-                <AvatarFallback className="bg-gradient-to-br from-blue-500 to-purple-600 text-white text-lg font-bold">
-                  {displayName[0]?.toUpperCase()}
-                </AvatarFallback>
-              </Avatar>
+          {/* Header with Avatar and Basic Info */}
+          <div className="flex items-start space-x-4">
+            <Avatar className="w-16 h-16 ring-2 ring-white shadow-lg">
+              <AvatarImage 
+                src={displayAvatar} 
+                alt={displayName} 
+              />
+              <AvatarFallback className="bg-gradient-to-br from-blue-500 to-purple-600 text-white text-lg font-bold">
+                {displayName[0]?.toUpperCase()}
+              </AvatarFallback>
+            </Avatar>
+            
+            <div className="flex-1">
+              <h4 className="text-lg font-bold text-gray-900 mb-1">
+                {displayName}
+              </h4>
+              <p className="text-gray-500 text-sm mb-2">
+                @{displayUsername}
+              </p>
               
               <Button
                 variant="outline"
@@ -84,74 +89,62 @@ export const DeveloperCard: React.FC<DeveloperCardProps> = ({ app }) => {
                 View Profile
               </Button>
             </div>
+          </div>
 
-            {/* User details */}
-            <div className="mb-3">
-              <h4 className="text-base font-bold text-gray-900 mb-1">
-                {displayName}
-              </h4>
-              <p className="text-gray-500 text-sm">
-                @{displayUsername}
-              </p>
-              
-              {/* Bio */}
-              {displayBio && (
-                <p className="text-gray-700 text-sm mt-2 line-clamp-2">
-                  {displayBio}
-                </p>
-              )}
+          {/* Bio */}
+          {displayBio && (
+            <p className="text-gray-700 text-sm leading-relaxed">
+              {displayBio}
+            </p>
+          )}
+
+          {/* Profile details */}
+          <div className="flex flex-wrap items-center gap-3 text-gray-500 text-xs">
+            <div className="flex items-center">
+              <Calendar className="w-3 h-3 mr-1" />
+              <span>
+                Joined {joinedDate.toLocaleDateString('en-US', { month: 'short', year: 'numeric' })}
+              </span>
             </div>
-
-            {/* Profile details */}
-            <div className="flex flex-wrap items-center gap-3 text-gray-500 text-xs mb-3">
+            
+            {displayLocation && (
               <div className="flex items-center">
-                <Calendar className="w-3 h-3 mr-1" />
-                <span>
-                  Joined {joinedDate.toLocaleDateString('en-US', { month: 'short', year: 'numeric' })}
-                </span>
-              </div>
-              
-              {displayLocation && (
-                <div className="flex items-center">
-                  <MapPin className="w-3 h-3 mr-1" />
-                  <span>{displayLocation}</span>
-                </div>
-              )}
-            </div>
-
-            {/* Stats */}
-            <div className="flex items-center gap-4 text-xs mb-4">
-              <div className="flex items-center space-x-1">
-                <span className="font-bold text-gray-900">{followingCount}</span>
-                <span className="text-gray-500">Following</span>
-              </div>
-              <div className="flex items-center space-x-1">
-                <span className="font-bold text-gray-900">{followerCount}</span>
-                <span className="text-gray-500">Followers</span>
-              </div>
-            </div>
-
-            {/* Action buttons - only show website if available */}
-            {displayWebsite && (
-              <div className="flex items-center space-x-2">
-                <Button 
-                  variant="outline" 
-                  size="sm" 
-                  className="w-full text-xs"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    const websiteUrl = displayWebsite.startsWith('http') 
-                      ? displayWebsite 
-                      : `https://${displayWebsite}`;
-                    window.open(websiteUrl, '_blank');
-                  }}
-                >
-                  <Globe className="w-3 h-3 mr-1" />
-                  Website
-                </Button>
+                <MapPin className="w-3 h-3 mr-1" />
+                <span>{displayLocation}</span>
               </div>
             )}
           </div>
+
+          {/* Stats */}
+          <div className="flex items-center gap-4 text-xs">
+            <div className="flex items-center space-x-1">
+              <span className="font-bold text-gray-900">{followingCount}</span>
+              <span className="text-gray-500">Following</span>
+            </div>
+            <div className="flex items-center space-x-1">
+              <span className="font-bold text-gray-900">{followerCount}</span>
+              <span className="text-gray-500">Followers</span>
+            </div>
+          </div>
+
+          {/* Website button */}
+          {displayWebsite && (
+            <Button 
+              variant="outline" 
+              size="sm" 
+              className="w-full text-xs"
+              onClick={(e) => {
+                e.stopPropagation();
+                const websiteUrl = displayWebsite.startsWith('http') 
+                  ? displayWebsite 
+                  : `https://${displayWebsite}`;
+                window.open(websiteUrl, '_blank');
+              }}
+            >
+              <Globe className="w-3 h-3 mr-1" />
+              Website
+            </Button>
+          )}
         </div>
       </CardContent>
     </Card>

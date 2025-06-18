@@ -30,8 +30,32 @@ interface AppWithProfile {
 const Profile = () => {
   const { user } = useAuth();
   const { userId } = useParams<{ userId: string }>();
-  const targetUserId = userId || user?.id;
-  const isOwnProfile = !userId || userId === user?.id;
+  
+  // First, determine if we're looking at a username or UUID
+  const isUUID = userId && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(userId);
+  
+  // Get the actual user ID from username if needed
+  const { data: profileLookup } = useQuery({
+    queryKey: ['profile-lookup', userId],
+    queryFn: async () => {
+      if (!userId) return null;
+      if (isUUID) return { id: userId }; // Already a UUID
+      
+      // Look up by username
+      const { data, error } = await supabase
+        .from('profiles')
+        .select('id')
+        .eq('username', userId)
+        .single();
+      
+      if (error) throw error;
+      return data;
+    },
+    enabled: !!userId
+  });
+
+  const targetUserId = profileLookup?.id || user?.id;
+  const isOwnProfile = !userId || targetUserId === user?.id;
 
   // Get user's published apps
   const { data: publishedApps = [], isLoading: publishedLoading } = useQuery({
@@ -235,7 +259,7 @@ const Profile = () => {
       <ProfileHeader 
         likedCount={likedApps.length} 
         bookmarkedCount={bookmarkedApps.length}
-        userId={userId}
+        userId={targetUserId}
       />
       <ProfileTabs 
         likedCount={likedApps.length} 
