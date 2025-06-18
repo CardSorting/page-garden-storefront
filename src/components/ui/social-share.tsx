@@ -35,31 +35,31 @@ export const SocialShare: React.FC<SocialShareProps> = ({
 
 ${description ? description : `Mind-blowing indie web app that showcases what passionate developers can create.`} 
 
-Perfect example of #BuildInPublic magic ✨
+Perfect example of #startuplife magic ✨
 
-#IndieWeb #WebDev #IndieDev #CreativeCoding #EggPlays
+#IndieWeb #WebDev #IndieDev #CreativeCoding #EggPlays #buildinginpublic
 
 Try it now 👇`);
 
   const linkedinText = encodeURIComponent(`🚀 Just discovered "${title}" on EggPlays
 
-${description || `An incredible indie web app showcasing innovative thinking and technical excellence. This is what happens when passionate developers #BuildInPublic and push creative boundaries.`}
+${description || `An incredible indie web app showcasing innovative thinking and technical excellence. This is what happens when passionate developers embrace #startuplife and push creative boundaries.`}
 
-Perfect example of the indie development scene at its finest. The creativity and innovation in the #BuildInPublic community continues to amaze me.
+Perfect example of the indie development scene at its finest. The creativity and innovation in the #buildinginpublic community continues to amaze me.
 
 Worth checking out for anyone interested in creative web applications and the indie dev movement.
 
-#IndieWeb #WebDevelopment #BuildInPublic #Innovation #TechCommunity #CreativeCoding #EggPlays`);
+#IndieWeb #WebDevelopment #startuplife #Innovation #TechCommunity #CreativeCoding #EggPlays #buildinginpublic`);
 
   const facebookText = encodeURIComponent(`🔥 Just discovered "${title}" on EggPlays!
 
-${description || `This incredible indie web app showcases what happens when creativity meets code. Built by passionate developers who #BuildInPublic and aren't afraid to experiment.`}
+${description || `This incredible indie web app showcases what happens when creativity meets code. Built by passionate developers who embrace #startuplife and aren't afraid to experiment.`}
 
 The indie development community never ceases to amaze me. Projects like this demonstrate the incredible innovation happening when developers share their journey and build in public.
 
-Perfect example of #BuildInPublic magic ✨
+Perfect example of #startuplife magic ✨
 
-#IndieWeb #WebDev #BuildInPublic #Innovation #CreativeCoding #EggPlays`);
+#IndieWeb #WebDev #startuplife #Innovation #CreativeCoding #EggPlays #buildinginpublic`);
 
   const socialPlatforms = [
     {
@@ -92,7 +92,7 @@ Perfect example of #BuildInPublic magic ✨
       setCopied(true);
       toast({
         title: "🚀 Link copied to clipboard!",
-        description: `Spread the word about "${title}" and help fellow developers discover this amazing indie creation. The #BuildInPublic community will love this!`,
+        description: `Spread the word about "${title}" and help fellow developers discover this amazing indie creation. The #startuplife community will love this!`,
       });
       setTimeout(() => setCopied(false), 3000);
     } catch (error) {
@@ -109,7 +109,7 @@ Perfect example of #BuildInPublic magic ✨
       try {
         await navigator.share({
           title: `${title} - Indie Web App on EggPlays`,
-          text: description || `🔥 Check out this incredible indie web app: "${title}". Built with passion by creative developers and shared on EggPlays. Perfect example of the #BuildInPublic movement! #IndieWeb #WebDev #CreativeCoding`,
+          text: description || `🔥 Check out this incredible indie web app: "${title}". Built with passion by creative developers and shared on EggPlays. Perfect example of the #startuplife movement! #IndieWeb #WebDev #CreativeCoding #buildinginpublic`,
           url: url,
         });
       } catch (error) {
@@ -168,7 +168,7 @@ Perfect example of #BuildInPublic magic ✨
         <Button
           variant="outline"
           className="flex items-center space-x-2 rounded-full px-6 py-2 border-2 hover:bg-gray-50 transition-all"
-          title={`Share ${title} with the indie development community and help spread the #BuildInPublic love`}
+          title={`Share ${title} with the indie development community and help spread the #startuplife love`}
         >
           <Share className="w-5 h-5" />
           <span className="font-medium">Share App</span>
