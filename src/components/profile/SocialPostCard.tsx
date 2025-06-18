@@ -30,7 +30,10 @@ const SocialPostCard: React.FC<SocialPostCardProps> = ({ app }) => {
     navigate(`/app/${appSlug}/details`);
   };
 
-  const handleLike = () => {
+  const handleLike = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    
     if (!user) {
       toast({
         title: "Sign in required",
@@ -42,7 +45,10 @@ const SocialPostCard: React.FC<SocialPostCardProps> = ({ app }) => {
     toggleLike();
   };
 
-  const handleBookmark = () => {
+  const handleBookmark = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    
     if (!user) {
       toast({
         title: "Sign in required",
@@ -54,12 +60,17 @@ const SocialPostCard: React.FC<SocialPostCardProps> = ({ app }) => {
     toggleBookmark();
   };
 
-  const handleComment = () => {
+  const handleComment = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
     // Navigate to app details page where comments/reviews are shown
     navigate(`/app/${appSlug}/details#reviews`);
   };
 
-  const handleShare = async () => {
+  const handleShare = async (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    
     const shareUrl = `${window.location.origin}/app/${appSlug}/details`;
     const shareData = {
       title: app.name,
@@ -252,6 +263,16 @@ const SocialPostCard: React.FC<SocialPostCardProps> = ({ app }) => {
       </CardContent>
     </Card>
   );
+};
+
+const formatNumber = (num: number) => {
+  if (num >= 1000000) {
+    return `${(num / 1000000).toFixed(1)}M`;
+  }
+  if (num >= 1000) {
+    return `${(num / 1000).toFixed(1)}K`;
+  }
+  return num.toString();
 };
 
 export default SocialPostCard;
