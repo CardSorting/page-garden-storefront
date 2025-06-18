@@ -63,16 +63,20 @@ export const useApps = () => {
         // Don't throw error, just continue without profile data
       }
 
+      console.log('Profiles data:', profilesData);
+
       // Combine the data
       return appsData.map(app => {
         const profile = profilesData?.find(p => p.id === app.user_id);
+        console.log(`App ${app.name} - Profile:`, profile);
+        
         return {
           ...app,
           screenshots: app.screenshots || [],
           media_urls: (app.media_urls as Record<string, any>) || {},
           owner: {
             name: profile?.full_name || profile?.username || 'Anonymous',
-            avatar: profile?.avatar_url || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=40&h=40&fit=crop&crop=face'
+            avatar: profile?.avatar_url || null
           }
         };
       });
