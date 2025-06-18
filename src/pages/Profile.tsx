@@ -9,6 +9,7 @@ import ProfileLayout from '@/components/profile/ProfileLayout';
 import ProfileHeader from '@/components/profile/ProfileHeader';
 import ProfileTabs from '@/components/profile/ProfileTabs';
 import AppsList from '@/components/profile/AppsList';
+import { useBadges } from '@/hooks/useBadges';
 
 interface AppWithProfile {
   id: string;
