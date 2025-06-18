@@ -1,29 +1,14 @@
+
 import React from 'react';
 import { useSearchParams } from 'react-router-dom';
 import AppCard from '@/components/home/AppCard';
 import BadgesTab from './BadgesTab';
-
-interface AppWithProfile {
-  id: string;
-  name: string;
-  description: string;
-  category: string;
-  image_url: string | null;
-  like_count: number | null;
-  view_count: number | null;
-  created_at: string;
-  user_id: string;
-  profiles: {
-    full_name: string | null;
-    username: string | null;
-    avatar_url: string | null;
-  } | null;
-}
+import { App } from '@/hooks/useApps';
 
 interface AppsListProps {
-  likedApps: AppWithProfile[];
-  bookmarkedApps: AppWithProfile[];
-  publishedApps: AppWithProfile[];
+  likedApps: App[];
+  bookmarkedApps: App[];
+  publishedApps: App[];
   isLoading: boolean;
   userId?: string;
 }
@@ -36,7 +21,7 @@ const AppsList = ({ likedApps, bookmarkedApps, publishedApps, isLoading, userId 
     return <BadgesTab userId={userId} />;
   }
 
-  let apps: AppWithProfile[] = [];
+  let apps: App[] = [];
   let emptyMessage = '';
 
   switch (activeTab) {

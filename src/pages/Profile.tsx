@@ -1,3 +1,4 @@
+
 import React from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { useQuery } from '@tanstack/react-query';
@@ -10,23 +11,7 @@ import ProfileHeader from '@/components/profile/ProfileHeader';
 import ProfileTabs from '@/components/profile/ProfileTabs';
 import AppsList from '@/components/profile/AppsList';
 import { useBadges } from '@/hooks/useBadges';
-
-interface AppWithProfile {
-  id: string;
-  name: string;
-  description: string;
-  category: string;
-  image_url: string | null;
-  like_count: number | null;
-  view_count: number | null;
-  created_at: string;
-  user_id: string;
-  profiles: {
-    full_name: string | null;
-    username: string | null;
-    avatar_url: string | null;
-  } | null;
-}
+import { App } from '@/hooks/useApps';
 
 const Profile = () => {
   const { user } = useAuth();
@@ -58,10 +43,13 @@ const Profile = () => {
   const targetUserId = profileLookup?.id || user?.id;
   const isOwnProfile = !userId || targetUserId === user?.id;
 
+  // Get badges count
+  const { earnedBadges } = useBadges(targetUserId);
+
   // Get user's published apps
   const { data: publishedApps = [], isLoading: publishedLoading } = useQuery({
     queryKey: ['user-published-apps', targetUserId],
-    queryFn: async (): Promise<AppWithProfile[]> => {
+    queryFn: async (): Promise<App[]> => {
       if (!targetUserId) return [];
       
       // Get apps published by the user
@@ -76,7 +64,18 @@ const Profile = () => {
           like_count,
           view_count,
           created_at,
-          user_id
+          updated_at,
+          user_id,
+          stars,
+          forks,
+          github_url,
+          demo_url,
+          technologies,
+          icon_url,
+          screenshots,
+          media_urls,
+          bookmark_count,
+          review_count
         `)
         .eq('user_id', targetUserId)
         .order('created_at', { ascending: false });
@@ -96,7 +95,12 @@ const Profile = () => {
       // Combine apps with profile data
       return apps.map(app => ({
         ...app,
-        profiles: profiles || null
+        screenshots: app.screenshots || [],
+        media_urls: (app.media_urls as Record<string, any>) || {},
+        owner: {
+          name: profiles?.full_name || profiles?.username || 'Anonymous',
+          avatar: profiles?.avatar_url || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=40&h=40&fit=crop&crop=face'
+        }
       }));
     },
     enabled: !!targetUserId
@@ -105,7 +109,7 @@ const Profile = () => {
   // Only get liked/bookmarked apps for own profile
   const { data: likedApps = [], isLoading: likesLoading } = useQuery({
     queryKey: ['user-liked-apps', targetUserId],
-    queryFn: async (): Promise<AppWithProfile[]> => {
+    queryFn: async (): Promise<App[]> => {
       if (!targetUserId || !isOwnProfile) return [];
       
       // First get the app interactions
@@ -132,7 +136,18 @@ const Profile = () => {
           like_count,
           view_count,
           created_at,
-          user_id
+          updated_at,
+          user_id,
+          stars,
+          forks,
+          github_url,
+          demo_url,
+          technologies,
+          icon_url,
+          screenshots,
+          media_urls,
+          bookmark_count,
+          review_count
         `)
         .in('id', appIds);
 
@@ -153,7 +168,14 @@ const Profile = () => {
       // Combine apps with their profiles
       return apps.map(app => ({
         ...app,
-        profiles: profiles?.find(profile => profile.id === app.user_id) || null
+        screenshots: app.screenshots || [],
+        media_urls: (app.media_urls as Record<string, any>) || {},
+        owner: {
+          name: profiles?.find(profile => profile.id === app.user_id)?.full_name || 
+                profiles?.find(profile => profile.id === app.user_id)?.username || 'Anonymous',
+          avatar: profiles?.find(profile => profile.id === app.user_id)?.avatar_url || 
+                  'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=40&h=40&fit=crop&crop=face'
+        }
       }));
     },
     enabled: !!targetUserId && isOwnProfile
@@ -161,7 +183,7 @@ const Profile = () => {
 
   const { data: bookmarkedApps = [], isLoading: bookmarksLoading } = useQuery({
     queryKey: ['user-bookmarked-apps', targetUserId],
-    queryFn: async (): Promise<AppWithProfile[]> => {
+    queryFn: async (): Promise<App[]> => {
       if (!targetUserId || !isOwnProfile) return [];
       
       // First get the app interactions
@@ -188,7 +210,18 @@ const Profile = () => {
           like_count,
           view_count,
           created_at,
-          user_id
+          updated_at,
+          user_id,
+          stars,
+          forks,
+          github_url,
+          demo_url,
+          technologies,
+          icon_url,
+          screenshots,
+          media_urls,
+          bookmark_count,
+          review_count
         `)
         .in('id', appIds);
 
@@ -209,7 +242,14 @@ const Profile = () => {
       // Combine apps with their profiles
       return apps.map(app => ({
         ...app,
-        profiles: profiles?.find(profile => profile.id === app.user_id) || null
+        screenshots: app.screenshots || [],
+        media_urls: (app.media_urls as Record<string, any>) || {},
+        owner: {
+          name: profiles?.find(profile => profile.id === app.user_id)?.full_name || 
+                profiles?.find(profile => profile.id === app.user_id)?.username || 'Anonymous',
+          avatar: profiles?.find(profile => profile.id === app.user_id)?.avatar_url || 
+                  'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=40&h=40&fit=crop&crop=face'
+        }
       }));
     },
     enabled: !!targetUserId && isOwnProfile
@@ -266,12 +306,14 @@ const Profile = () => {
         likedCount={likedApps.length} 
         bookmarkedCount={bookmarkedApps.length}
         publishedCount={publishedApps.length}
+        badgeCount={earnedBadges.length}
       />
       <AppsList 
         likedApps={likedApps}
         bookmarkedApps={bookmarkedApps}
         publishedApps={publishedApps}
         isLoading={likesLoading || bookmarksLoading || publishedLoading}
+        userId={targetUserId}
       />
     </ProfileLayout>
   );
