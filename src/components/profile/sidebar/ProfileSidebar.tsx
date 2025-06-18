@@ -1,7 +1,7 @@
 
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Home, User, Settings, Bell, Mail, Bookmark } from 'lucide-react';
+import { Home, User, Settings, Bell, Mail, Bookmark, Egg } from 'lucide-react';
 
 const ProfileSidebar = () => {
   const location = useLocation();
@@ -19,8 +19,11 @@ const ProfileSidebar = () => {
     <div className="w-64 xl:w-80 h-screen sticky top-0 border-r border-gray-200 bg-white">
       <div className="p-4 xl:p-6">
         {/* Logo/Brand */}
-        <div className="mb-6 xl:mb-8">
-          <h1 className="text-xl xl:text-2xl font-bold text-gray-900">EggPlays</h1>
+        <div className="mb-6 xl:mb-8 flex items-center space-x-3">
+          <div className="w-8 h-8 xl:w-10 xl:h-10 bg-gradient-to-br from-orange-400 via-amber-500 to-yellow-500 rounded-lg flex items-center justify-center shadow-lg">
+            <Egg className="w-4 h-4 xl:w-5 xl:h-5 text-white" />
+          </div>
+          <h1 className="text-xl xl:text-2xl font-bold bg-gradient-to-r from-orange-500 via-amber-500 to-yellow-500 bg-clip-text text-transparent">EggPlays</h1>
         </div>
 
         {/* Navigation */}
@@ -35,7 +38,7 @@ const ProfileSidebar = () => {
                 to={item.href}
                 className={`flex items-center space-x-3 px-3 xl:px-4 py-2 xl:py-3 rounded-full transition-colors ${
                   isActive
-                    ? 'bg-blue-50 text-blue-600 font-medium'
+                    ? 'bg-orange-50 text-orange-600 font-medium'
                     : 'text-gray-700 hover:bg-gray-100'
                 }`}
               >
@@ -50,7 +53,7 @@ const ProfileSidebar = () => {
         <div className="mt-6 xl:mt-8">
           <Link
             to="/submit-app"
-            className="w-full bg-blue-500 hover:bg-blue-600 text-white font-medium py-2 xl:py-3 px-4 xl:px-6 rounded-full text-center block transition-colors text-sm xl:text-base"
+            className="w-full bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white font-medium py-2 xl:py-3 px-4 xl:px-6 rounded-full text-center block transition-colors text-sm xl:text-base shadow-lg"
           >
             Submit App
           </Link>
