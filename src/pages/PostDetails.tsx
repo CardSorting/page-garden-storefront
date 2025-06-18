@@ -5,7 +5,7 @@ import { ArrowLeft } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useApps } from '@/hooks/useApps';
 import { findAppBySlug } from '@/utils/slugUtils';
-import { SocialPostCard } from '@/components/profile/SocialPostCard';
+import SocialPostCard from '@/components/profile/SocialPostCard';
 
 const PostDetails = () => {
   const { slug } = useParams<{ slug: string }>();
