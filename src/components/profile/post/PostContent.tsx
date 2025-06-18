@@ -7,7 +7,7 @@ import { App } from '@/hooks/useApps';
 interface PostContentProps {
   app: App;
   isDetailView?: boolean;
-  onClick?: () => void;
+  onClick?: (e: React.MouseEvent) => void;
 }
 
 export const PostContent: React.FC<PostContentProps> = ({ app, isDetailView = false, onClick }) => {

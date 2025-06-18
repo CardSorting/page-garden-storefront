@@ -6,7 +6,7 @@ import { App } from '@/hooks/useApps';
 
 interface PostHeaderProps {
   app: App;
-  onClick?: () => void;
+  onClick?: (e: React.MouseEvent) => void;
 }
 
 export const PostHeader: React.FC<PostHeaderProps> = ({ app, onClick }) => {
