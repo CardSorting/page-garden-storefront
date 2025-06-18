@@ -1,11 +1,12 @@
 
 import React from 'react';
-import { Heart, Bookmark, Share } from 'lucide-react';
+import { Heart, Bookmark } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useAppInteractions } from '@/hooks/useAppInteractions';
 import { useAuth } from '@/contexts/AuthContext';
 import { toast } from '@/hooks/use-toast';
 import { cn } from '@/lib/utils';
+import { SocialShare } from '@/components/ui/social-share';
 
 interface AppActionsProps {
   appId: string;
@@ -16,37 +17,6 @@ interface AppActionsProps {
 export const AppActions: React.FC<AppActionsProps> = ({ appId, appName, compact = false }) => {
   const { user } = useAuth();
   const { isLiked, isBookmarked, toggleLike, toggleBookmark, isToggling } = useAppInteractions(appId);
-
-  const handleShare = async () => {
-    const url = window.location.href;
-    
-    if (navigator.share) {
-      try {
-        await navigator.share({
-          title: appName,
-          text: `Check out this app: ${appName}`,
-          url: url,
-        });
-      } catch (error) {
-        // User cancelled sharing
-      }
-    } else {
-      // Fallback to clipboard
-      try {
-        await navigator.clipboard.writeText(url);
-        toast({
-          title: "Link copied!",
-          description: "App link has been copied to your clipboard.",
-        });
-      } catch (error) {
-        toast({
-          title: "Error",
-          description: "Failed to copy link. Please try again.",
-          variant: "destructive"
-        });
-      }
-    }
-  };
 
   const handleLike = () => {
     if (!user) {
@@ -101,14 +71,12 @@ export const AppActions: React.FC<AppActionsProps> = ({ appId, appName, compact 
           <Bookmark className={cn("w-5 h-5", isBookmarked && "fill-current")} />
         </Button>
         
-        <Button
-          variant="ghost"
-          size="icon"
-          onClick={handleShare}
-          className="rounded-full hover:bg-gray-100 transition-colors"
-        >
-          <Share className="w-5 h-5" />
-        </Button>
+        <SocialShare
+          url={window.location.href}
+          title={appName}
+          description={`Check out this app: ${appName}`}
+          compact={true}
+        />
       </div>
     );
   }
@@ -145,14 +113,12 @@ export const AppActions: React.FC<AppActionsProps> = ({ appId, appName, compact 
         <span className="font-medium">{isBookmarked ? 'Bookmarked' : 'Bookmark'}</span>
       </Button>
       
-      <Button
-        variant="outline"
-        onClick={handleShare}
-        className="flex items-center space-x-2 rounded-full px-6 py-2 border-2 hover:bg-gray-50 transition-all"
-      >
-        <Share className="w-5 h-5" />
-        <span className="font-medium">Share</span>
-      </Button>
+      <SocialShare
+        url={window.location.href}
+        title={appName}
+        description={`Check out this app: ${appName}`}
+        compact={false}
+      />
     </div>
   );
 };
