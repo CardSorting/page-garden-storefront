@@ -1,6 +1,6 @@
 
 import React from 'react';
-import { Trophy } from 'lucide-react';
+import { Trophy, TrendingUp } from 'lucide-react';
 
 interface BadgesHeroProps {
   earnedBadgesCount: number;
@@ -15,33 +15,39 @@ interface BadgesHeroProps {
 const BadgesHero: React.FC<BadgesHeroProps> = ({ earnedBadgesCount, userStats }) => {
   return (
     <div className="relative overflow-hidden bg-gradient-to-r from-blue-600 via-purple-600 to-indigo-600 text-white">
-      <div className="absolute inset-0 bg-black/20"></div>
-      <div className="relative px-6 py-12">
-        <div className="max-w-4xl mx-auto text-center">
-          <div className="inline-flex items-center space-x-2 bg-white/20 backdrop-blur-sm rounded-full px-4 py-2 mb-6">
-            <Trophy className="w-5 h-5" />
-            <span className="font-medium">Achievement Center</span>
+      <div className="absolute inset-0 bg-black/10"></div>
+      
+      {/* Simplified hero content */}
+      <div className="relative px-6 py-16">
+        <div className="max-w-4xl mx-auto">
+          <div className="text-center mb-8">
+            <div className="inline-flex items-center space-x-2 bg-white/20 backdrop-blur-sm rounded-full px-6 py-3 mb-6">
+              <Trophy className="w-5 h-5" />
+              <span className="font-medium">Developer Dashboard</span>
+            </div>
+            <h1 className="text-5xl font-bold mb-4">Your Journey</h1>
+            <p className="text-xl text-blue-100 max-w-2xl mx-auto">
+              Track your progress, celebrate achievements, and analyze your app performance
+            </p>
           </div>
-          <h1 className="text-4xl font-bold mb-4">Your Developer Journey</h1>
-          <p className="text-xl text-blue-100 mb-8">Track your progress and celebrate your milestones</p>
           
-          {/* Stats Overview */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-8">
-            <div className="bg-white/10 backdrop-blur-sm rounded-xl p-4">
-              <div className="text-2xl font-bold">{earnedBadgesCount}</div>
-              <div className="text-blue-100">Badges Earned</div>
+          {/* Key Stats - Simplified */}
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto">
+            <div className="bg-white/15 backdrop-blur-sm rounded-2xl p-6 text-center border border-white/10">
+              <div className="text-3xl font-bold mb-1">{earnedBadgesCount}</div>
+              <div className="text-blue-100 text-sm font-medium">Badges</div>
             </div>
-            <div className="bg-white/10 backdrop-blur-sm rounded-xl p-4">
-              <div className="text-2xl font-bold">{userStats.apps_published}</div>
-              <div className="text-blue-100">Apps Published</div>
+            <div className="bg-white/15 backdrop-blur-sm rounded-2xl p-6 text-center border border-white/10">
+              <div className="text-3xl font-bold mb-1">{userStats.apps_published}</div>
+              <div className="text-blue-100 text-sm font-medium">Apps</div>
             </div>
-            <div className="bg-white/10 backdrop-blur-sm rounded-xl p-4">
-              <div className="text-2xl font-bold">{userStats.total_views}</div>
-              <div className="text-blue-100">Total Views</div>
+            <div className="bg-white/15 backdrop-blur-sm rounded-2xl p-6 text-center border border-white/10">
+              <div className="text-3xl font-bold mb-1">{userStats.total_views.toLocaleString()}</div>
+              <div className="text-blue-100 text-sm font-medium">Views</div>
             </div>
-            <div className="bg-white/10 backdrop-blur-sm rounded-xl p-4">
-              <div className="text-2xl font-bold">{userStats.total_likes}</div>
-              <div className="text-blue-100">Total Likes</div>
+            <div className="bg-white/15 backdrop-blur-sm rounded-2xl p-6 text-center border border-white/10">
+              <div className="text-3xl font-bold mb-1">{userStats.total_likes.toLocaleString()}</div>
+              <div className="text-blue-100 text-sm font-medium">Likes</div>
             </div>
           </div>
         </div>

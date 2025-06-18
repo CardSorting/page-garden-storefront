@@ -1,4 +1,3 @@
-
 import React from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
@@ -7,9 +6,9 @@ import { MILESTONE_BADGES } from '@/config/badges';
 import { App } from '@/hooks/useApps';
 import BadgesHero from './badges/BadgesHero';
 import NextGoalCard from './badges/NextGoalCard';
-import AnalyticsDashboard from './analytics/AnalyticsDashboard';
 import EarnedBadgesGrid from './badges/EarnedBadgesGrid';
 import PublishedAppsAnalytics from './analytics/PublishedAppsAnalytics';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 
 interface BadgesTabProps {
   userId?: string;
@@ -87,7 +86,7 @@ const BadgesTab: React.FC<BadgesTabProps> = ({ userId }) => {
       <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50 flex items-center justify-center">
         <div className="text-center">
           <div className="w-16 h-16 border-4 border-blue-200 border-t-blue-600 rounded-full animate-spin mx-auto mb-4"></div>
-          <p className="text-slate-600 font-medium">Loading your achievements and analytics...</p>
+          <p className="text-slate-600 font-medium">Loading your achievements...</p>
         </div>
       </div>
     );
@@ -102,20 +101,33 @@ const BadgesTab: React.FC<BadgesTabProps> = ({ userId }) => {
       {/* Hero Section */}
       <BadgesHero earnedBadgesCount={earnedBadges.length} userStats={userStats} />
 
-      <div className="max-w-6xl mx-auto px-6 py-8 space-y-8">
-        {/* Next Goal Section */}
+      <div className="max-w-6xl mx-auto px-6 py-8">
+        {/* Next Goal Section - Prominent placement */}
         {nextBadge && (
-          <NextGoalCard nextBadge={nextBadge} userStats={userStats} />
+          <div className="mb-8">
+            <NextGoalCard nextBadge={nextBadge} userStats={userStats} />
+          </div>
         )}
 
-        {/* Published Apps Analytics */}
-        <PublishedAppsAnalytics publishedApps={publishedApps} />
+        {/* Organized Content Tabs */}
+        <Tabs defaultValue="achievements" className="space-y-6">
+          <TabsList className="grid w-full grid-cols-2 lg:grid-cols-2 bg-white/60 backdrop-blur-sm">
+            <TabsTrigger value="achievements" className="data-[state=active]:bg-white">
+              Achievements & Badges
+            </TabsTrigger>
+            <TabsTrigger value="analytics" className="data-[state=active]:bg-white">
+              App Analytics
+            </TabsTrigger>
+          </TabsList>
 
-        {/* General Analytics Dashboard */}
-        <AnalyticsDashboard userStats={userStats} />
+          <TabsContent value="achievements" className="space-y-6">
+            <EarnedBadgesGrid earnedBadges={earnedBadges} userStats={userStats} />
+          </TabsContent>
 
-        {/* Earned Badges Section */}
-        <EarnedBadgesGrid earnedBadges={earnedBadges} userStats={userStats} />
+          <TabsContent value="analytics" className="space-y-6">
+            <PublishedAppsAnalytics publishedApps={publishedApps} />
+          </TabsContent>
+        </Tabs>
       </div>
     </div>
   );
