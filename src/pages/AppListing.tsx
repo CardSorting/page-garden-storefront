@@ -1,4 +1,3 @@
-
 import React, { useEffect, useState } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { ArrowLeft, ExternalLink, Play, Download, Share2, Heart, Bookmark } from 'lucide-react';
@@ -18,6 +17,7 @@ import { ReviewsList } from '@/components/app-listing/ReviewsList';
 import { ReviewsSummary } from '@/components/app-listing/ReviewsSummary';
 import { AppPreview } from '@/components/app-listing/AppPreview';
 import { findAppBySlug, generateSlug } from '@/utils/slugUtils';
+import { GitHubCard } from '@/components/app-listing/GitHubCard';
 
 const AppListing = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -243,6 +243,7 @@ const AppListing = () => {
 
             {activeSection === 'details' && (
               <div className="space-y-6">
+                <GitHubCard app={app} />
                 <TechnologiesCard app={app} />
                 <DeveloperCard app={app} />
                 <DataSafetyCard />
