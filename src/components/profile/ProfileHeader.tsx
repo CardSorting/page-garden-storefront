@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { useQuery } from '@tanstack/react-query';
@@ -8,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Calendar, MapPin, Globe, Edit3 } from 'lucide-react';
 import FollowButton from './FollowButton';
 import EditProfileDialog from './EditProfileDialog';
+import BadgeDisplay from './BadgeDisplay';
 
 interface ProfileHeaderProps {
   likedCount: number;
@@ -53,15 +53,22 @@ const ProfileHeader = ({ likedCount, bookmarkedCount, userId }: ProfileHeaderPro
       <div className="px-4 sm:px-6 pb-4 sm:pb-6">
         {/* Avatar and Follow/Edit Button */}
         <div className="flex items-end justify-between -mt-12 sm:-mt-16 mb-4">
-          <Avatar className="w-24 h-24 sm:w-32 sm:h-32 border-4 border-white shadow-lg">
-            <AvatarImage 
-              src={displayUser?.user_metadata?.avatar_url || displayProfile?.avatar_url} 
-              alt={displayUser?.email || displayProfile?.full_name} 
-            />
-            <AvatarFallback className="bg-gradient-to-br from-blue-500 to-purple-600 text-white text-2xl sm:text-4xl font-bold">
-              {(displayUser?.email?.[0] || displayProfile?.full_name?.[0] || displayProfile?.username?.[0])?.toUpperCase()}
-            </AvatarFallback>
-          </Avatar>
+          <div className="relative">
+            <Avatar className="w-24 h-24 sm:w-32 sm:h-32 border-4 border-white shadow-lg">
+              <AvatarImage 
+                src={displayUser?.user_metadata?.avatar_url || displayProfile?.avatar_url} 
+                alt={displayUser?.email || displayProfile?.full_name} 
+              />
+              <AvatarFallback className="bg-gradient-to-br from-blue-500 to-purple-600 text-white text-2xl sm:text-4xl font-bold">
+                {(displayUser?.email?.[0] || displayProfile?.full_name?.[0] || displayProfile?.username?.[0])?.toUpperCase()}
+              </AvatarFallback>
+            </Avatar>
+            
+            {/* Badges positioned next to avatar */}
+            <div className="absolute -bottom-2 -right-2">
+              <BadgeDisplay userId={targetUserId} size="sm" maxVisible={2} />
+            </div>
+          </div>
           
           <div className="mb-4">
             {isOwnProfile ? (
@@ -82,9 +89,14 @@ const ProfileHeader = ({ likedCount, bookmarkedCount, userId }: ProfileHeaderPro
 
         {/* User Details */}
         <div className="mb-4">
-          <h1 className="text-xl sm:text-2xl font-bold text-gray-900 mb-1">
-            {displayProfile?.full_name || displayUser?.user_metadata?.full_name || displayUser?.email}
-          </h1>
+          <div className="flex items-center space-x-3 mb-1">
+            <h1 className="text-xl sm:text-2xl font-bold text-gray-900">
+              {displayProfile?.full_name || displayUser?.user_metadata?.full_name || displayUser?.email}
+            </h1>
+            <BadgeDisplay userId={targetUserId} size="sm" maxVisible={3} />
+          </div>
+          
+          {/* Username */}
           <p className="text-gray-500 mb-3 text-sm sm:text-base">
             @{displayProfile?.username || displayUser?.email?.split('@')[0]}
           </p>

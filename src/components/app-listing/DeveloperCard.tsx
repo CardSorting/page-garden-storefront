@@ -1,4 +1,3 @@
-
 import React from 'react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
@@ -8,6 +7,7 @@ import { App } from '@/hooks/useApps';
 import { useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
+import { BadgeDisplay } from '@/components/profile/BadgeDisplay';
 
 interface DeveloperCardProps {
   app: App;
@@ -97,9 +97,12 @@ export const DeveloperCard: React.FC<DeveloperCardProps> = ({ app }) => {
               
               {/* Name and username */}
               <div className="flex-1 min-w-0">
-                <h4 className="text-base font-semibold text-gray-900 mb-0.5 truncate group-hover:text-blue-600 transition-colors duration-200">
-                  {displayName}
-                </h4>
+                <div className="flex items-center space-x-2 mb-0.5">
+                  <h4 className="text-base font-semibold text-gray-900 truncate group-hover:text-blue-600 transition-colors duration-200">
+                    {displayName}
+                  </h4>
+                  <BadgeDisplay userId={app.user_id} size="sm" maxVisible={1} />
+                </div>
                 <p className="text-sm text-gray-500 mb-2 truncate">
                   @{displayUsername}
                 </p>
