@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import { Star, Users, Calendar, ExternalLink, Eye, Heart, MessageCircle, Share, Bookmark } from 'lucide-react';
 import { Card, CardContent } from "@/components/ui/card";
@@ -12,7 +11,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { toast } from '@/hooks/use-toast';
 import { cn } from '@/lib/utils';
 import { formatNumber, formatDate } from '@/utils/formatUtils';
-import { CommentSection } from './CommentSection';
+import { CommentThread } from './CommentThread';
 
 interface SocialPostCardProps {
   app: App;
@@ -263,8 +262,8 @@ const SocialPostCard: React.FC<SocialPostCardProps> = ({ app }) => {
         </div>
       </CardContent>
 
-      {/* Comment Section */}
-      <CommentSection 
+      {/* Comment Thread */}
+      <CommentThread 
         appId={app.id}
         isOpen={showComments}
         onClose={() => setShowComments(false)}
