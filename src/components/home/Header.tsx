@@ -1,6 +1,7 @@
+
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Menu, X, Plus, LogOut, User, Grid3X3, Egg, ChevronDown } from 'lucide-react';
+import { Menu, X, Plus, LogOut, User, Egg } from 'lucide-react';
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import {
@@ -10,14 +11,6 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import {
-  NavigationMenu,
-  NavigationMenuContent,
-  NavigationMenuItem,
-  NavigationMenuList,
-  NavigationMenuTrigger,
-} from "@/components/ui/navigation-menu";
-import CategoriesMegaMenu from './CategoriesMegaMenu';
 
 interface HeaderProps {
   user: any;
@@ -36,13 +29,6 @@ const Header: React.FC<HeaderProps> = ({ user, onSignOut }) => {
       .slice(0, 2);
   };
 
-  // Primary categories to show directly in header
-  const primaryCategories = [
-    { name: 'Tools', path: '/category/tools' },
-    { name: 'Communication', path: '/category/communication' },
-    { name: 'Game', path: '/category/game' }
-  ];
-
   return (
     <header className="bg-white shadow-sm border-b">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -57,35 +43,6 @@ const Header: React.FC<HeaderProps> = ({ user, onSignOut }) => {
 
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center space-x-6">
-            <Link to="/" className="text-gray-700 hover:text-blue-600 transition-colors font-medium">
-              All Apps
-            </Link>
-            
-            {/* Primary Categories */}
-            {primaryCategories.map(category => (
-              <Link 
-                key={category.name}
-                to={category.path} 
-                className="text-gray-700 hover:text-blue-600 transition-colors font-medium"
-              >
-                {category.name}
-              </Link>
-            ))}
-
-            {/* Categories Mega Menu */}
-            <NavigationMenu>
-              <NavigationMenuList>
-                <NavigationMenuItem>
-                  <NavigationMenuTrigger className="text-gray-700 hover:text-blue-600 transition-colors font-medium">
-                    More Categories
-                  </NavigationMenuTrigger>
-                  <NavigationMenuContent>
-                    <CategoriesMegaMenu />
-                  </NavigationMenuContent>
-                </NavigationMenuItem>
-              </NavigationMenuList>
-            </NavigationMenu>
-
             <Link to="/profile" className="text-gray-700 hover:text-blue-600 transition-colors font-medium">
               My Profile
             </Link>
@@ -150,93 +107,6 @@ const Header: React.FC<HeaderProps> = ({ user, onSignOut }) => {
         {mobileMenuOpen && (
           <div className="md:hidden py-4 border-t">
             <div className="flex flex-col space-y-4">
-              <Link 
-                to="/" 
-                className="text-gray-700 hover:text-blue-600 transition-colors font-medium"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                All Apps
-              </Link>
-              
-              {/* All categories in mobile menu */}
-              <Link 
-                to="/category/portfolio" 
-                className="text-gray-700 hover:text-blue-600 transition-colors font-medium"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                Portfolio
-              </Link>
-              <Link 
-                to="/category/productivity" 
-                className="text-gray-700 hover:text-blue-600 transition-colors font-medium"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                Productivity
-              </Link>
-              <Link 
-                to="/category/utility" 
-                className="text-gray-700 hover:text-blue-600 transition-colors font-medium"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                Utility
-              </Link>
-              <Link 
-                to="/category/game" 
-                className="text-gray-700 hover:text-blue-600 transition-colors font-medium"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                Game
-              </Link>
-              <Link 
-                to="/category/education" 
-                className="text-gray-700 hover:text-blue-600 transition-colors font-medium"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                Education
-              </Link>
-              <Link 
-                to="/category/ai-and-ml" 
-                className="text-gray-700 hover:text-blue-600 transition-colors font-medium"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                AI & ML
-              </Link>
-              <Link 
-                to="/category/bots-and-more" 
-                className="text-gray-700 hover:text-blue-600 transition-colors font-medium"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                Bots & More
-              </Link>
-              <Link 
-                to="/category/tools" 
-                className="text-gray-700 hover:text-blue-600 transition-colors font-medium"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                Tools
-              </Link>
-              <Link 
-                to="/category/communication" 
-                className="text-gray-700 hover:text-blue-600 transition-colors font-medium"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                Communication
-              </Link>
-              <Link 
-                to="/category/entertainment" 
-                className="text-gray-700 hover:text-blue-600 transition-colors font-medium"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                Entertainment
-              </Link>
-              <Link 
-                to="/category/art-and-design" 
-                className="text-gray-700 hover:text-blue-600 transition-colors font-medium"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                Art & Design
-              </Link>
-              
               <Link 
                 to="/profile" 
                 className="text-gray-700 hover:text-blue-600 transition-colors font-medium"
