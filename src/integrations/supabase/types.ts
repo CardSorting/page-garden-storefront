@@ -214,6 +214,38 @@ export type Database = {
         }
         Relationships: []
       }
+      comment_flags: {
+        Row: {
+          comment_id: string
+          created_at: string | null
+          flagger_id: string
+          id: string
+          reason: string
+        }
+        Insert: {
+          comment_id: string
+          created_at?: string | null
+          flagger_id: string
+          id?: string
+          reason: string
+        }
+        Update: {
+          comment_id?: string
+          created_at?: string | null
+          flagger_id?: string
+          id?: string
+          reason?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "comment_flags_comment_id_fkey"
+            columns: ["comment_id"]
+            isOneToOne: false
+            referencedRelation: "app_comments"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       comment_votes: {
         Row: {
           comment_id: string
@@ -300,13 +332,51 @@ export type Database = {
         }
         Relationships: []
       }
+      review_flags: {
+        Row: {
+          created_at: string | null
+          flagger_id: string
+          id: string
+          reason: string
+          review_id: string
+        }
+        Insert: {
+          created_at?: string | null
+          flagger_id: string
+          id?: string
+          reason: string
+          review_id: string
+        }
+        Update: {
+          created_at?: string | null
+          flagger_id?: string
+          id?: string
+          reason?: string
+          review_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "review_flags_review_id_fkey"
+            columns: ["review_id"]
+            isOneToOne: false
+            referencedRelation: "reviews"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       reviews: {
         Row: {
           app_id: string
           content: string
           created_at: string | null
+          deleted_at: string | null
+          deleted_by: string | null
+          flag_count: number | null
           id: string
+          is_deleted: boolean | null
+          is_flagged: boolean | null
           rating: number
+          status: string | null
           title: string
           updated_at: string | null
           user_id: string
@@ -315,8 +385,14 @@ export type Database = {
           app_id: string
           content: string
           created_at?: string | null
+          deleted_at?: string | null
+          deleted_by?: string | null
+          flag_count?: number | null
           id?: string
+          is_deleted?: boolean | null
+          is_flagged?: boolean | null
           rating: number
+          status?: string | null
           title: string
           updated_at?: string | null
           user_id: string
@@ -325,8 +401,14 @@ export type Database = {
           app_id?: string
           content?: string
           created_at?: string | null
+          deleted_at?: string | null
+          deleted_by?: string | null
+          flag_count?: number | null
           id?: string
+          is_deleted?: boolean | null
+          is_flagged?: boolean | null
           rating?: number
+          status?: string | null
           title?: string
           updated_at?: string | null
           user_id?: string

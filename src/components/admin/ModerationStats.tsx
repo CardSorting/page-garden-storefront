@@ -10,12 +10,22 @@ import StatsCard from './stats/StatsCard';
 import ContentBreakdown from './stats/ContentBreakdown';
 import ModerationAlerts from './stats/ModerationAlerts';
 import QuickActions from './stats/QuickActions';
+import { useModerationData } from '@/hooks/useModerationData';
 
 const ModerationStats = () => {
+  const { comments, reviews, isLoading } = useModerationData();
+
+  // Calculate real stats from the data
+  const pendingComments = comments.filter(c => !c.is_flagged && c.status !== 'approved').length;
+  const flaggedContent = comments.filter(c => c.is_flagged).length + reviews.filter(r => r.is_flagged).length;
+  const approvedComments = comments.filter(c => c.status === 'approved').length;
+  const approvedReviews = reviews.filter(r => r.status === 'approved').length;
+  const totalApproved = approvedComments + approvedReviews;
+
   const stats = [
     {
       title: 'Pending Reviews',
-      value: 12,
+      value: isLoading ? '...' : pendingComments + reviews.filter(r => r.status === 'pending').length,
       change: '+3 today',
       trend: 'up' as const,
       icon: <Clock className="w-5 h-5" />,
@@ -23,7 +33,7 @@ const ModerationStats = () => {
     },
     {
       title: 'Flagged Content',
-      value: 5,
+      value: isLoading ? '...' : flaggedContent,
       change: '-2 resolved',
       trend: 'down' as const,
       icon: <Flag className="w-5 h-5" />,
@@ -31,7 +41,7 @@ const ModerationStats = () => {
     },
     {
       title: 'Auto-Approved',
-      value: 89,
+      value: isLoading ? '...' : totalApproved,
       change: '+15 today',
       trend: 'up' as const,
       icon: <CheckCircle className="w-5 h-5" />,
@@ -48,9 +58,27 @@ const ModerationStats = () => {
   ];
 
   const contentBreakdown = [
-    { type: 'Comments', pending: 8, approved: 156, rejected: 12, total: 176 },
-    { type: 'Reviews', pending: 4, approved: 89, rejected: 7, total: 100 },
-    { type: 'Apps', pending: 2, approved: 45, rejected: 3, total: 50 }
+    { 
+      type: 'Comments', 
+      pending: pendingComments, 
+      approved: approvedComments, 
+      rejected: comments.filter(c => c.status === 'rejected').length, 
+      total: comments.length 
+    },
+    { 
+      type: 'Reviews', 
+      pending: reviews.filter(r => r.status === 'pending').length, 
+      approved: approvedReviews, 
+      rejected: reviews.filter(r => r.status === 'rejected').length, 
+      total: reviews.length 
+    },
+    { 
+      type: 'Apps', 
+      pending: 2, 
+      approved: 45, 
+      rejected: 3, 
+      total: 50 
+    }
   ];
 
   return (

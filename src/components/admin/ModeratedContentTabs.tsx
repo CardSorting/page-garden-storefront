@@ -4,6 +4,8 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { MessageSquare, Star, Upload } from 'lucide-react';
 import { useApps } from '@/hooks/useApps';
 import { useAdminActions } from '@/hooks/useAdminActions';
+import { useModerationData } from '@/hooks/useModerationData';
+import { useReviewModeration } from '@/hooks/useReviewModeration';
 import ModerationFilters from './moderation/ModerationFilters';
 import CommentModerationTab from './moderation/CommentModerationTab';
 import ReviewModerationTab from './moderation/ReviewModerationTab';
@@ -20,51 +22,63 @@ const ModeratedContentTabs = ({ onContentAction }: ModeratedContentTabsProps) =>
 
   const { apps } = useApps();
   const { featureApp, hideApp, deleteComment } = useAdminActions();
+  const { comments, reviews, isLoading } = useModerationData();
+  const { approveReview, rejectReview, deleteReview } = useReviewModeration();
 
-  // Mock data for demonstration
-  const pendingComments = [
-    {
-      id: '1',
-      content: 'This app is amazing! Really helped me with my workflow.',
-      author: 'John Doe',
-      app: 'Task Manager Pro',
-      flagCount: 0,
-      status: 'approved',
-      createdAt: new Date('2024-01-15'),
-      avatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=40&h=40&fit=crop&crop=face'
-    },
-    {
-      id: '2',
-      content: 'Not sure about this one, seems buggy to me.',
-      author: 'Jane Smith',
-      app: 'Weather App',
-      flagCount: 2,
-      status: 'flagged',
-      createdAt: new Date('2024-01-14'),
-      avatar: 'https://images.unsplash.com/photo-1494790108755-2616b612b993?w=40&h=40&fit=crop&crop=face'
-    }
-  ];
-
-  const pendingReviews = [
-    {
-      id: '1',
-      title: 'Excellent productivity tool',
-      content: 'This app has revolutionized how I manage my daily tasks.',
-      rating: 5,
-      author: 'Mike Johnson',
-      app: 'Task Manager Pro',
-      flagCount: 0,
-      status: 'approved',
-      createdAt: new Date('2024-01-15'),
-      avatar: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=40&h=40&fit=crop&crop=face'
-    }
-  ];
-
-  const handleQuickAction = (type: 'approve' | 'reject' | 'delete', itemId: string, contentType: 'comment' | 'review' | 'app') => {
-    onContentAction(contentType, itemId, type);
+  // Filter comments based on search and status
+  const filteredComments = comments.filter(comment => {
+    const matchesSearch = searchTerm === '' || 
+      comment.content.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      comment.author_name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      comment.app_name.toLowerCase().includes(searchTerm.toLowerCase());
     
-    if (contentType === 'comment' && type === 'delete') {
+    const matchesStatus = statusFilter === 'all' ||
+      (statusFilter === 'flagged' && comment.is_flagged) ||
+      (statusFilter === 'approved' && comment.status === 'approved') ||
+      (statusFilter === 'pending' && !comment.is_flagged && comment.status !== 'approved');
+    
+    return matchesSearch && matchesStatus;
+  });
+
+  // Filter reviews based on search and status
+  const filteredReviews = reviews.filter(review => {
+    const matchesSearch = searchTerm === '' || 
+      review.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      review.content.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      review.author_name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      review.app_name.toLowerCase().includes(searchTerm.toLowerCase());
+    
+    const matchesStatus = statusFilter === 'all' ||
+      (statusFilter === 'flagged' && review.is_flagged) ||
+      (statusFilter === 'approved' && review.status === 'approved') ||
+      (statusFilter === 'rejected' && review.status === 'rejected') ||
+      (statusFilter === 'pending' && review.status === 'pending');
+    
+    return matchesSearch && matchesStatus;
+  });
+
+  const handleCommentAction = (action: 'approve' | 'reject' | 'delete', itemId: string) => {
+    onContentAction('comment', itemId, action);
+    
+    if (action === 'delete') {
       deleteComment({ commentId: itemId });
+    }
+    // Note: Comment approve/reject functionality can be added to useCommentModeration hook if needed
+  };
+
+  const handleReviewAction = (action: 'approve' | 'reject' | 'delete', itemId: string) => {
+    onContentAction('review', itemId, action);
+    
+    switch (action) {
+      case 'approve':
+        approveReview({ reviewId: itemId });
+        break;
+      case 'reject':
+        rejectReview({ reviewId: itemId });
+        break;
+      case 'delete':
+        deleteReview({ reviewId: itemId });
+        break;
     }
   };
 
@@ -83,29 +97,31 @@ const ModeratedContentTabs = ({ onContentAction }: ModeratedContentTabsProps) =>
         <TabsList className="grid w-full grid-cols-3">
           <TabsTrigger value="comments" className="flex items-center gap-2">
             <MessageSquare className="w-4 h-4" />
-            Comments
+            Comments ({filteredComments.length})
           </TabsTrigger>
           <TabsTrigger value="reviews" className="flex items-center gap-2">
             <Star className="w-4 h-4" />
-            Reviews
+            Reviews ({filteredReviews.length})
           </TabsTrigger>
           <TabsTrigger value="apps" className="flex items-center gap-2">
             <Upload className="w-4 h-4" />
-            App Submissions
+            App Submissions ({apps.length})
           </TabsTrigger>
         </TabsList>
 
         <TabsContent value="comments" className="space-y-4">
           <CommentModerationTab 
-            comments={pendingComments}
-            onAction={(action, itemId) => handleQuickAction(action, itemId, 'comment')}
+            comments={filteredComments}
+            onAction={handleCommentAction}
+            isLoading={isLoading}
           />
         </TabsContent>
 
         <TabsContent value="reviews" className="space-y-4">
           <ReviewModerationTab 
-            reviews={pendingReviews}
-            onAction={(action, itemId) => handleQuickAction(action, itemId, 'review')}
+            reviews={filteredReviews}
+            onAction={handleReviewAction}
+            isLoading={isLoading}
           />
         </TabsContent>
 
