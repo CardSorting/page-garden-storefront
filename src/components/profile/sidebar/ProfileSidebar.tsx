@@ -17,7 +17,7 @@ const ProfileSidebar = () => {
     { icon: Bookmark, label: 'Bookmarks', href: '/profile?tab=bookmarks' },
     { icon: Award, label: 'Badges', href: '/badges' },
     { icon: User, label: 'Profile', href: '/profile' },
-    ...(isAdmin ? [{ icon: Shield, label: 'Admin', href: '/admin' }] : []),
+    ...(isAdmin ? [{ icon: Shield, label: 'Dashboard', href: '/dashboard' }] : []),
   ];
 
   return (

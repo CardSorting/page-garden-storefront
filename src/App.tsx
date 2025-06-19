@@ -37,7 +37,7 @@ const App = () => (
             <Route path="/profile/:userId" element={<Profile />} />
             <Route path="/badges" element={<Badges />} />
             <Route 
-              path="/admin" 
+              path="/dashboard" 
               element={
                 <AdminProtectedRoute>
                   <AdminDashboard />
