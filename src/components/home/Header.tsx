@@ -46,9 +46,20 @@ const Header: React.FC<HeaderProps> = ({ user, onSignOut }) => {
             <Link to="/" className="text-gray-700 hover:text-blue-600 transition-colors font-medium">
               All Apps
             </Link>
-            <Link to="/categories" className="text-gray-700 hover:text-blue-600 transition-colors font-medium flex items-center">
-              <Grid3X3 className="w-4 h-4 mr-1" />
-              Categories
+            <Link to="/category/portfolio" className="text-gray-700 hover:text-blue-600 transition-colors font-medium">
+              Portfolio
+            </Link>
+            <Link to="/category/productivity" className="text-gray-700 hover:text-blue-600 transition-colors font-medium">
+              Productivity
+            </Link>
+            <Link to="/category/utility" className="text-gray-700 hover:text-blue-600 transition-colors font-medium">
+              Utility
+            </Link>
+            <Link to="/category/game" className="text-gray-700 hover:text-blue-600 transition-colors font-medium">
+              Game
+            </Link>
+            <Link to="/category/education" className="text-gray-700 hover:text-blue-600 transition-colors font-medium">
+              Education
             </Link>
             <Link to="/profile" className="text-gray-700 hover:text-blue-600 transition-colors font-medium">
               My Profile
@@ -122,12 +133,39 @@ const Header: React.FC<HeaderProps> = ({ user, onSignOut }) => {
                 All Apps
               </Link>
               <Link 
-                to="/categories" 
-                className="text-gray-700 hover:text-blue-600 transition-colors font-medium flex items-center"
+                to="/category/portfolio" 
+                className="text-gray-700 hover:text-blue-600 transition-colors font-medium"
                 onClick={() => setMobileMenuOpen(false)}
               >
-                <Grid3X3 className="w-4 h-4 mr-1" />
-                Categories
+                Portfolio
+              </Link>
+              <Link 
+                to="/category/productivity" 
+                className="text-gray-700 hover:text-blue-600 transition-colors font-medium"
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                Productivity
+              </Link>
+              <Link 
+                to="/category/utility" 
+                className="text-gray-700 hover:text-blue-600 transition-colors font-medium"
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                Utility
+              </Link>
+              <Link 
+                to="/category/game" 
+                className="text-gray-700 hover:text-blue-600 transition-colors font-medium"
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                Game
+              </Link>
+              <Link 
+                to="/category/education" 
+                className="text-gray-700 hover:text-blue-600 transition-colors font-medium"
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                Education
               </Link>
               <Link 
                 to="/profile" 
