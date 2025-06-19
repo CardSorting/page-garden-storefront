@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
@@ -6,7 +5,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { UserCog, Trash2, Plus } from 'lucide-react';
-import { useAdminRoles } from '@/hooks/useAdminRoles';
+import { useAdminRoles, UserRole } from '@/hooks/useAdminRoles';
 import { format } from 'date-fns';
 import AddRoleDialog from './AddRoleDialog';
 
@@ -32,7 +31,7 @@ const RoleManagement = () => {
 
   const handleRemoveRole = (roleId: string, userId: string, role: string) => {
     if (window.confirm(`Are you sure you want to remove the ${role} role?`)) {
-      removeRole({ roleId, userId, role });
+      removeRole({ roleId, userId, role: role as UserRole });
     }
   };
 
