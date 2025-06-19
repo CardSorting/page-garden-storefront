@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Menu, X, Plus, LogOut, User, Grid3X3, Egg, ChevronDown } from 'lucide-react';
@@ -39,10 +38,9 @@ const Header: React.FC<HeaderProps> = ({ user, onSignOut }) => {
 
   // Primary categories to show directly in header
   const primaryCategories = [
-    { name: 'Portfolio', path: '/category/portfolio' },
-    { name: 'Productivity', path: '/category/productivity' },
-    { name: 'Game', path: '/category/game' },
-    { name: 'AI & ML', path: '/category/ai-and-ml' }
+    { name: 'Tools', path: '/category/tools' },
+    { name: 'Communication', path: '/category/communication' },
+    { name: 'Game', path: '/category/game' }
   ];
 
   return (
