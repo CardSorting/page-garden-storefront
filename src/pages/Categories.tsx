@@ -13,7 +13,8 @@ import {
   Wrench, 
   Gamepad2, 
   GraduationCap,
-  Grid3X3
+  Grid3X3,
+  Bot
 } from 'lucide-react';
 
 const Categories = () => {
@@ -34,10 +35,11 @@ const Categories = () => {
     'Productivity': Briefcase,
     'Utility': Wrench,
     'Game': Gamepad2,
-    'Education': GraduationCap
+    'Education': GraduationCap,
+    'Bots & More': Bot
   };
 
-  const categories = ['Portfolio', 'Productivity', 'Utility', 'Game', 'Education'];
+  const categories = ['Portfolio', 'Productivity', 'Utility', 'Game', 'Education', 'Bots & More'];
 
   const getCategoryCount = (category: string) => {
     return apps.filter(app => app.category === category).length;
@@ -49,7 +51,8 @@ const Categories = () => {
       'Productivity': 'Tools to help you get things done efficiently',
       'Utility': 'Handy utilities and helper applications',
       'Game': 'Fun games and interactive entertainment',
-      'Education': 'Learning tools and educational resources'
+      'Education': 'Learning tools and educational resources',
+      'Bots & More': 'AI bots, automation tools, and experimental projects'
     };
     return descriptions[category as keyof typeof descriptions] || '';
   };
@@ -74,7 +77,7 @@ const Categories = () => {
             const count = getCategoryCount(category);
             
             return (
-              <Link key={category} to={`/category/${category.toLowerCase()}`}>
+              <Link key={category} to={`/category/${category.toLowerCase().replace(/\s+/g, '-').replace('&', 'and')}`}>
                 <Card className="group hover:shadow-lg transition-all duration-300 hover:-translate-y-1 border-0 shadow-md cursor-pointer h-full">
                   <CardHeader className="text-center pb-4">
                     <div className="w-16 h-16 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform duration-300">

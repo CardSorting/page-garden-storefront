@@ -61,6 +61,9 @@ const Header: React.FC<HeaderProps> = ({ user, onSignOut }) => {
             <Link to="/category/education" className="text-gray-700 hover:text-blue-600 transition-colors font-medium">
               Education
             </Link>
+            <Link to="/category/bots-and-more" className="text-gray-700 hover:text-blue-600 transition-colors font-medium">
+              Bots & More
+            </Link>
             <Link to="/profile" className="text-gray-700 hover:text-blue-600 transition-colors font-medium">
               My Profile
             </Link>
@@ -166,6 +169,13 @@ const Header: React.FC<HeaderProps> = ({ user, onSignOut }) => {
                 onClick={() => setMobileMenuOpen(false)}
               >
                 Education
+              </Link>
+              <Link 
+                to="/category/bots-and-more" 
+                className="text-gray-700 hover:text-blue-600 transition-colors font-medium"
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                Bots & More
               </Link>
               <Link 
                 to="/profile" 

@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import { toast } from "@/hooks/use-toast";
 import { useAuth } from '@/contexts/AuthContext';
@@ -14,7 +13,7 @@ const Index = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('All');
 
-  const categories = ['All', 'Portfolio', 'Productivity', 'Utility', 'Game', 'Education'];
+  const categories = ['All', 'Portfolio', 'Productivity', 'Utility', 'Game', 'Education', 'Bots & More'];
 
   const filteredApps = apps.filter(app => {
     const matchesSearch = app.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
