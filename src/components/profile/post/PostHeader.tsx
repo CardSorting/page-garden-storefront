@@ -1,7 +1,7 @@
 
 import React from 'react';
 import { Badge } from "@/components/ui/badge";
-import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { formatDate } from '@/utils/formatUtils';
 import { App } from '@/hooks/useApps';
 
@@ -25,10 +25,6 @@ export const PostHeader: React.FC<PostHeaderProps> = ({ app, onClick }) => {
     <div className="p-4 pb-3" onClick={onClick}>
       <div className="flex items-center space-x-3">
         <Avatar className="w-10 h-10">
-          <AvatarImage 
-            src={app.owner?.avatar} 
-            alt={app.owner?.name || 'User'} 
-          />
           <AvatarFallback className="bg-gradient-to-br from-blue-500 to-purple-600 text-white font-semibold">
             {getInitials(app.owner?.name || 'U')}
           </AvatarFallback>
