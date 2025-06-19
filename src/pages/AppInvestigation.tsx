@@ -9,6 +9,7 @@ import { Separator } from '@/components/ui/separator';
 import { ArrowLeft, Flag, MessageSquare, User, Calendar, ExternalLink } from 'lucide-react';
 import { formatDistanceToNow } from 'date-fns';
 import { AdminProtectedRoute } from '@/components/admin/AdminProtectedRoute';
+import { generateSlug } from '@/utils/slugUtils';
 
 interface AppInvestigationData {
   app: {
@@ -205,6 +206,9 @@ const AppInvestigation = () => {
     }
   };
 
+  // Generate proper slug for the app
+  const appSlug = generateSlug(investigationData.app.name);
+
   return (
     <AdminProtectedRoute>
       <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 p-4">
@@ -231,7 +235,7 @@ const AppInvestigation = () => {
                 </a>
               </Button>
               <Button variant="outline" size="sm" asChild>
-                <Link to={`/app/${investigationData.app.id}/details`}>
+                <Link to={`/app/${appSlug}/details`}>
                   <ExternalLink className="w-4 h-4 mr-2" />
                   Public Page
                 </Link>
