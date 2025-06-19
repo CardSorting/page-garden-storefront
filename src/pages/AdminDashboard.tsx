@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import { useAdminRoles } from '@/hooks/useAdminRoles';
 import { Card, CardContent } from '@/components/ui/card';
@@ -8,6 +7,7 @@ import { Shield, BarChart3, Settings, Users, MessageSquare, Bell } from 'lucide-
 import { Link } from 'react-router-dom';
 import ModerationStats from '@/components/admin/ModerationStats';
 import ModeratedContentTabs from '@/components/admin/ModeratedContentTabs';
+import UserManagement from '@/components/admin/UserManagement';
 import { toast } from '@/hooks/use-toast';
 import { useModerationData } from '@/hooks/useModerationData';
 
@@ -167,13 +167,7 @@ const AdminDashboard = () => {
           </TabsContent>
 
           <TabsContent value="users" className="space-y-6">
-            <Card className="p-6">
-              <div className="text-center text-gray-500">
-                <Users className="w-12 h-12 mx-auto mb-4 text-gray-300" />
-                <h3 className="text-lg font-medium mb-2">User Management</h3>
-                <p className="text-sm">Advanced user management features coming soon...</p>
-              </div>
-            </Card>
+            <UserManagement />
           </TabsContent>
 
           <TabsContent value="settings" className="space-y-6">
