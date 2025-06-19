@@ -1,6 +1,6 @@
 
 import React from 'react';
-import { Search, Sparkles, TrendingUp } from 'lucide-react';
+import { Search, Sparkles, TrendingUp, Users, Heart } from 'lucide-react';
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -32,22 +32,22 @@ const EnhancedHeroSection: React.FC<EnhancedHeroSectionProps> = ({
         <div className="text-center max-w-4xl mx-auto">
           {/* Main heading */}
           <div className="flex items-center justify-center mb-6">
-            <Sparkles className="w-8 h-8 mr-3 text-yellow-300" />
+            <Users className="w-8 h-8 mr-3 text-yellow-300" />
             <Badge variant="secondary" className="bg-white/20 text-white border-white/30 hover:bg-white/25">
-              {totalApps}+ Apps Available
+              {totalApps}+ Indie Creations
             </Badge>
           </div>
           
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6 leading-tight">
-            Discover Amazing
+            Showcase Your
             <span className="block bg-gradient-to-r from-yellow-300 to-orange-300 bg-clip-text text-transparent">
-              Open Source Apps
+              Indie Spirit
             </span>
           </h1>
           
           <p className="text-xl sm:text-2xl text-blue-100 mb-8 max-w-3xl mx-auto leading-relaxed">
-            Explore a curated collection of innovative web applications built by developers worldwide.
-            Find tools, games, and utilities to inspire your next project.
+            A collaborative platform where indie developers share their passion projects, 
+            inspire each other, and celebrate the art of building amazing web experiences.
           </p>
 
           {/* Search bar */}
@@ -56,7 +56,7 @@ const EnhancedHeroSection: React.FC<EnhancedHeroSectionProps> = ({
               <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
               <Input
                 type="text"
-                placeholder="Search apps, technologies, categories..."
+                placeholder="Discover indie projects, creators, ideas..."
                 value={searchQuery}
                 onChange={(e) => onSearchChange(e.target.value)}
                 className="w-full pl-12 pr-4 py-4 text-lg bg-white/95 backdrop-blur border-0 rounded-xl shadow-lg focus:shadow-xl transition-all duration-300 text-gray-900 placeholder:text-gray-500"
@@ -66,7 +66,7 @@ const EnhancedHeroSection: React.FC<EnhancedHeroSectionProps> = ({
 
           {/* Popular searches */}
           <div className="flex flex-wrap items-center justify-center gap-2 mb-8">
-            <span className="text-blue-200 text-sm mr-2">Popular:</span>
+            <span className="text-blue-200 text-sm mr-2">Trending:</span>
             {popularSearches.map((search) => (
               <Button
                 key={search}
@@ -85,14 +85,14 @@ const EnhancedHeroSection: React.FC<EnhancedHeroSectionProps> = ({
             {user ? (
               <Button asChild size="lg" className="bg-white text-blue-600 hover:bg-blue-50 font-semibold px-8 py-3 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300">
                 <Link to="/submit-app">
-                  <Sparkles className="w-5 h-5 mr-2" />
-                  Submit Your App
+                  <Heart className="w-5 h-5 mr-2" />
+                  Share Your Work
                 </Link>
               </Button>
             ) : (
               <Button asChild size="lg" className="bg-white text-blue-600 hover:bg-blue-50 font-semibold px-8 py-3 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300">
                 <Link to="/auth">
-                  Get Started
+                  Join the Community
                 </Link>
               </Button>
             )}
