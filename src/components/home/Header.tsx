@@ -53,7 +53,7 @@ const Header: React.FC<HeaderProps> = ({ user, onSignOut }) => {
             <div className="w-8 h-8 bg-gradient-to-br from-orange-400 via-amber-500 to-yellow-500 rounded-lg flex items-center justify-center">
               <Egg className="text-white font-bold text-sm w-4 h-4" />
             </div>
-            <span className="text-xl font-bold bg-gradient-to-r from-orange-500 via-amber-500 to-yellow-500 bg-clip-text text-transparent hidden sm:block">EggPlays</span>
+            <span className="text-xl font-bold bg-gradient-to-r from-orange-500 via-amber-500 to-yellow-500 bg-clip-text text-transparent">EggPlays</span>
           </Link>
 
           {/* Desktop Navigation */}
