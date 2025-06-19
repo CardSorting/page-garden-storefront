@@ -1,7 +1,7 @@
 
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Menu, X, Plus, LogOut, User, Grid3X3 } from 'lucide-react';
+import { Menu, X, Plus, LogOut, User, Grid3X3, Egg } from 'lucide-react';
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import {
@@ -35,10 +35,10 @@ const Header: React.FC<HeaderProps> = ({ user, onSignOut }) => {
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
           <Link to="/" className="flex items-center space-x-2">
-            <div className="w-8 h-8 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg flex items-center justify-center">
-              <span className="text-white font-bold text-sm">A</span>
+            <div className="w-8 h-8 bg-gradient-to-br from-orange-400 via-amber-500 to-yellow-500 rounded-lg flex items-center justify-center">
+              <Egg className="text-white font-bold text-sm w-4 h-4" />
             </div>
-            <span className="text-xl font-bold text-gray-900 hidden sm:block">AppStore</span>
+            <span className="text-xl font-bold bg-gradient-to-r from-orange-500 via-amber-500 to-yellow-500 bg-clip-text text-transparent hidden sm:block">EggPlays</span>
           </Link>
 
           {/* Desktop Navigation */}
@@ -50,8 +50,8 @@ const Header: React.FC<HeaderProps> = ({ user, onSignOut }) => {
               <Grid3X3 className="w-4 h-4 mr-1" />
               Categories
             </Link>
-            <Link to="/badges" className="text-gray-700 hover:text-blue-600 transition-colors font-medium">
-              Badges
+            <Link to="/profile" className="text-gray-700 hover:text-blue-600 transition-colors font-medium">
+              My Profile
             </Link>
           </nav>
 
@@ -130,11 +130,11 @@ const Header: React.FC<HeaderProps> = ({ user, onSignOut }) => {
                 Categories
               </Link>
               <Link 
-                to="/badges" 
+                to="/profile" 
                 className="text-gray-700 hover:text-blue-600 transition-colors font-medium"
                 onClick={() => setMobileMenuOpen(false)}
               >
-                Badges
+                My Profile
               </Link>
               {user ? (
                 <>
