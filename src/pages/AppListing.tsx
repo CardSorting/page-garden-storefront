@@ -16,6 +16,7 @@ import { ReviewForm } from '@/components/app-listing/ReviewForm';
 import { ReviewsList } from '@/components/app-listing/ReviewsList';
 import { ReviewsSummary } from '@/components/app-listing/ReviewsSummary';
 import { AppPreview } from '@/components/app-listing/AppPreview';
+import { FlagAppDialog } from '@/components/app-listing/FlagAppDialog';
 import { findAppBySlug, generateSlug } from '@/utils/slugUtils';
 import { GitHubCard } from '@/components/app-listing/GitHubCard';
 
@@ -125,7 +126,10 @@ const AppListing = () => {
             <h1 className="font-semibold text-gray-900 truncate max-w-[200px]">{app.name}</h1>
           </div>
           
-          <AppActions appId={app.id} appName={app.name} compact />
+          <div className="flex items-center space-x-2">
+            <AppActions appId={app.id} appName={app.name} compact />
+            <FlagAppDialog appId={app.id} appName={app.name} />
+          </div>
         </div>
       </header>
 
@@ -247,6 +251,17 @@ const AppListing = () => {
                 <TechnologiesCard app={app} />
                 <DeveloperCard app={app} />
                 <DataSafetyCard />
+                
+                {/* Moderation Section */}
+                <Card className="border-0 bg-white/80 backdrop-blur-sm shadow-lg">
+                  <CardContent className="p-6 lg:p-8">
+                    <h3 className="text-xl lg:text-2xl font-bold text-gray-900 mb-4">Report Issues</h3>
+                    <p className="text-gray-600 mb-4">
+                      If you notice any issues with this app, you can report it to our moderation team.
+                    </p>
+                    <FlagAppDialog appId={app.id} appName={app.name} />
+                  </CardContent>
+                </Card>
               </div>
             )}
           </div>
