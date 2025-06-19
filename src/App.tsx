@@ -15,6 +15,7 @@ import Profile from "./pages/Profile";
 import Badges from "./pages/Badges";
 import PostDetails from "./pages/PostDetails";
 import AdminDashboard from "./pages/AdminDashboard";
+import AppInvestigation from "./pages/AppInvestigation";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -41,6 +42,14 @@ const App = () => (
               element={
                 <AdminProtectedRoute>
                   <AdminDashboard />
+                </AdminProtectedRoute>
+              } 
+            />
+            <Route 
+              path="/admin/investigate/:appId" 
+              element={
+                <AdminProtectedRoute>
+                  <AppInvestigation />
                 </AdminProtectedRoute>
               } 
             />

@@ -6,6 +6,7 @@ import { Badge } from '@/components/ui/badge';
 import { Flag, ExternalLink, Eye, X } from 'lucide-react';
 import { FlaggedApp } from '@/hooks/useModerationData';
 import { formatDistanceToNow } from 'date-fns';
+import { useNavigate } from 'react-router-dom';
 
 interface FlaggedAppsTabProps {
   flaggedApps: FlaggedApp[];
@@ -14,6 +15,8 @@ interface FlaggedAppsTabProps {
 }
 
 const FlaggedAppsTab = ({ flaggedApps, onAction, isLoading }: FlaggedAppsTabProps) => {
+  const navigate = useNavigate();
+
   if (isLoading) {
     return (
       <div className="space-y-4">
@@ -78,6 +81,10 @@ const FlaggedAppsTab = ({ flaggedApps, onAction, isLoading }: FlaggedAppsTabProp
     }
   };
 
+  const handleInvestigate = (flaggedApp: FlaggedApp) => {
+    navigate(`/admin/investigate/${flaggedApp.app_id}`);
+  };
+
   return (
     <div className="space-y-4">
       {flaggedApps.map((flaggedApp) => (
@@ -134,7 +141,7 @@ const FlaggedAppsTab = ({ flaggedApps, onAction, isLoading }: FlaggedAppsTabProp
                 </Button>
                 <Button
                   size="sm"
-                  onClick={() => onAction('investigate', flaggedApp.id)}
+                  onClick={() => handleInvestigate(flaggedApp)}
                   className="flex items-center gap-2 bg-blue-600 hover:bg-blue-700"
                 >
                   <Eye className="w-4 h-4" />

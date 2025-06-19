@@ -7,6 +7,7 @@ import { useAdminActions } from '@/hooks/useAdminActions';
 import { useModerationData } from '@/hooks/useModerationData';
 import { useReviewModeration } from '@/hooks/useReviewModeration';
 import { useAppModeration } from '@/hooks/useAppModeration';
+import { useNavigate } from 'react-router-dom';
 import ModerationFilters from './moderation/ModerationFilters';
 import CommentModerationTab from './moderation/CommentModerationTab';
 import ReviewModerationTab from './moderation/ReviewModerationTab';
@@ -21,6 +22,7 @@ const ModeratedContentTabs = ({ onContentAction }: ModeratedContentTabsProps) =>
   const [searchTerm, setSearchTerm] = useState('');
   const [statusFilter, setStatusFilter] = useState('all');
   const [sortBy, setSortBy] = useState('newest');
+  const navigate = useNavigate();
 
   // Include hidden apps for admin moderation view
   const { apps } = useApps(true);
@@ -108,7 +110,12 @@ const ModeratedContentTabs = ({ onContentAction }: ModeratedContentTabsProps) =>
 
   const handleFlaggedAppAction = (action: 'dismiss' | 'investigate', flagId: string) => {
     onContentAction('flagged_app', flagId, action);
-    // TODO: Implement actual flag resolution logic
+    
+    if (action === 'investigate') {
+      // The navigate logic is now handled in FlaggedAppsTab component
+      return;
+    }
+    // TODO: Implement actual flag dismissal logic
   };
 
   return (
