@@ -12,6 +12,11 @@ export interface UserRoleData {
   role: UserRole;
   assigned_at: string;
   assigned_by: string | null;
+  profiles?: {
+    username: string | null;
+    full_name: string | null;
+    avatar_url: string | null;
+  } | null;
 }
 
 export const useAdminRoles = () => {
@@ -51,20 +56,34 @@ export const useAdminRoles = () => {
     enabled: !!user
   });
 
-  // Get all user roles (admin only)
+  // Get all user roles (admin only) - Fixed query to properly join profiles
   const { data: allUserRoles = [], isLoading: rolesLoading } = useQuery({
     queryKey: ['all-user-roles'],
     queryFn: async () => {
-      const { data, error } = await supabase
+      // First get user roles
+      const { data: userRolesData, error: rolesError } = await supabase
         .from('user_roles')
-        .select(`
-          *,
-          profiles!user_roles_user_id_fkey(username, full_name, avatar_url)
-        `)
+        .select('*')
         .order('assigned_at', { ascending: false });
 
-      if (error) throw error;
-      return data;
+      if (rolesError) throw rolesError;
+
+      // Then get profiles for each user
+      const userIds = userRolesData.map(role => role.user_id);
+      const { data: profilesData, error: profilesError } = await supabase
+        .from('profiles')
+        .select('id, username, full_name, avatar_url')
+        .in('id', userIds);
+
+      if (profilesError) throw profilesError;
+
+      // Combine the data
+      const combinedData = userRolesData.map(role => ({
+        ...role,
+        profiles: profilesData.find(profile => profile.id === role.user_id) || null
+      }));
+
+      return combinedData as UserRoleData[];
     },
     enabled: isAdmin
   });

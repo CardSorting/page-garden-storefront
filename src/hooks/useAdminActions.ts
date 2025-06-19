@@ -12,27 +12,46 @@ export interface AdminAction {
   target_id: string | null;
   details: Record<string, any> | null;
   created_at: string;
+  profiles?: {
+    username: string | null;
+    full_name: string | null;
+    avatar_url: string | null;
+  } | null;
 }
 
 export const useAdminActions = () => {
   const { user } = useAuth();
   const queryClient = useQueryClient();
 
-  // Get admin actions log
+  // Get admin actions log - Fixed query to properly join profiles
   const { data: adminActions = [], isLoading } = useQuery({
     queryKey: ['admin-actions'],
     queryFn: async () => {
-      const { data, error } = await supabase
+      // First get admin actions
+      const { data: actionsData, error: actionsError } = await supabase
         .from('admin_actions')
-        .select(`
-          *,
-          profiles!admin_actions_admin_id_fkey(username, full_name, avatar_url)
-        `)
+        .select('*')
         .order('created_at', { ascending: false })
         .limit(100);
 
-      if (error) throw error;
-      return data;
+      if (actionsError) throw actionsError;
+
+      // Then get profiles for each admin
+      const adminIds = [...new Set(actionsData.map(action => action.admin_id))];
+      const { data: profilesData, error: profilesError } = await supabase
+        .from('profiles')
+        .select('id, username, full_name, avatar_url')
+        .in('id', adminIds);
+
+      if (profilesError) throw profilesError;
+
+      // Combine the data
+      const combinedData = actionsData.map(action => ({
+        ...action,
+        profiles: profilesData.find(profile => profile.id === action.admin_id) || null
+      }));
+
+      return combinedData as AdminAction[];
     },
     enabled: !!user
   });
