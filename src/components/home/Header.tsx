@@ -1,3 +1,4 @@
+
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Menu, X, Plus, LogOut, User, Grid3X3, Egg, ChevronDown } from 'lucide-react';
@@ -57,10 +58,6 @@ const Header: React.FC<HeaderProps> = ({ user, onSignOut }) => {
 
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center space-x-6">
-            <Link to="/" className="text-gray-700 hover:text-blue-600 transition-colors font-medium">
-              All Apps
-            </Link>
-            
             {/* Primary Categories */}
             {primaryCategories.map(category => (
               <Link 
@@ -150,14 +147,6 @@ const Header: React.FC<HeaderProps> = ({ user, onSignOut }) => {
         {mobileMenuOpen && (
           <div className="md:hidden py-4 border-t">
             <div className="flex flex-col space-y-4">
-              <Link 
-                to="/" 
-                className="text-gray-700 hover:text-blue-600 transition-colors font-medium"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                All Apps
-              </Link>
-              
               {/* All categories in mobile menu */}
               <Link 
                 to="/category/portfolio" 
