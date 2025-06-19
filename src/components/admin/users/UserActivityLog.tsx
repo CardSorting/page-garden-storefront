@@ -4,44 +4,11 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
 import { Activity, Shield, Trash2, Star, MessageSquare } from 'lucide-react';
-import { useQuery } from '@tanstack/react-query';
-import { supabase } from '@/integrations/supabase/client';
+import { useAdminActionsLog } from '@/hooks/useAdminActionsLog';
 import { format } from 'date-fns';
 
-interface AdminAction {
-  id: string;
-  admin_id: string;
-  action_type: string;
-  target_type: string | null;
-  target_id: string | null;
-  details: any;
-  created_at: string;
-  profiles?: {
-    username: string | null;
-    full_name: string | null;
-  } | null;
-}
-
 const UserActivityLog = () => {
-  const { data: adminActions = [], isLoading } = useQuery({
-    queryKey: ['admin-activity-log'],
-    queryFn: async () => {
-      const { data, error } = await supabase
-        .from('admin_actions')
-        .select(`
-          *,
-          profiles (
-            username,
-            full_name
-          )
-        `)
-        .order('created_at', { ascending: false })
-        .limit(50);
-
-      if (error) throw error;
-      return data as AdminAction[];
-    }
-  });
+  const { adminActions, isLoading } = useAdminActionsLog();
 
   const getActionIcon = (actionType: string) => {
     switch (actionType) {
@@ -76,7 +43,7 @@ const UserActivityLog = () => {
     }
   };
 
-  const formatActionDescription = (action: AdminAction) => {
+  const formatActionDescription = (action: any) => {
     const adminName = action.profiles?.full_name || action.profiles?.username || 'Admin';
     
     switch (action.action_type) {

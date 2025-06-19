@@ -35,6 +35,14 @@ export const useAdminActionsLog = () => {
 
       // Then get profiles for each admin
       const adminIds = [...new Set(actionsData.map(action => action.admin_id))];
+      
+      if (adminIds.length === 0) {
+        return actionsData.map(action => ({
+          ...action,
+          profiles: null
+        })) as AdminAction[];
+      }
+
       const { data: profilesData, error: profilesError } = await supabase
         .from('profiles')
         .select('id, username, full_name, avatar_url')

@@ -68,6 +68,10 @@ const AddRoleDialog = ({ open, onOpenChange }: AddRoleDialogProps) => {
     }
   };
 
+  const handleRoleChange = (value: string) => {
+    setSelectedRole(value as UserRole);
+  };
+
   const selectedUser = users.find(user => user.id === selectedUserId);
 
   return (
@@ -150,7 +154,7 @@ const AddRoleDialog = ({ open, onOpenChange }: AddRoleDialogProps) => {
 
           <div className="space-y-2">
             <Label htmlFor="role">Role</Label>
-            <Select value={selectedRole} onValueChange={setSelectedRole}>
+            <Select value={selectedRole} onValueChange={handleRoleChange}>
               <SelectTrigger>
                 <SelectValue placeholder="Select a role" />
               </SelectTrigger>

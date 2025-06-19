@@ -34,37 +34,47 @@ const UsersList = () => {
   const { data: users = [], isLoading } = useQuery({
     queryKey: ['admin-users-list'],
     queryFn: async () => {
-      // Get users from profiles table with their roles
+      // First get profiles
       const { data: profilesData, error: profilesError } = await supabase
         .from('profiles')
-        .select(`
-          id,
-          username,
-          full_name,
-          avatar_url,
-          created_at,
-          user_roles (
-            role,
-            assigned_at
-          )
-        `)
+        .select('id, username, full_name, avatar_url, created_at')
         .order('created_at', { ascending: false });
 
       if (profilesError) throw profilesError;
 
-      // Transform data to match expected format
-      const transformedData: UserWithProfile[] = profilesData.map(profile => ({
-        id: profile.id,
-        email: '', // We don't have access to email from profiles
-        created_at: profile.created_at,
-        last_sign_in_at: null,
-        profiles: {
-          username: profile.username,
-          full_name: profile.full_name,
-          avatar_url: profile.avatar_url
-        },
-        user_roles: profile.user_roles || []
-      }));
+      // Then get user roles for each profile
+      const profileIds = profilesData.map(profile => profile.id);
+      let userRolesData: any[] = [];
+
+      if (profileIds.length > 0) {
+        const { data: rolesData, error: rolesError } = await supabase
+          .from('user_roles')
+          .select('user_id, role, assigned_at')
+          .in('user_id', profileIds);
+
+        if (rolesError) {
+          console.error('Error fetching roles:', rolesError);
+        } else {
+          userRolesData = rolesData || [];
+        }
+      }
+
+      // Combine profiles with their roles
+      const transformedData: UserWithProfile[] = profilesData.map(profile => {
+        const userRoles = userRolesData.filter(role => role.user_id === profile.id);
+        return {
+          id: profile.id,
+          email: '', // We don't have access to email from profiles
+          created_at: profile.created_at,
+          last_sign_in_at: null,
+          profiles: {
+            username: profile.username,
+            full_name: profile.full_name,
+            avatar_url: profile.avatar_url
+          },
+          user_roles: userRoles
+        };
+      });
 
       return transformedData;
     }
@@ -82,11 +92,11 @@ const UsersList = () => {
   const getRoleBadgeVariant = (role: string) => {
     switch (role) {
       case 'admin':
-        return 'destructive';
+        return 'destructive' as const;
       case 'moderator':
-        return 'secondary';
+        return 'secondary' as const;
       default:
-        return 'outline';
+        return 'outline' as const;
     }
   };
 
