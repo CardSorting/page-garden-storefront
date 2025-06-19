@@ -1,12 +1,11 @@
-
 import React from 'react';
-import { Search, X, ChevronDown, ChevronUp, SlidersHorizontal, Clock, TrendingUp, Star, Hash } from 'lucide-react';
+import { X, ChevronDown, ChevronUp, SlidersHorizontal, Clock, TrendingUp, Star, Hash } from 'lucide-react';
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import PredictiveSearch from '@/components/ui/predictive-search';
 
 interface CategorySidebarProps {
   searchQuery: string;
@@ -20,6 +19,12 @@ interface CategorySidebarProps {
   totalCount: number;
   isOpen: boolean;
   onClose: () => void;
+  apps?: Array<{
+    name: string;
+    description: string;
+    category: string;
+    technologies?: string[];
+  }>;
 }
 
 const CategorySidebar: React.FC<CategorySidebarProps> = ({
@@ -34,6 +39,7 @@ const CategorySidebar: React.FC<CategorySidebarProps> = ({
   totalCount,
   isOpen,
   onClose,
+  apps = [],
 }) => {
   const [sortOpen, setSortOpen] = React.useState(true);
   const [tagsOpen, setTagsOpen] = React.useState(true);
@@ -85,32 +91,18 @@ const CategorySidebar: React.FC<CategorySidebarProps> = ({
 
           <ScrollArea className="flex-1">
             <div className="p-4 space-y-6">
-              {/* Search */}
+              {/* Enhanced Search with Predictive Search */}
               <div className="space-y-3">
                 <h3 className="text-sm font-medium text-gray-900 flex items-center">
-                  <Search className="w-4 h-4 mr-2" />
-                  Quick Search
+                  Smart Search
                 </h3>
-                <div className="relative">
-                  <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
-                  <Input
-                    type="text"
-                    placeholder="Search apps..."
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                    className="pl-10 pr-4 bg-gray-50 border-gray-200 focus:bg-white transition-colors"
-                  />
-                  {searchQuery && (
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      className="absolute right-1 top-1/2 transform -translate-y-1/2 h-6 w-6 p-0"
-                      onClick={() => setSearchQuery('')}
-                    >
-                      <X className="w-3 h-3" />
-                    </Button>
-                  )}
-                </div>
+                <PredictiveSearch
+                  value={searchQuery}
+                  onChange={setSearchQuery}
+                  placeholder="Search apps, technologies..."
+                  apps={apps}
+                  className="w-full"
+                />
               </div>
 
               <Separator />

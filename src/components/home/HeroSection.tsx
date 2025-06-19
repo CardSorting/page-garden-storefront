@@ -1,15 +1,25 @@
 
 import React from 'react';
-import { Search } from 'lucide-react';
-import { Input } from "@/components/ui/input";
+import PredictiveSearch from '@/components/ui/predictive-search';
 
 interface HeroSectionProps {
   user: any;
   searchQuery: string;
   onSearchChange: (value: string) => void;
+  apps?: Array<{
+    name: string;
+    description: string;
+    category: string;
+    technologies?: string[];
+  }>;
 }
 
-const HeroSection: React.FC<HeroSectionProps> = ({ user, searchQuery, onSearchChange }) => {
+const HeroSection: React.FC<HeroSectionProps> = ({ 
+  user, 
+  searchQuery, 
+  onSearchChange,
+  apps = []
+}) => {
   return (
     <div className="bg-gradient-to-r from-orange-400 via-amber-500 to-yellow-500 text-white py-8 sm:py-12 lg:py-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
@@ -20,15 +30,14 @@ const HeroSection: React.FC<HeroSectionProps> = ({ user, searchQuery, onSearchCh
           Explore innovative web applications and games built by creative developers. {!user ? 'Sign in to showcase your own creations.' : 'Ready to share your next project?'}
         </p>
         
-        {/* Search Bar */}
-        <div className="max-w-sm sm:max-w-md mx-auto relative px-4 sm:px-0">
-          <Search className="absolute left-7 sm:left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4 sm:w-5 sm:h-5" />
-          <Input
-            type="text"
-            placeholder="Search apps and games..."
+        {/* Enhanced Search Bar with Predictive Search */}
+        <div className="max-w-sm sm:max-w-md mx-auto px-4 sm:px-0">
+          <PredictiveSearch
             value={searchQuery}
-            onChange={(e) => onSearchChange(e.target.value)}
-            className="pl-10 sm:pl-10 py-2 sm:py-3 text-gray-900 bg-white border-0 shadow-lg text-sm sm:text-base focus:ring-2 focus:ring-orange-300"
+            onChange={onSearchChange}
+            placeholder="Search apps, technologies, categories..."
+            apps={apps}
+            className="w-full"
           />
         </div>
       </div>

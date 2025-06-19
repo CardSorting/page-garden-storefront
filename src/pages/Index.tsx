@@ -18,7 +18,10 @@ const Index = () => {
 
   const filteredApps = apps.filter(app => {
     const matchesSearch = app.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                         app.description.toLowerCase().includes(searchQuery.toLowerCase());
+                         app.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                         (app.technologies && app.technologies.some(tech => 
+                           tech.toLowerCase().includes(searchQuery.toLowerCase())
+                         ));
     const matchesCategory = selectedCategory === 'All' || app.category === selectedCategory;
     return matchesSearch && matchesCategory;
   });
@@ -34,7 +37,12 @@ const Index = () => {
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100">
       <Header user={user} onSignOut={handleSignOut} />
-      <HeroSection user={user} searchQuery={searchQuery} onSearchChange={setSearchQuery} />
+      <HeroSection 
+        user={user} 
+        searchQuery={searchQuery} 
+        onSearchChange={setSearchQuery}
+        apps={apps}
+      />
       
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-8">
         <CategoryFilter 

@@ -1,4 +1,3 @@
-
 import React, { useState, useMemo } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { ArrowLeft, SlidersHorizontal, Grid3X3, List, Menu } from 'lucide-react';
@@ -41,13 +40,16 @@ const Category = () => {
     return [...new Set(allTags)].sort();
   }, [categoryApps]);
 
-  // Filter and sort apps
+  // Filter and sort apps with enhanced search capabilities
   const filteredApps = useMemo(() => {
     let filtered = categoryApps.filter(app => {
-      // Search filter
+      // Enhance search to include technologies
       const matchesSearch = !searchQuery || 
         app.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        app.description.toLowerCase().includes(searchQuery.toLowerCase());
+        app.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        (app.technologies && app.technologies.some(tech => 
+          tech.toLowerCase().includes(searchQuery.toLowerCase())
+        ));
 
       // Tags filter
       const matchesTags = selectedTags.length === 0 ||
@@ -195,6 +197,7 @@ const Category = () => {
                 totalCount={categoryApps.length}
                 isOpen={true}
                 onClose={() => {}}
+                apps={categoryApps}
               />
             </div>
           </div>
@@ -212,6 +215,7 @@ const Category = () => {
             totalCount={categoryApps.length}
             isOpen={sidebarOpen}
             onClose={() => setSidebarOpen(false)}
+            apps={categoryApps}
           />
 
           {/* Main Content */}
