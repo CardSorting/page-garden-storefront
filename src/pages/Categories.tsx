@@ -15,7 +15,11 @@ import {
   GraduationCap,
   Grid3X3,
   Bot,
-  Brain
+  Brain,
+  Settings,
+  MessageCircle,
+  Music,
+  Palette
 } from 'lucide-react';
 
 const Categories = () => {
@@ -38,10 +42,14 @@ const Categories = () => {
     'Game': Gamepad2,
     'Education': GraduationCap,
     'AI & ML': Brain,
-    'Bots & More': Bot
+    'Bots & More': Bot,
+    'Tools': Settings,
+    'Communication': MessageCircle,
+    'Entertainment': Music,
+    'Art & Design': Palette
   };
 
-  const categories = ['Portfolio', 'Productivity', 'Utility', 'Game', 'Education', 'AI & ML', 'Bots & More'];
+  const categories = ['Portfolio', 'Productivity', 'Utility', 'Game', 'Education', 'AI & ML', 'Bots & More', 'Tools', 'Communication', 'Entertainment', 'Art & Design'];
 
   const getCategoryCount = (category: string) => {
     return apps.filter(app => app.category === category).length;
@@ -55,7 +63,11 @@ const Categories = () => {
       'Game': 'Fun games and interactive entertainment',
       'Education': 'Learning tools and educational resources',
       'AI & ML': 'Artificial intelligence and machine learning applications',
-      'Bots & More': 'AI bots, automation tools, and experimental projects'
+      'Bots & More': 'AI bots, automation tools, and experimental projects',
+      'Tools': 'Essential development and utility tools',
+      'Communication': 'Chat, messaging, and collaboration platforms',
+      'Entertainment': 'Media, streaming, and entertainment applications',
+      'Art & Design': 'Creative tools for artists and designers'
     };
     return descriptions[category as keyof typeof descriptions] || '';
   };

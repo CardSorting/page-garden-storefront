@@ -67,6 +67,18 @@ const Header: React.FC<HeaderProps> = ({ user, onSignOut }) => {
             <Link to="/category/bots-and-more" className="text-gray-700 hover:text-blue-600 transition-colors font-medium">
               Bots & More
             </Link>
+            <Link to="/category/tools" className="text-gray-700 hover:text-blue-600 transition-colors font-medium">
+              Tools
+            </Link>
+            <Link to="/category/communication" className="text-gray-700 hover:text-blue-600 transition-colors font-medium">
+              Communication
+            </Link>
+            <Link to="/category/entertainment" className="text-gray-700 hover:text-blue-600 transition-colors font-medium">
+              Entertainment
+            </Link>
+            <Link to="/category/art-and-design" className="text-gray-700 hover:text-blue-600 transition-colors font-medium">
+              Art & Design
+            </Link>
             <Link to="/profile" className="text-gray-700 hover:text-blue-600 transition-colors font-medium">
               My Profile
             </Link>
@@ -186,6 +198,34 @@ const Header: React.FC<HeaderProps> = ({ user, onSignOut }) => {
                 onClick={() => setMobileMenuOpen(false)}
               >
                 Bots & More
+              </Link>
+              <Link 
+                to="/category/tools" 
+                className="text-gray-700 hover:text-blue-600 transition-colors font-medium"
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                Tools
+              </Link>
+              <Link 
+                to="/category/communication" 
+                className="text-gray-700 hover:text-blue-600 transition-colors font-medium"
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                Communication
+              </Link>
+              <Link 
+                to="/category/entertainment" 
+                className="text-gray-700 hover:text-blue-600 transition-colors font-medium"
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                Entertainment
+              </Link>
+              <Link 
+                to="/category/art-and-design" 
+                className="text-gray-700 hover:text-blue-600 transition-colors font-medium"
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                Art & Design
               </Link>
               <Link 
                 to="/profile" 

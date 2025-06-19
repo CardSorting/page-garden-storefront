@@ -26,7 +26,11 @@ const AppDetailsStep: React.FC<AppDetailsStepProps> = ({ formData, updateFormDat
     'Game',
     'Education',
     'AI & ML',
-    'Bots & More'
+    'Bots & More',
+    'Tools',
+    'Communication',
+    'Entertainment',
+    'Art & Design'
   ];
 
   const handleNext = () => {
