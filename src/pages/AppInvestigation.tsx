@@ -1,4 +1,3 @@
-
 import React from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
@@ -72,10 +71,10 @@ const AppInvestigation = () => {
         .eq('id', appData.user_id)
         .single();
 
-      // Get app flags
+      // Get app flags from admin_actions
       const { data: flagsData, error: flagsError } = await supabase
         .from('admin_actions')
-        .select('*, profiles(full_name, username)')
+        .select('*')
         .eq('action_type', 'flag_app')
         .eq('target_type', 'app')
         .eq('target_id', appId)
@@ -83,55 +82,83 @@ const AppInvestigation = () => {
 
       if (flagsError) throw flagsError;
 
+      // Get flagger profiles for flags
+      const flaggerIds = flagsData.map(flag => flag.admin_id).filter(Boolean);
+      const { data: flaggerProfiles } = await supabase
+        .from('profiles')
+        .select('id, full_name, username')
+        .in('id', flaggerIds);
+
       // Get app comments
       const { data: commentsData, error: commentsError } = await supabase
         .from('app_comments')
-        .select(`
-          *,
-          profiles(full_name, username)
-        `)
+        .select('*')
         .eq('app_id', appId)
         .order('created_at', { ascending: false });
 
       if (commentsError) throw commentsError;
 
+      // Get comment author profiles
+      const commentAuthorIds = commentsData.map(comment => comment.user_id).filter(Boolean);
+      const { data: commentAuthorProfiles } = await supabase
+        .from('profiles')
+        .select('id, full_name, username')
+        .in('id', commentAuthorIds);
+
       // Get all admin actions for this app
       const { data: adminActionsData, error: adminActionsError } = await supabase
         .from('admin_actions')
-        .select('*, profiles(full_name, username)')
+        .select('*')
         .eq('target_type', 'app')
         .eq('target_id', appId)
         .order('created_at', { ascending: false });
 
       if (adminActionsError) throw adminActionsError;
 
+      // Get admin profiles for admin actions
+      const adminIds = adminActionsData.map(action => action.admin_id).filter(Boolean);
+      const { data: adminProfiles } = await supabase
+        .from('profiles')
+        .select('id, full_name, username')
+        .in('id', adminIds);
+
       return {
         app: {
           ...appData,
           creator_name: creatorProfile?.full_name || creatorProfile?.username || 'Anonymous'
         },
-        flags: flagsData.map(flag => ({
-          id: flag.id,
-          reason: (flag.details as any)?.reason || 'Unknown',
-          details: (flag.details as any)?.details || '',
-          created_at: flag.created_at,
-          flagger_name: flag.profiles?.full_name || flag.profiles?.username || 'Anonymous'
-        })),
-        comments: commentsData.map(comment => ({
-          id: comment.id,
-          content: comment.content,
-          created_at: comment.created_at,
-          author_name: comment.profiles?.full_name || comment.profiles?.username || 'Anonymous',
-          is_flagged: comment.is_flagged || false,
-          flag_count: comment.flag_count || 0
-        })),
-        adminActions: adminActionsData.map(action => ({
-          id: action.id,
-          action_type: action.action_type,
-          created_at: action.created_at,
-          admin_name: action.profiles?.full_name || action.profiles?.username || 'Anonymous',
-          details: action.details || {}
-        }))
+        flags: flagsData.map(flag => {
+          const flagger = flaggerProfiles?.find(p => p.id === flag.admin_id);
+          const details = flag.details as any;
+          return {
+            id: flag.id,
+            reason: details?.reason || 'Unknown',
+            details: details?.details || '',
+            created_at: flag.created_at,
+            flagger_name: flagger?.full_name || flagger?.username || 'Anonymous'
+          };
+        }),
+        comments: commentsData.map(comment => {
+          const author = commentAuthorProfiles?.find(p => p.id === comment.user_id);
+          return {
+            id: comment.id,
+            content: comment.content,
+            created_at: comment.created_at,
+            author_name: author?.full_name || author?.username || 'Anonymous',
+            is_flagged: comment.is_flagged || false,
+            flag_count: comment.flag_count || 0
+          };
+        }),
+        adminActions: adminActionsData.map(action => {
+          const admin = adminProfiles?.find(p => p.id === action.admin_id);
+          return {
+            id: action.id,
+            action_type: action.action_type,
+            created_at: action.created_at,
+            admin_name: admin?.full_name || admin?.username || 'Anonymous',
+            details: (action.details as Record<string, any>) || {}
+          };
+        })
       };
     },
     enabled: !!appId
