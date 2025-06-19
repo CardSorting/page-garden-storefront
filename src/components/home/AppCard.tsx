@@ -4,6 +4,7 @@ import { Star, Users, Calendar, ExternalLink, Eye, Heart } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import { Link, useNavigate } from 'react-router-dom';
 import { App } from '@/hooks/useApps';
 import { generateSlug } from '@/utils/slugUtils';
@@ -23,6 +24,16 @@ const AppCard: React.FC<AppCardProps> = ({ app }) => {
       return;
     }
     navigate(`/app/${appSlug}/details`);
+  };
+
+  // Get initials for fallback
+  const getInitials = (name: string) => {
+    return name
+      .split(' ')
+      .map(word => word.charAt(0))
+      .join('')
+      .toUpperCase()
+      .slice(0, 2);
   };
 
   return (
@@ -73,7 +84,15 @@ const AppCard: React.FC<AppCardProps> = ({ app }) => {
         </div>
 
         <div className="flex items-center space-x-2 mb-3 min-w-0">
-          <img src={app.owner?.avatar} alt={app.owner?.name} className="w-4 h-4 rounded-full flex-shrink-0" />
+          <Avatar className="w-4 h-4">
+            <AvatarImage 
+              src={app.owner?.avatar} 
+              alt={app.owner?.name || 'User'} 
+            />
+            <AvatarFallback className="bg-gradient-to-br from-blue-500 to-purple-600 text-white font-semibold text-xs">
+              {getInitials(app.owner?.name || 'U')}
+            </AvatarFallback>
+          </Avatar>
           <span className="text-xs text-gray-600 truncate flex-1 min-w-0">{app.owner?.name}</span>
           <span className="text-xs text-gray-400 flex-shrink-0">
             {new Date(app.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
