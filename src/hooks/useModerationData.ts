@@ -31,6 +31,18 @@ export interface ModerationReview {
   is_deleted: boolean;
 }
 
+export interface FlaggedApp {
+  id: string;
+  app_name: string;
+  app_id: string;
+  reason: string;
+  details: string;
+  flagged_by: string;
+  flagger_name: string;
+  created_at: string;
+  status: string;
+}
+
 export const useModerationData = () => {
   const { user } = useAuth();
 
@@ -165,9 +177,74 @@ export const useModerationData = () => {
     enabled: !!user
   });
 
+  const { data: flaggedApps = [], isLoading: flaggedAppsLoading } = useQuery({
+    queryKey: ['flagged-apps'],
+    queryFn: async () => {
+      // Get app flags from admin_actions table
+      const { data: flagsData, error: flagsError } = await supabase
+        .from('admin_actions')
+        .select(`
+          id,
+          target_id,
+          details,
+          created_at,
+          admin_id
+        `)
+        .eq('action_type', 'flag_app')
+        .eq('target_type', 'app')
+        .order('created_at', { ascending: false });
+
+      if (flagsError) throw flagsError;
+
+      console.log('App flags data:', flagsData);
+
+      if (flagsData.length === 0) {
+        return [];
+      }
+
+      // Get app details for flagged apps
+      const appIds = [...new Set(flagsData.map(flag => flag.target_id).filter(Boolean))];
+      const { data: appsData, error: appsError } = await supabase
+        .from('apps')
+        .select('id, name')
+        .in('id', appIds);
+
+      if (appsError) throw appsError;
+
+      // Get flagger profiles
+      const flaggerIds = [...new Set(flagsData.map(flag => flag.admin_id))];
+      const { data: profilesData, error: profilesError } = await supabase
+        .from('profiles')
+        .select('id, username, full_name')
+        .in('id', flaggerIds);
+
+      if (profilesError) throw profilesError;
+
+      return flagsData.map(flag => {
+        const app = appsData.find(a => a.id === flag.target_id);
+        const flagger = profilesData.find(p => p.id === flag.admin_id);
+        const details = flag.details as any;
+
+        return {
+          id: flag.id,
+          app_name: details?.app_name || app?.name || 'Unknown App',
+          app_id: flag.target_id || '',
+          reason: details?.reason || 'Unknown',
+          details: details?.details || '',
+          flagged_by: flag.admin_id,
+          flagger_name: flagger?.full_name || flagger?.username || 'Anonymous',
+          created_at: flag.created_at,
+          status: 'pending'
+        };
+      }) as FlaggedApp[];
+    },
+    enabled: !!user
+  });
+
   return {
     comments,
     reviews,
-    isLoading: commentsLoading || reviewsLoading
+    flaggedApps,
+    isLoading: commentsLoading || reviewsLoading || flaggedAppsLoading
   };
 };

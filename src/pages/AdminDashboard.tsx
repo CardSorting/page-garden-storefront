@@ -14,21 +14,25 @@ import { useModerationData } from '@/hooks/useModerationData';
 
 const AdminDashboard = () => {
   const { isAdmin } = useAdminRoles();
-  const { comments, reviews, isLoading } = useModerationData();
+  const { comments, reviews, flaggedApps, isLoading } = useModerationData();
   const [activeTab, setActiveTab] = useState('overview');
 
-  // Calculate real notification count
+  // Calculate real notification count including flagged apps
   const flaggedComments = comments.filter(c => c.is_flagged).length;
   const flaggedReviews = reviews.filter(r => r.is_flagged).length;
   const pendingReviews = reviews.filter(r => r.status === 'pending').length;
-  const totalNotifications = flaggedComments + flaggedReviews + pendingReviews;
+  const flaggedAppsCount = flaggedApps.length; // All flagged apps are pending
+  const totalNotifications = flaggedComments + flaggedReviews + pendingReviews + flaggedAppsCount;
+
+  console.log('Flagged apps count:', flaggedAppsCount);
+  console.log('Total notifications:', totalNotifications);
 
   const handleNotificationClick = () => {
     if (totalNotifications > 0) {
       setActiveTab('moderation');
       toast({
         title: "Moderation Required",
-        description: `You have ${totalNotifications} items requiring attention`,
+        description: `You have ${totalNotifications} items requiring attention (${flaggedAppsCount} flagged apps, ${flaggedComments} flagged comments, ${flaggedReviews} flagged reviews, ${pendingReviews} pending reviews)`,
       });
     } else {
       toast({

@@ -1,6 +1,7 @@
+
 import React, { useState } from 'react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { MessageSquare, Star, Upload } from 'lucide-react';
+import { MessageSquare, Star, Upload, Flag } from 'lucide-react';
 import { useApps } from '@/hooks/useApps';
 import { useAdminActions } from '@/hooks/useAdminActions';
 import { useModerationData } from '@/hooks/useModerationData';
@@ -10,6 +11,7 @@ import ModerationFilters from './moderation/ModerationFilters';
 import CommentModerationTab from './moderation/CommentModerationTab';
 import ReviewModerationTab from './moderation/ReviewModerationTab';
 import AppSubmissionTab from './moderation/AppSubmissionTab';
+import FlaggedAppsTab from './moderation/FlaggedAppsTab';
 
 interface ModeratedContentTabsProps {
   onContentAction: (type: string, id: string, action: string) => void;
@@ -23,7 +25,7 @@ const ModeratedContentTabs = ({ onContentAction }: ModeratedContentTabsProps) =>
   // Include hidden apps for admin moderation view
   const { apps } = useApps(true);
   const { deleteComment } = useAdminActions();
-  const { comments, reviews, isLoading } = useModerationData();
+  const { comments, reviews, flaggedApps, isLoading } = useModerationData();
   const { approveReview, rejectReview, deleteReview } = useReviewModeration();
   const { featureApp, hideApp, isUpdatingApp } = useAppModeration();
 
@@ -57,6 +59,16 @@ const ModeratedContentTabs = ({ onContentAction }: ModeratedContentTabsProps) =>
       (statusFilter === 'pending' && review.status === 'pending');
     
     return matchesSearch && matchesStatus;
+  });
+
+  // Filter flagged apps based on search
+  const filteredFlaggedApps = flaggedApps.filter(app => {
+    const matchesSearch = searchTerm === '' || 
+      app.app_name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      app.reason.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      app.flagger_name.toLowerCase().includes(searchTerm.toLowerCase());
+    
+    return matchesSearch;
   });
 
   const handleCommentAction = (action: 'approve' | 'reject' | 'delete', itemId: string) => {
@@ -94,6 +106,11 @@ const ModeratedContentTabs = ({ onContentAction }: ModeratedContentTabsProps) =>
     hideApp({ appId, hidden });
   };
 
+  const handleFlaggedAppAction = (action: 'dismiss' | 'investigate', flagId: string) => {
+    onContentAction('flagged_app', flagId, action);
+    // TODO: Implement actual flag resolution logic
+  };
+
   return (
     <div className="space-y-6">
       <ModerationFilters
@@ -105,8 +122,12 @@ const ModeratedContentTabs = ({ onContentAction }: ModeratedContentTabsProps) =>
         onSortChange={setSortBy}
       />
 
-      <Tabs defaultValue="comments" className="space-y-6">
-        <TabsList className="grid w-full grid-cols-3">
+      <Tabs defaultValue="flagged-apps" className="space-y-6">
+        <TabsList className="grid w-full grid-cols-4">
+          <TabsTrigger value="flagged-apps" className="flex items-center gap-2">
+            <Flag className="w-4 h-4" />
+            Flagged Apps ({filteredFlaggedApps.length})
+          </TabsTrigger>
           <TabsTrigger value="comments" className="flex items-center gap-2">
             <MessageSquare className="w-4 h-4" />
             Comments ({filteredComments.length})
@@ -120,6 +141,14 @@ const ModeratedContentTabs = ({ onContentAction }: ModeratedContentTabsProps) =>
             App Submissions ({apps.length})
           </TabsTrigger>
         </TabsList>
+
+        <TabsContent value="flagged-apps" className="space-y-4">
+          <FlaggedAppsTab 
+            flaggedApps={filteredFlaggedApps}
+            onAction={handleFlaggedAppAction}
+            isLoading={isLoading}
+          />
+        </TabsContent>
 
         <TabsContent value="comments" className="space-y-4">
           <CommentModerationTab 
