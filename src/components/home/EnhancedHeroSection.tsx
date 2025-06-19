@@ -39,15 +39,15 @@ const EnhancedHeroSection: React.FC<EnhancedHeroSectionProps> = ({
           </div>
           
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6 leading-tight">
-            Showcase Your
+            Build in Public.
             <span className="block bg-gradient-to-r from-yellow-300 to-orange-300 bg-clip-text text-transparent">
-              Indie Spirit
+              Ship with Pride.
             </span>
           </h1>
           
           <p className="text-xl sm:text-2xl text-blue-100 mb-8 max-w-3xl mx-auto leading-relaxed">
-            A collaborative platform where indie developers share their passion projects, 
-            inspire each other, and celebrate the art of building amazing web experiences.
+            The home for indie developers who build in the open. Share your journey, 
+            get real feedback, and connect with makers who actually ship.
           </p>
 
           {/* Search bar */}
