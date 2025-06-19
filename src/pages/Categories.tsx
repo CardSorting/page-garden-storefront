@@ -14,7 +14,8 @@ import {
   Gamepad2, 
   GraduationCap,
   Grid3X3,
-  Bot
+  Bot,
+  Brain
 } from 'lucide-react';
 
 const Categories = () => {
@@ -36,10 +37,11 @@ const Categories = () => {
     'Utility': Wrench,
     'Game': Gamepad2,
     'Education': GraduationCap,
+    'AI & ML': Brain,
     'Bots & More': Bot
   };
 
-  const categories = ['Portfolio', 'Productivity', 'Utility', 'Game', 'Education', 'Bots & More'];
+  const categories = ['Portfolio', 'Productivity', 'Utility', 'Game', 'Education', 'AI & ML', 'Bots & More'];
 
   const getCategoryCount = (category: string) => {
     return apps.filter(app => app.category === category).length;
@@ -52,6 +54,7 @@ const Categories = () => {
       'Utility': 'Handy utilities and helper applications',
       'Game': 'Fun games and interactive entertainment',
       'Education': 'Learning tools and educational resources',
+      'AI & ML': 'Artificial intelligence and machine learning applications',
       'Bots & More': 'AI bots, automation tools, and experimental projects'
     };
     return descriptions[category as keyof typeof descriptions] || '';

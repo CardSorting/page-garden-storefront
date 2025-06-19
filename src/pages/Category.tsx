@@ -1,3 +1,4 @@
+
 import React, { useState, useMemo } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { ArrowLeft, SlidersHorizontal, Grid3X3, List, Menu } from 'lucide-react';
@@ -83,7 +84,9 @@ const Category = () => {
       'productivity': 'Supercharge your workflow with powerful tools designed for maximum efficiency',
       'utility': 'Essential helper applications and utilities for your everyday digital tasks',
       'game': 'Immerse yourself in fun, interactive entertainment and gaming experiences',
-      'education': 'Expand your knowledge with cutting-edge learning tools and educational resources'
+      'education': 'Expand your knowledge with cutting-edge learning tools and educational resources',
+      'ai-and-ml': 'Explore the future with artificial intelligence and machine learning applications',
+      'bots-and-more': 'Discover AI bots, automation tools, and experimental projects'
     };
     return descriptions[cat.toLowerCase() as keyof typeof descriptions] || 'Discover amazing apps in this category';
   };
@@ -94,7 +97,9 @@ const Category = () => {
       'productivity': '⚡',
       'utility': '🛠️',
       'game': '🎮',
-      'education': '📚'
+      'education': '📚',
+      'ai-and-ml': '🧠',
+      'bots-and-more': '🤖'
     };
     return icons[cat.toLowerCase() as keyof typeof icons] || '📱';
   };
@@ -105,7 +110,9 @@ const Category = () => {
       'productivity': 'from-green-600 via-teal-600 to-blue-600',
       'utility': 'from-orange-600 via-red-600 to-pink-600',
       'game': 'from-indigo-600 via-purple-600 to-pink-600',
-      'education': 'from-blue-600 via-indigo-600 to-purple-600'
+      'education': 'from-blue-600 via-indigo-600 to-purple-600',
+      'ai-and-ml': 'from-cyan-600 via-blue-600 to-indigo-600',
+      'bots-and-more': 'from-emerald-600 via-teal-600 to-cyan-600'
     };
     return gradients[cat.toLowerCase() as keyof typeof gradients] || 'from-blue-600 via-purple-600 to-indigo-600';
   };
