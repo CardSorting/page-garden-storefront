@@ -47,6 +47,14 @@ const AppListing = () => {
     }
   }, [app, trackView]);
 
+  const handleCategoryClick = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (app) {
+      navigate(`/category/${app.category.toLowerCase()}`);
+    }
+  };
+
   if (isLoading) {
     return (
       <div className="min-h-screen bg-gradient-to-br from-orange-50 via-amber-50 to-yellow-50">
@@ -157,7 +165,12 @@ const AppListing = () => {
                 <div className="flex items-center space-x-3 mb-3 lg:mb-4">
                   <span className="text-orange-600 font-medium text-sm lg:text-base">{app.owner?.name}</span>
                   <span className="w-1 h-1 bg-gray-300 rounded-full"></span>
-                  <span className="text-gray-500 text-sm lg:text-base">{app.category}</span>
+                  <span 
+                    className="text-gray-500 text-sm lg:text-base cursor-pointer hover:text-blue-600 transition-colors"
+                    onClick={handleCategoryClick}
+                  >
+                    {app.category}
+                  </span>
                 </div>
                 
                 {/* Primary Action Button */}
