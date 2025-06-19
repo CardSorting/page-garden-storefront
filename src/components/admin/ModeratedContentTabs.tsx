@@ -6,6 +6,7 @@ import { useApps } from '@/hooks/useApps';
 import { useAdminActions } from '@/hooks/useAdminActions';
 import { useModerationData } from '@/hooks/useModerationData';
 import { useReviewModeration } from '@/hooks/useReviewModeration';
+import { useAppModeration } from '@/hooks/useAppModeration';
 import ModerationFilters from './moderation/ModerationFilters';
 import CommentModerationTab from './moderation/CommentModerationTab';
 import ReviewModerationTab from './moderation/ReviewModerationTab';
@@ -21,9 +22,10 @@ const ModeratedContentTabs = ({ onContentAction }: ModeratedContentTabsProps) =>
   const [sortBy, setSortBy] = useState('newest');
 
   const { apps } = useApps();
-  const { featureApp, hideApp, deleteComment } = useAdminActions();
+  const { deleteComment } = useAdminActions();
   const { comments, reviews, isLoading } = useModerationData();
   const { approveReview, rejectReview, deleteReview } = useReviewModeration();
+  const { featureApp, hideApp, isUpdatingApp } = useAppModeration();
 
   // Filter comments based on search and status
   const filteredComments = comments.filter(comment => {
@@ -82,6 +84,16 @@ const ModeratedContentTabs = ({ onContentAction }: ModeratedContentTabsProps) =>
     }
   };
 
+  const handleFeatureApp = (appId: string, featured: boolean) => {
+    onContentAction('app', appId, featured ? 'feature' : 'unfeature');
+    featureApp({ appId, featured });
+  };
+
+  const handleHideApp = (appId: string, hidden: boolean) => {
+    onContentAction('app', appId, hidden ? 'hide' : 'unhide');
+    hideApp({ appId, hidden });
+  };
+
   return (
     <div className="space-y-6">
       <ModerationFilters
@@ -128,8 +140,9 @@ const ModeratedContentTabs = ({ onContentAction }: ModeratedContentTabsProps) =>
         <TabsContent value="apps" className="space-y-4">
           <AppSubmissionTab 
             apps={apps}
-            onFeatureApp={(appId, featured) => featureApp({ appId, featured })}
-            onHideApp={(appId, hidden) => hideApp({ appId, hidden })}
+            onFeatureApp={handleFeatureApp}
+            onHideApp={handleHideApp}
+            isUpdating={isUpdatingApp}
           />
         </TabsContent>
       </Tabs>

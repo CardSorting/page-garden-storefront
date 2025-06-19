@@ -26,9 +26,10 @@ interface AppSubmissionTabProps {
   apps: App[];
   onFeatureApp: (appId: string, featured: boolean) => void;
   onHideApp: (appId: string, hidden: boolean) => void;
+  isUpdating?: boolean;
 }
 
-const AppSubmissionTab = ({ apps, onFeatureApp, onHideApp }: AppSubmissionTabProps) => {
+const AppSubmissionTab = ({ apps, onFeatureApp, onHideApp, isUpdating }: AppSubmissionTabProps) => {
   return (
     <Card>
       <CardHeader>
@@ -94,15 +95,19 @@ const AppSubmissionTab = ({ apps, onFeatureApp, onHideApp }: AppSubmissionTabPro
                       size="sm" 
                       variant="outline"
                       onClick={() => onFeatureApp(app.id, !app.is_featured)}
-                      className="text-yellow-600 hover:text-yellow-700"
+                      disabled={isUpdating}
+                      className={`${app.is_featured ? 'text-yellow-600 bg-yellow-50' : 'text-gray-600'} hover:text-yellow-700`}
+                      title={app.is_featured ? 'Unfeature app' : 'Feature app'}
                     >
-                      <Star className="w-4 h-4" />
+                      <Star className={`w-4 h-4 ${app.is_featured ? 'fill-current' : ''}`} />
                     </Button>
                     <Button 
                       size="sm" 
                       variant="outline"
                       onClick={() => onHideApp(app.id, !app.is_hidden)}
-                      className="text-red-600 hover:text-red-700"
+                      disabled={isUpdating}
+                      className={`${app.is_hidden ? 'text-red-600 bg-red-50' : 'text-gray-600'} hover:text-red-700`}
+                      title={app.is_hidden ? 'Unhide app' : 'Hide app'}
                     >
                       {app.is_hidden ? <Eye className="w-4 h-4" /> : <EyeOff className="w-4 h-4" />}
                     </Button>
