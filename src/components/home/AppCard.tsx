@@ -19,11 +19,16 @@ const AppCard: React.FC<AppCardProps> = ({ app }) => {
   const appSlug = generateSlug(app.name);
 
   const handleCardClick = (e: React.MouseEvent) => {
-    // Don't trigger navigation if clicking on the button
-    if ((e.target as HTMLElement).closest('button, a')) {
+    // Don't trigger navigation if clicking on the button or badge
+    if ((e.target as HTMLElement).closest('button, a, .category-badge')) {
       return;
     }
     navigate(`/app/${appSlug}/details`);
+  };
+
+  const handleCategoryClick = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    navigate(`/category/${app.category.toLowerCase()}`);
   };
 
   // Get initials for fallback
@@ -56,7 +61,11 @@ const AppCard: React.FC<AppCardProps> = ({ app }) => {
           <CardTitle className="text-sm font-semibold group-hover:text-blue-600 transition-colors line-clamp-1 flex-1 min-w-0">
             {app.name}
           </CardTitle>
-          <Badge variant="secondary" className="text-xs shrink-0 px-2 py-0.5">
+          <Badge 
+            variant="secondary" 
+            className="category-badge text-xs shrink-0 px-2 py-0.5 cursor-pointer hover:bg-blue-100 hover:text-blue-700 transition-colors" 
+            onClick={handleCategoryClick}
+          >
             {app.category}
           </Badge>
         </div>
