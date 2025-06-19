@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
@@ -27,24 +26,33 @@ export interface App {
   bookmark_count: number;
   review_count: number;
   youtube_url?: string | null;
+  is_featured?: boolean;
+  is_hidden?: boolean;
   owner?: {
     name: string;
     avatar: string;
   };
 }
 
-export const useApps = () => {
+export const useApps = (includeHidden: boolean = false) => {
   const { user } = useAuth();
   const queryClient = useQueryClient();
 
   const { data: apps = [], isLoading, error } = useQuery({
-    queryKey: ['apps'],
+    queryKey: ['apps', includeHidden],
     queryFn: async () => {
-      // First get all apps
-      const { data: appsData, error: appsError } = await supabase
+      // Build the query
+      let query = supabase
         .from('apps')
         .select('*')
         .order('created_at', { ascending: false });
+
+      // Filter out hidden apps unless explicitly requested (for admin views)
+      if (!includeHidden) {
+        query = query.eq('is_hidden', false);
+      }
+
+      const { data: appsData, error: appsError } = await query;
 
       if (appsError) {
         console.error('Error fetching apps:', appsError);

@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { MessageSquare, Star, Upload } from 'lucide-react';
@@ -21,7 +20,8 @@ const ModeratedContentTabs = ({ onContentAction }: ModeratedContentTabsProps) =>
   const [statusFilter, setStatusFilter] = useState('all');
   const [sortBy, setSortBy] = useState('newest');
 
-  const { apps } = useApps();
+  // Include hidden apps for admin moderation view
+  const { apps } = useApps(true);
   const { deleteComment } = useAdminActions();
   const { comments, reviews, isLoading } = useModerationData();
   const { approveReview, rejectReview, deleteReview } = useReviewModeration();
