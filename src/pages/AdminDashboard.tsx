@@ -1,9 +1,10 @@
+
 import React, { useState } from 'react';
 import { useAdminRoles } from '@/hooks/useAdminRoles';
 import { Card, CardContent } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Button } from '@/components/ui/button';
-import { Shield, BarChart3, Settings, Users, MessageSquare, Bell } from 'lucide-react';
+import { Shield, BarChart3, Users, MessageSquare, Bell } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import ModerationStats from '@/components/admin/ModerationStats';
 import ModeratedContentTabs from '@/components/admin/ModeratedContentTabs';
@@ -122,7 +123,7 @@ const AdminDashboard = () => {
         <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
           {/* Modern Tab Navigation */}
           <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-1">
-            <TabsList className="grid w-full grid-cols-2 lg:grid-cols-4 bg-transparent gap-1">
+            <TabsList className="grid w-full grid-cols-3 bg-transparent gap-1">
               <TabsTrigger 
                 value="overview" 
                 className="flex items-center gap-2 data-[state=active]:bg-blue-50 data-[state=active]:text-blue-600 data-[state=active]:shadow-sm"
@@ -147,13 +148,6 @@ const AdminDashboard = () => {
                 <Users className="w-4 h-4" />
                 <span className="hidden sm:inline">Users</span>
               </TabsTrigger>
-              <TabsTrigger 
-                value="settings" 
-                className="flex items-center gap-2 data-[state=active]:bg-blue-50 data-[state=active]:text-blue-600 data-[state=active]:shadow-sm"
-              >
-                <Settings className="w-4 h-4" />
-                <span className="hidden sm:inline">Settings</span>
-              </TabsTrigger>
             </TabsList>
           </div>
 
@@ -168,16 +162,6 @@ const AdminDashboard = () => {
 
           <TabsContent value="users" className="space-y-6">
             <UserManagement />
-          </TabsContent>
-
-          <TabsContent value="settings" className="space-y-6">
-            <Card className="p-6">
-              <div className="text-center text-gray-500">
-                <Settings className="w-12 h-12 mx-auto mb-4 text-gray-300" />
-                <h3 className="text-lg font-medium mb-2">System Settings</h3>
-                <p className="text-sm">Configuration options and system settings coming soon...</p>
-              </div>
-            </Card>
           </TabsContent>
         </Tabs>
       </div>
