@@ -1,19 +1,13 @@
 
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { ArrowLeft, Search, Filter, Grid3X3, List, SlidersHorizontal } from 'lucide-react';
+import { ArrowLeft, SlidersHorizontal, Grid3X3, List, Menu } from 'lucide-react';
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
 import { useApps } from '@/hooks/useApps';
 import Header from '@/components/home/Header';
 import AppsGrid from '@/components/home/AppsGrid';
+import CategorySidebar from '@/components/category/CategorySidebar';
 import { useAuth } from '@/contexts/AuthContext';
 import { toast } from "@/hooks/use-toast";
 
@@ -23,7 +17,9 @@ const Category = () => {
   const { apps, isLoading } = useApps();
   const [searchQuery, setSearchQuery] = useState('');
   const [sortBy, setSortBy] = useState('newest');
+  const [selectedTags, setSelectedTags] = useState<string[]>([]);
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
+  const [sidebarOpen, setSidebarOpen] = useState(false);
 
   const handleSignOut = async () => {
     await signOut();
@@ -39,26 +35,45 @@ const Category = () => {
     app.category.toLowerCase() === category?.toLowerCase()
   );
 
-  let filteredApps = categoryApps.filter(app =>
-    app.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    app.description.toLowerCase().includes(searchQuery.toLowerCase())
-  );
+  // Extract unique technologies from all apps in this category
+  const availableTags = useMemo(() => {
+    const allTags = categoryApps.flatMap(app => app.technologies || []);
+    return [...new Set(allTags)].sort();
+  }, [categoryApps]);
 
-  // Sort apps based on selected criteria
-  switch (sortBy) {
-    case 'newest':
-      filteredApps = filteredApps.sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime());
-      break;
-    case 'oldest':
-      filteredApps = filteredApps.sort((a, b) => new Date(a.created_at).getTime() - new Date(b.created_at).getTime());
-      break;
-    case 'popular':
-      filteredApps = filteredApps.sort((a, b) => (b.view_count || 0) - (a.view_count || 0));
-      break;
-    case 'name':
-      filteredApps = filteredApps.sort((a, b) => a.name.localeCompare(b.name));
-      break;
-  }
+  // Filter and sort apps
+  const filteredApps = useMemo(() => {
+    let filtered = categoryApps.filter(app => {
+      // Search filter
+      const matchesSearch = !searchQuery || 
+        app.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        app.description.toLowerCase().includes(searchQuery.toLowerCase());
+
+      // Tags filter
+      const matchesTags = selectedTags.length === 0 ||
+        selectedTags.some(tag => app.technologies?.includes(tag));
+
+      return matchesSearch && matchesTags;
+    });
+
+    // Sort apps
+    switch (sortBy) {
+      case 'newest':
+        filtered = filtered.sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime());
+        break;
+      case 'oldest':
+        filtered = filtered.sort((a, b) => new Date(a.created_at).getTime() - new Date(b.created_at).getTime());
+        break;
+      case 'popular':
+        filtered = filtered.sort((a, b) => (b.view_count || 0) - (a.view_count || 0));
+        break;
+      case 'name':
+        filtered = filtered.sort((a, b) => a.name.localeCompare(b.name));
+        break;
+    }
+
+    return filtered;
+  }, [categoryApps, searchQuery, selectedTags, sortBy]);
 
   const getCategoryDescription = (cat: string) => {
     const descriptions = {
@@ -106,117 +121,132 @@ const Category = () => {
           }} />
         </div>
 
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-16">
-          {/* Mobile-First Navigation */}
-          <div className="flex items-center mb-6 lg:mb-8">
-            <Button variant="ghost" size="sm" asChild className="text-white hover:bg-white/20 mr-3 lg:mr-4 p-2">
-              <Link to="/">
-                <ArrowLeft className="w-4 h-4 lg:w-5 lg:h-5" />
-              </Link>
-            </Button>
-            <div className="flex items-center space-x-2">
-              <span className="text-2xl lg:text-3xl">{getCategoryIcon(category || '')}</span>
-              <div>
-                <h1 className="text-xl lg:text-3xl font-bold">{categoryName}</h1>
-                <p className="text-sm lg:text-base text-white/80 mt-1">
-                  {filteredApps.length} {filteredApps.length === 1 ? 'app' : 'apps'} available
-                </p>
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-12">
+          {/* Navigation */}
+          <div className="flex items-center justify-between mb-6">
+            <div className="flex items-center space-x-3">
+              <Button variant="ghost" size="sm" asChild className="text-white hover:bg-white/20 p-2">
+                <Link to="/">
+                  <ArrowLeft className="w-4 h-4" />
+                </Link>
+              </Button>
+              <div className="flex items-center space-x-2">
+                <span className="text-2xl">{getCategoryIcon(category || '')}</span>
+                <div>
+                  <h1 className="text-xl lg:text-2xl font-bold">{categoryName}</h1>
+                  <p className="text-sm text-white/80">
+                    {filteredApps.length} {filteredApps.length === 1 ? 'app' : 'apps'}
+                  </p>
+                </div>
               </div>
             </div>
+
+            {/* Mobile Filter Toggle */}
+            <Button
+              variant="ghost"
+              size="sm"
+              className="text-white hover:bg-white/20 lg:hidden"
+              onClick={() => setSidebarOpen(true)}
+            >
+              <SlidersHorizontal className="w-4 h-4 mr-2" />
+              Filters
+            </Button>
           </div>
           
-          <div className="text-center max-w-3xl mx-auto">
-            <p className="text-base lg:text-lg text-white/90 mb-6 lg:mb-8 leading-relaxed">
+          <div className="text-center lg:text-left max-w-2xl">
+            <p className="text-sm lg:text-base text-white/90 mb-4 leading-relaxed">
               {getCategoryDescription(category || '')}
             </p>
             
-            {/* Enhanced Mobile-First Search */}
-            <div className="relative max-w-lg mx-auto">
-              <div className="relative">
-                <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
-                <Input
-                  type="text"
-                  placeholder={`Search ${categoryName.toLowerCase()} apps...`}
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  className="pl-12 pr-4 py-4 text-gray-900 bg-white/95 backdrop-blur-sm border-0 shadow-xl rounded-2xl text-base placeholder:text-gray-500 focus:ring-2 focus:ring-white/50"
-                />
+            {/* Active Filters Summary */}
+            {(searchQuery || selectedTags.length > 0) && (
+              <div className="flex flex-wrap gap-2 mb-4">
+                {searchQuery && (
+                  <Badge variant="secondary" className="bg-white/20 text-white border-white/30">
+                    Search: "{searchQuery}"
+                  </Badge>
+                )}
+                {selectedTags.map((tag) => (
+                  <Badge key={tag} variant="secondary" className="bg-white/20 text-white border-white/30">
+                    {tag}
+                  </Badge>
+                ))}
               </div>
-            </div>
+            )}
           </div>
         </div>
       </div>
 
-      {/* Modern Controls Bar */}
-      <div className="sticky top-16 z-40 bg-white/95 backdrop-blur-xl border-b border-gray-100 shadow-sm">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
-          <div className="flex items-center justify-between">
-            {/* Results Summary */}
-            <div className="flex items-center space-x-4">
-              <h2 className="text-lg font-semibold text-gray-900 hidden sm:block">
+      {/* Main Content with Sidebar Layout */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <div className="flex gap-6">
+          {/* Desktop Sidebar */}
+          <div className="hidden lg:block flex-shrink-0">
+            <div className="sticky top-6">
+              <CategorySidebar
+                searchQuery={searchQuery}
+                setSearchQuery={setSearchQuery}
+                sortBy={sortBy}
+                setSortBy={setSortBy}
+                selectedTags={selectedTags}
+                setSelectedTags={setSelectedTags}
+                availableTags={availableTags}
+                filteredCount={filteredApps.length}
+                totalCount={categoryApps.length}
+                isOpen={true}
+                onClose={() => {}}
+              />
+            </div>
+          </div>
+
+          {/* Mobile Sidebar */}
+          <CategorySidebar
+            searchQuery={searchQuery}
+            setSearchQuery={setSearchQuery}
+            sortBy={sortBy}
+            setSortBy={setSortBy}
+            selectedTags={selectedTags}
+            setSelectedTags={setSelectedTags}
+            availableTags={availableTags}
+            filteredCount={filteredApps.length}
+            totalCount={categoryApps.length}
+            isOpen={sidebarOpen}
+            onClose={() => setSidebarOpen(false)}
+          />
+
+          {/* Main Content */}
+          <div className="flex-1 min-w-0">
+            {/* Mobile Controls Bar */}
+            <div className="flex items-center justify-between mb-6 lg:hidden">
+              <h2 className="text-lg font-semibold text-gray-900">
                 {filteredApps.length} Results
               </h2>
-              <Badge variant="secondary" className="bg-gray-100 text-gray-700 px-3 py-1">
-                {categoryName}
-              </Badge>
-              {searchQuery && (
-                <Badge variant="outline" className="text-xs">
-                  "{searchQuery}"
-                </Badge>
-              )}
+              <div className="flex items-center space-x-2">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => setSidebarOpen(true)}
+                >
+                  <SlidersHorizontal className="w-4 h-4 mr-2" />
+                  Filters
+                </Button>
+              </div>
             </div>
-            
-            {/* Controls */}
-            <div className="flex items-center space-x-2">
-              {/* Sort Dropdown */}
-              <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                  <Button variant="outline" size="sm" className="hidden sm:flex items-center space-x-2">
-                    <SlidersHorizontal className="w-4 h-4" />
-                    <span>Sort</span>
-                  </Button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent align="end" className="w-48">
-                  <DropdownMenuItem onClick={() => setSortBy('newest')}>
-                    Newest First
-                  </DropdownMenuItem>
-                  <DropdownMenuItem onClick={() => setSortBy('oldest')}>
-                    Oldest First
-                  </DropdownMenuItem>
-                  <DropdownMenuItem onClick={() => setSortBy('popular')}>
-                    Most Popular
-                  </DropdownMenuItem>
-                  <DropdownMenuItem onClick={() => setSortBy('name')}>
-                    Name (A-Z)
-                  </DropdownMenuItem>
-                </DropdownMenuContent>
-              </DropdownMenu>
 
-              {/* Mobile Sort Button */}
-              <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                  <Button variant="outline" size="sm" className="sm:hidden">
-                    <Filter className="w-4 h-4" />
-                  </Button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent align="end" className="w-48">
-                  <DropdownMenuItem onClick={() => setSortBy('newest')}>
-                    Newest First
-                  </DropdownMenuItem>
-                  <DropdownMenuItem onClick={() => setSortBy('oldest')}>
-                    Oldest First
-                  </DropdownMenuItem>
-                  <DropdownMenuItem onClick={() => setSortBy('popular')}>
-                    Most Popular
-                  </DropdownMenuItem>
-                  <DropdownMenuItem onClick={() => setSortBy('name')}>
-                    Name (A-Z)
-                  </DropdownMenuItem>
-                </DropdownMenuContent>
-              </DropdownMenu>
-
-              {/* View Mode Toggle */}
-              <div className="hidden sm:flex items-center border rounded-lg p-1 bg-gray-50">
+            {/* Desktop View Mode Toggle */}
+            <div className="hidden lg:flex items-center justify-between mb-6">
+              <div className="flex items-center space-x-4">
+                <h2 className="text-xl font-semibold text-gray-900">
+                  {filteredApps.length} Apps Found
+                </h2>
+                {(searchQuery || selectedTags.length > 0) && (
+                  <Badge variant="outline" className="text-sm">
+                    Filtered results
+                  </Badge>
+                )}
+              </div>
+              
+              <div className="flex items-center border rounded-lg p-1 bg-gray-50">
                 <Button
                   variant={viewMode === 'grid' ? 'default' : 'ghost'}
                   size="sm"
@@ -235,54 +265,52 @@ const Category = () => {
                 </Button>
               </div>
             </div>
-          </div>
-        </div>
-      </div>
+            
+            {/* Apps Grid */}
+            <AppsGrid 
+              apps={categoryApps} 
+              isLoading={isLoading} 
+              filteredApps={filteredApps} 
+            />
+            
+            {/* Enhanced Empty States */}
+            {!isLoading && filteredApps.length === 0 && (searchQuery || selectedTags.length > 0) && (
+              <div className="text-center py-16">
+                <div className="text-6xl mb-4">🔍</div>
+                <h3 className="text-xl font-semibold text-gray-900 mb-2">
+                  No Results Found
+                </h3>
+                <p className="text-gray-600 mb-6 max-w-md mx-auto">
+                  Try adjusting your search terms or filters to find what you're looking for.
+                </p>
+                <Button
+                  variant="outline"
+                  onClick={() => {
+                    setSearchQuery('');
+                    setSelectedTags([]);
+                  }}
+                >
+                  Clear All Filters
+                </Button>
+              </div>
+            )}
 
-      {/* Enhanced Apps Display */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-8">
-        {searchQuery && (
-          <div className="mb-6">
-            <p className="text-gray-600 text-sm">
-              {filteredApps.length > 0 
-                ? `Found ${filteredApps.length} result${filteredApps.length === 1 ? '' : 's'} for "${searchQuery}"`
-                : `No results found for "${searchQuery}"`
-              }
-            </p>
-            {filteredApps.length === 0 && (
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => setSearchQuery('')}
-                className="mt-2"
-              >
-                Clear search
-              </Button>
+            {!isLoading && filteredApps.length === 0 && !searchQuery && selectedTags.length === 0 && (
+              <div className="text-center py-16">
+                <div className="text-6xl mb-4">{getCategoryIcon(category || '')}</div>
+                <h3 className="text-xl font-semibold text-gray-900 mb-2">
+                  No {categoryName} Apps Yet
+                </h3>
+                <p className="text-gray-600 mb-6 max-w-md mx-auto">
+                  Be the first to contribute a {categoryName.toLowerCase()} app to our growing community!
+                </p>
+                <Button asChild className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700">
+                  <Link to="/submit-app">Submit Your App</Link>
+                </Button>
+              </div>
             )}
           </div>
-        )}
-        
-        <AppsGrid 
-          apps={categoryApps} 
-          isLoading={isLoading} 
-          filteredApps={filteredApps} 
-        />
-        
-        {/* Empty State Enhancement */}
-        {!isLoading && filteredApps.length === 0 && !searchQuery && (
-          <div className="text-center py-16">
-            <div className="text-6xl mb-4">{getCategoryIcon(category || '')}</div>
-            <h3 className="text-xl font-semibold text-gray-900 mb-2">
-              No {categoryName} Apps Yet
-            </h3>
-            <p className="text-gray-600 mb-6 max-w-md mx-auto">
-              Be the first to contribute a {categoryName.toLowerCase()} app to our growing community!
-            </p>
-            <Button asChild className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700">
-              <Link to="/submit-app">Submit Your App</Link>
-            </Button>
-          </div>
-        )}
+        </div>
       </div>
     </div>
   );
