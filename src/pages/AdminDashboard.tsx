@@ -9,10 +9,33 @@ import { Link } from 'react-router-dom';
 import ModerationStats from '@/components/admin/ModerationStats';
 import ModeratedContentTabs from '@/components/admin/ModeratedContentTabs';
 import { toast } from '@/hooks/use-toast';
+import { useModerationData } from '@/hooks/useModerationData';
 
 const AdminDashboard = () => {
   const { isAdmin } = useAdminRoles();
-  const [activeNotifications, setActiveNotifications] = useState(7);
+  const { comments, reviews, isLoading } = useModerationData();
+  const [activeTab, setActiveTab] = useState('overview');
+
+  // Calculate real notification count
+  const flaggedComments = comments.filter(c => c.is_flagged).length;
+  const flaggedReviews = reviews.filter(r => r.is_flagged).length;
+  const pendingReviews = reviews.filter(r => r.status === 'pending').length;
+  const totalNotifications = flaggedComments + flaggedReviews + pendingReviews;
+
+  const handleNotificationClick = () => {
+    if (totalNotifications > 0) {
+      setActiveTab('moderation');
+      toast({
+        title: "Moderation Required",
+        description: `You have ${totalNotifications} items requiring attention`,
+      });
+    } else {
+      toast({
+        title: "All Clear",
+        description: "No pending moderation items",
+      });
+    }
+  };
 
   if (!isAdmin) {
     return (
@@ -62,13 +85,21 @@ const AdminDashboard = () => {
             </div>
             
             <div className="flex items-center space-x-3">
-              {/* Notification Bell */}
+              {/* Functional Notification Bell */}
               <div className="relative">
-                <Button variant="ghost" size="sm" className="relative">
+                <Button 
+                  variant="ghost" 
+                  size="sm" 
+                  className="relative hover:bg-gray-100"
+                  onClick={handleNotificationClick}
+                  disabled={isLoading}
+                >
                   <Bell className="w-5 h-5" />
-                  {activeNotifications > 0 && (
+                  {totalNotifications > 0 && (
                     <div className="absolute -top-1 -right-1 w-5 h-5 bg-red-500 rounded-full flex items-center justify-center">
-                      <span className="text-xs text-white font-medium">{activeNotifications}</span>
+                      <span className="text-xs text-white font-medium">
+                        {totalNotifications > 99 ? '99+' : totalNotifications}
+                      </span>
                     </div>
                   )}
                 </Button>
@@ -88,7 +119,7 @@ const AdminDashboard = () => {
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <Tabs defaultValue="overview" className="space-y-6">
+        <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
           {/* Modern Tab Navigation */}
           <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-1">
             <TabsList className="grid w-full grid-cols-2 lg:grid-cols-4 bg-transparent gap-1">
@@ -105,7 +136,7 @@ const AdminDashboard = () => {
               >
                 <MessageSquare className="w-4 h-4" />
                 <span className="hidden sm:inline">Moderation</span>
-                {activeNotifications > 0 && (
+                {totalNotifications > 0 && (
                   <div className="w-2 h-2 bg-red-500 rounded-full absolute top-1 right-1"></div>
                 )}
               </TabsTrigger>
