@@ -1,12 +1,14 @@
 
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Home, User, Bell, Mail, Bookmark, Egg, Award } from 'lucide-react';
+import { Home, User, Bell, Mail, Bookmark, Egg, Award, Shield } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
+import { useAdminRoles } from '@/hooks/useAdminRoles';
 
 const ProfileSidebar = () => {
   const location = useLocation();
   const { user } = useAuth();
+  const { isAdmin } = useAdminRoles();
 
   const navigationItems = [
     { icon: Home, label: 'Home', href: '/' },
@@ -15,6 +17,7 @@ const ProfileSidebar = () => {
     { icon: Bookmark, label: 'Bookmarks', href: '/profile?tab=bookmarks' },
     { icon: Award, label: 'Badges', href: '/badges' },
     { icon: User, label: 'Profile', href: '/profile' },
+    ...(isAdmin ? [{ icon: Shield, label: 'Admin', href: '/admin' }] : []),
   ];
 
   return (

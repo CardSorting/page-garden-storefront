@@ -9,13 +9,48 @@ export type Json =
 export type Database = {
   public: {
     Tables: {
+      admin_actions: {
+        Row: {
+          action_type: string
+          admin_id: string
+          created_at: string | null
+          details: Json | null
+          id: string
+          target_id: string | null
+          target_type: string | null
+        }
+        Insert: {
+          action_type: string
+          admin_id: string
+          created_at?: string | null
+          details?: Json | null
+          id?: string
+          target_id?: string | null
+          target_type?: string | null
+        }
+        Update: {
+          action_type?: string
+          admin_id?: string
+          created_at?: string | null
+          details?: Json | null
+          id?: string
+          target_id?: string | null
+          target_type?: string | null
+        }
+        Relationships: []
+      }
       app_comments: {
         Row: {
           app_id: string
           content: string
           created_at: string | null
+          deleted_at: string | null
+          deleted_by: string | null
           downvote_count: number | null
+          flag_count: number | null
           id: string
+          is_deleted: boolean | null
+          is_flagged: boolean | null
           updated_at: string | null
           upvote_count: number | null
           user_id: string
@@ -24,8 +59,13 @@ export type Database = {
           app_id: string
           content: string
           created_at?: string | null
+          deleted_at?: string | null
+          deleted_by?: string | null
           downvote_count?: number | null
+          flag_count?: number | null
           id?: string
+          is_deleted?: boolean | null
+          is_flagged?: boolean | null
           updated_at?: string | null
           upvote_count?: number | null
           user_id: string
@@ -34,8 +74,13 @@ export type Database = {
           app_id?: string
           content?: string
           created_at?: string | null
+          deleted_at?: string | null
+          deleted_by?: string | null
           downvote_count?: number | null
+          flag_count?: number | null
           id?: string
+          is_deleted?: boolean | null
+          is_flagged?: boolean | null
           updated_at?: string | null
           upvote_count?: number | null
           user_id?: string
@@ -89,11 +134,17 @@ export type Database = {
           created_at: string | null
           demo_url: string | null
           description: string
+          featured_at: string | null
+          featured_by: string | null
           forks: number | null
           github_url: string
+          hidden_at: string | null
+          hidden_by: string | null
           icon_url: string | null
           id: string
           image_url: string | null
+          is_featured: boolean | null
+          is_hidden: boolean | null
           like_count: number | null
           media_urls: Json | null
           name: string
@@ -111,11 +162,17 @@ export type Database = {
           created_at?: string | null
           demo_url?: string | null
           description: string
+          featured_at?: string | null
+          featured_by?: string | null
           forks?: number | null
           github_url: string
+          hidden_at?: string | null
+          hidden_by?: string | null
           icon_url?: string | null
           id?: string
           image_url?: string | null
+          is_featured?: boolean | null
+          is_hidden?: boolean | null
           like_count?: number | null
           media_urls?: Json | null
           name: string
@@ -133,11 +190,17 @@ export type Database = {
           created_at?: string | null
           demo_url?: string | null
           description?: string
+          featured_at?: string | null
+          featured_by?: string | null
           forks?: number | null
           github_url?: string
+          hidden_at?: string | null
+          hidden_by?: string | null
           icon_url?: string | null
           id?: string
           image_url?: string | null
+          is_featured?: boolean | null
+          is_hidden?: boolean | null
           like_count?: number | null
           media_urls?: Json | null
           name?: string
@@ -299,15 +362,49 @@ export type Database = {
         }
         Relationships: []
       }
+      user_roles: {
+        Row: {
+          assigned_at: string | null
+          assigned_by: string | null
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          assigned_at?: string | null
+          assigned_by?: string | null
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          assigned_at?: string | null
+          assigned_by?: string | null
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      get_user_roles: {
+        Args: { _user_id: string }
+        Returns: Database["public"]["Enums"]["app_role"][]
+      }
+      has_role: {
+        Args: {
+          _user_id: string
+          _role: Database["public"]["Enums"]["app_role"]
+        }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin" | "moderator" | "user"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -422,6 +519,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin", "moderator", "user"],
+    },
   },
 } as const
