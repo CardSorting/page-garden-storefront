@@ -1,0 +1,106 @@
+
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { supabase } from '@/integrations/supabase/client';
+import { useAuth } from '@/contexts/AuthContext';
+import { toast } from '@/hooks/use-toast';
+
+export const useAppModeration = () => {
+  const { user } = useAuth();
+  const queryClient = useQueryClient();
+
+  // Feature app mutation
+  const featureAppMutation = useMutation({
+    mutationFn: async ({ appId, featured }: { appId: string; featured: boolean }) => {
+      if (!user) throw new Error('User must be authenticated');
+
+      const { error } = await supabase
+        .from('apps')
+        .update({
+          is_featured: featured,
+          featured_at: featured ? new Date().toISOString() : null,
+          featured_by: featured ? user.id : null
+        })
+        .eq('id', appId);
+
+      if (error) throw error;
+
+      // Log admin action
+      await supabase
+        .from('admin_actions')
+        .insert({
+          admin_id: user.id,
+          action_type: featured ? 'feature_app' : 'unfeature_app',
+          target_type: 'app',
+          target_id: appId,
+          details: { featured }
+        });
+    },
+    onSuccess: (_, { featured }) => {
+      queryClient.invalidateQueries({ queryKey: ['apps'] });
+      queryClient.invalidateQueries({ queryKey: ['admin-actions'] });
+      toast({
+        title: featured ? "App featured" : "App unfeatured",
+        description: `App has been ${featured ? 'featured' : 'unfeatured'} successfully.`,
+      });
+    },
+    onError: (error) => {
+      console.error('Error updating app feature status:', error);
+      toast({
+        title: "Error",
+        description: "Failed to update app status. Please try again.",
+        variant: "destructive"
+      });
+    }
+  });
+
+  // Hide app mutation
+  const hideAppMutation = useMutation({
+    mutationFn: async ({ appId, hidden }: { appId: string; hidden: boolean }) => {
+      if (!user) throw new Error('User must be authenticated');
+
+      const { error } = await supabase
+        .from('apps')
+        .update({
+          is_hidden: hidden,
+          hidden_at: hidden ? new Date().toISOString() : null,
+          hidden_by: hidden ? user.id : null
+        })
+        .eq('id', appId);
+
+      if (error) throw error;
+
+      // Log admin action
+      await supabase
+        .from('admin_actions')
+        .insert({
+          admin_id: user.id,
+          action_type: hidden ? 'hide_app' : 'unhide_app',
+          target_type: 'app',
+          target_id: appId,
+          details: { hidden }
+        });
+    },
+    onSuccess: (_, { hidden }) => {
+      queryClient.invalidateQueries({ queryKey: ['apps'] });
+      queryClient.invalidateQueries({ queryKey: ['admin-actions'] });
+      toast({
+        title: hidden ? "App hidden" : "App unhidden",
+        description: `App has been ${hidden ? 'hidden' : 'unhidden'} successfully.`,
+      });
+    },
+    onError: (error) => {
+      console.error('Error updating app visibility:', error);
+      toast({
+        title: "Error",
+        description: "Failed to update app visibility. Please try again.",
+        variant: "destructive"
+      });
+    }
+  });
+
+  return {
+    featureApp: featureAppMutation.mutate,
+    hideApp: hideAppMutation.mutate,
+    isUpdatingApp: featureAppMutation.isPending || hideAppMutation.isPending
+  };
+};
