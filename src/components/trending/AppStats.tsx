@@ -16,7 +16,7 @@ const AppStats: React.FC<AppStatsProps> = ({ app }) => {
 
   const trendingScore = app.like_count + app.view_count + app.review_count * 2;
 
-  // Show only the most important stats on mobile
+  // Mobile stats - larger and simplified
   const mobileStats = [
     {
       icon: Heart,
@@ -74,31 +74,31 @@ const AppStats: React.FC<AppStatsProps> = ({ app }) => {
 
   return (
     <>
-      {/* Mobile Stats - Larger and simplified */}
-      <div className="flex items-center justify-center space-x-4 text-sm lg:hidden">
+      {/* Mobile Stats - Much larger and touch-friendly */}
+      <div className="flex items-center justify-center space-x-6 lg:hidden">
         {mobileStats.map((stat, index) => (
           <div 
             key={index}
-            className={`group flex flex-col items-center space-y-1 px-3 py-2 rounded-xl transition-all duration-300 cursor-pointer ${stat.color}`}
+            className={`group flex flex-col items-center space-y-2 px-4 py-3 rounded-xl transition-all duration-300 cursor-pointer min-w-[60px] ${stat.color}`}
             title={stat.label}
           >
-            <stat.icon className={`w-5 h-5 transition-all duration-300 ${stat.iconColor} group-hover:scale-110`} />
-            <span className="font-bold text-gray-700 group-hover:text-current text-xs">
+            <stat.icon className={`w-7 h-7 transition-all duration-300 ${stat.iconColor} group-hover:scale-110`} />
+            <span className="font-bold text-gray-700 group-hover:text-current text-sm">
               {stat.value}
             </span>
           </div>
         ))}
       </div>
 
-      {/* Desktop Stats - Full display */}
-      <div className="hidden lg:flex items-center space-x-1 lg:space-x-2 text-sm">
+      {/* Desktop Stats - Larger icons and better spacing */}
+      <div className="hidden lg:flex items-center space-x-3 text-base">
         {desktopStats.map((stat, index) => (
           <div 
             key={index}
-            className={`group flex items-center space-x-1.5 px-2 py-1 rounded-lg transition-all duration-300 cursor-pointer ${stat.color}`}
+            className={`group flex items-center space-x-2 px-3 py-2 rounded-lg transition-all duration-300 cursor-pointer min-h-[44px] ${stat.color}`}
             title={stat.label}
           >
-            <stat.icon className={`w-4 h-4 transition-all duration-300 ${stat.iconColor} group-hover:scale-110`} />
+            <stat.icon className={`w-5 h-5 transition-all duration-300 ${stat.iconColor} group-hover:scale-110`} />
             <span className="font-semibold text-gray-700 group-hover:text-current">
               {stat.value}
             </span>

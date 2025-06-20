@@ -50,13 +50,13 @@ const AppActions: React.FC<AppActionsProps> = ({ app, user }) => {
       variant: (isLiked ? "default" : "outline") as "default" | "outline",
       onClick: handleLikeClick,
       disabled: isToggling,
-      className: `group relative overflow-hidden transition-all duration-300 ${
+      className: `group relative overflow-hidden transition-all duration-300 min-h-[44px] px-4 ${
         isLiked 
           ? 'bg-gradient-to-r from-red-500 to-pink-500 hover:from-red-600 hover:to-pink-600 text-white shadow-lg hover:shadow-red-200' 
           : 'hover:bg-red-50 hover:border-red-300 hover:text-red-600 hover:shadow-md'
       }`,
       icon: Heart,
-      iconClassName: `w-4 h-4 mr-1 transition-all duration-300 group-hover:scale-110 ${isLiked ? 'fill-current' : ''}`,
+      iconClassName: `w-5 h-5 lg:mr-2 transition-all duration-300 group-hover:scale-110 ${isLiked ? 'fill-current' : ''}`,
       text: isLiked ? 'Liked' : 'Like',
       show: !!user
     },
@@ -64,9 +64,9 @@ const AppActions: React.FC<AppActionsProps> = ({ app, user }) => {
       variant: "outline" as const,
       asChild: true,
       href: app.github_url,
-      className: "group hover:bg-gray-900 hover:text-white hover:border-gray-900 transition-all duration-300 hover:shadow-lg",
+      className: "group hover:bg-gray-900 hover:text-white hover:border-gray-900 transition-all duration-300 hover:shadow-lg min-h-[44px] px-4",
       icon: Github,
-      iconClassName: "w-4 h-4 mr-1 group-hover:scale-110 transition-all duration-300",
+      iconClassName: "w-5 h-5 lg:mr-2 group-hover:scale-110 transition-all duration-300",
       text: "Code",
       show: true
     },
@@ -74,25 +74,25 @@ const AppActions: React.FC<AppActionsProps> = ({ app, user }) => {
       variant: "outline" as const,
       asChild: true,
       href: app.demo_url,
-      className: "group hover:bg-gradient-to-r hover:from-blue-500 hover:to-blue-600 hover:text-white hover:border-blue-500 transition-all duration-300 hover:shadow-lg hover:shadow-blue-200",
+      className: "group hover:bg-gradient-to-r hover:from-blue-500 hover:to-blue-600 hover:text-white hover:border-blue-500 transition-all duration-300 hover:shadow-lg hover:shadow-blue-200 min-h-[44px] px-4",
       icon: ExternalLink,
-      iconClassName: "w-4 h-4 mr-1 group-hover:scale-110 transition-all duration-300",
+      iconClassName: "w-5 h-5 lg:mr-2 group-hover:scale-110 transition-all duration-300",
       text: "Demo",
       show: !!app.demo_url
     },
     {
       variant: "outline" as const,
       onClick: handleShare,
-      className: "group hover:bg-gradient-to-r hover:from-green-500 hover:to-emerald-500 hover:text-white hover:border-green-500 transition-all duration-300 hover:shadow-lg hover:shadow-green-200",
+      className: "group hover:bg-gradient-to-r hover:from-green-500 hover:to-emerald-500 hover:text-white hover:border-green-500 transition-all duration-300 hover:shadow-lg hover:shadow-green-200 min-h-[44px] min-w-[44px] px-3",
       icon: Share,
-      iconClassName: "w-4 h-4 group-hover:scale-110 transition-all duration-300",
+      iconClassName: "w-5 h-5 group-hover:scale-110 transition-all duration-300",
       text: "",
       show: true
     }
   ];
 
   return (
-    <div className="flex items-center space-x-2">
+    <div className="flex items-center space-x-2 lg:space-x-3">
       {buttons.map((button, index) => {
         if (!button.show) return null;
         
@@ -101,7 +101,7 @@ const AppActions: React.FC<AppActionsProps> = ({ app, user }) => {
             <Button
               key={index}
               variant={button.variant}
-              size="sm"
+              size="default"
               asChild
               className={button.className}
             >
@@ -117,7 +117,7 @@ const AppActions: React.FC<AppActionsProps> = ({ app, user }) => {
           <Button
             key={index}
             variant={button.variant}
-            size="sm"
+            size="default"
             onClick={button.onClick}
             disabled={button.disabled}
             className={button.className}
