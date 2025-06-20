@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Menu, X, Plus, LogOut, User, Grid3X3, Egg, ChevronDown, TrendingUp } from 'lucide-react';
@@ -37,9 +36,9 @@ const Header: React.FC<HeaderProps> = ({ user, onSignOut }) => {
       .slice(0, 2);
   };
 
-  // Primary categories to show directly in header - removed Communication and Tools
+  // Primary categories to show directly in header - removed Communication, Tools, and Game
   const primaryCategories = [
-    { name: 'Game', path: '/category/game' }
+    // Empty array - all categories moved to mega menu
   ];
 
   // Mobile-focused navigation items
@@ -64,17 +63,6 @@ const Header: React.FC<HeaderProps> = ({ user, onSignOut }) => {
 
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center space-x-6">
-            {/* Primary Categories */}
-            {primaryCategories.map(category => (
-              <Link 
-                key={category.name}
-                to={category.path} 
-                className="text-gray-700 hover:text-blue-600 transition-colors font-medium"
-              >
-                {category.name}
-              </Link>
-            ))}
-
             {/* Trending Link */}
             <Link 
               to="/trending" 
