@@ -16,24 +16,51 @@ const AppStats: React.FC<AppStatsProps> = ({ app }) => {
 
   const trendingScore = app.like_count + app.view_count + app.review_count * 2;
 
+  const stats = [
+    {
+      icon: Heart,
+      value: formatNumber(app.like_count),
+      color: 'hover:text-red-500 hover:bg-red-50',
+      iconColor: 'text-red-500',
+      label: 'Likes'
+    },
+    {
+      icon: Eye,
+      value: formatNumber(app.view_count),
+      color: 'hover:text-blue-500 hover:bg-blue-50',
+      iconColor: 'text-blue-500',
+      label: 'Views'
+    },
+    {
+      icon: Star,
+      value: formatNumber(app.review_count),
+      color: 'hover:text-yellow-500 hover:bg-yellow-50',
+      iconColor: 'text-yellow-500',
+      label: 'Reviews'
+    },
+    {
+      icon: TrendingUp,
+      value: formatNumber(trendingScore),
+      color: 'hover:text-green-500 hover:bg-green-50',
+      iconColor: 'text-green-600',
+      label: 'Trending Score'
+    }
+  ];
+
   return (
-    <div className="flex items-center space-x-4 lg:space-x-6 text-sm text-gray-500">
-      <div className="flex items-center space-x-1.5 hover:text-red-500 transition-colors">
-        <Heart className="w-4 h-4" />
-        <span className="font-medium">{formatNumber(app.like_count)}</span>
-      </div>
-      <div className="flex items-center space-x-1.5 hover:text-blue-500 transition-colors">
-        <Eye className="w-4 h-4" />
-        <span className="font-medium">{formatNumber(app.view_count)}</span>
-      </div>
-      <div className="flex items-center space-x-1.5 hover:text-yellow-500 transition-colors">
-        <Star className="w-4 h-4" />
-        <span className="font-medium">{formatNumber(app.review_count)}</span>
-      </div>
-      <div className="flex items-center space-x-1.5 hover:text-green-500 transition-colors">
-        <TrendingUp className="w-4 h-4" />
-        <span className="font-medium text-green-600">{formatNumber(trendingScore)}</span>
-      </div>
+    <div className="flex items-center space-x-1 lg:space-x-2 text-sm">
+      {stats.map((stat, index) => (
+        <div 
+          key={index}
+          className={`group flex items-center space-x-1.5 px-2 py-1 rounded-lg transition-all duration-300 cursor-pointer ${stat.color}`}
+          title={stat.label}
+        >
+          <stat.icon className={`w-4 h-4 transition-all duration-300 ${stat.iconColor} group-hover:scale-110`} />
+          <span className="font-semibold text-gray-700 group-hover:text-current">
+            {stat.value}
+          </span>
+        </div>
+      ))}
     </div>
   );
 };

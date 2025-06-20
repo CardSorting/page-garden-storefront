@@ -1,7 +1,7 @@
 
 import React from 'react';
 import { Button } from '@/components/ui/button';
-import { Heart, Github, ExternalLink, Share } from 'lucide-react';
+import { Heart, Github, ExternalLink, Share, Bookmark, Eye } from 'lucide-react';
 import { App } from '@/hooks/useApps';
 import { useAppInteractions } from '@/hooks/useAppInteractions';
 import { useToast } from '@/hooks/use-toast';
@@ -30,7 +30,6 @@ const AppActions: React.FC<AppActionsProps> = ({ app, user }) => {
           url: url,
         });
       } catch (error) {
-        // Fallback to clipboard
         await navigator.clipboard.writeText(url);
         toast({
           title: "Link copied!",
@@ -46,49 +45,88 @@ const AppActions: React.FC<AppActionsProps> = ({ app, user }) => {
     }
   };
 
+  const buttons = [
+    {
+      variant: isLiked ? "default" : "outline" as const,
+      onClick: handleLikeClick,
+      disabled: isToggling,
+      className: `group relative overflow-hidden transition-all duration-300 ${
+        isLiked 
+          ? 'bg-gradient-to-r from-red-500 to-pink-500 hover:from-red-600 hover:to-pink-600 text-white shadow-lg hover:shadow-red-200' 
+          : 'hover:bg-red-50 hover:border-red-300 hover:text-red-600 hover:shadow-md'
+      }`,
+      icon: Heart,
+      iconClassName: `w-4 h-4 mr-1 transition-all duration-300 group-hover:scale-110 ${isLiked ? 'fill-current' : ''}`,
+      text: isLiked ? 'Liked' : 'Like',
+      show: !!user
+    },
+    {
+      variant: "outline" as const,
+      asChild: true,
+      href: app.github_url,
+      className: "group hover:bg-gray-900 hover:text-white hover:border-gray-900 transition-all duration-300 hover:shadow-lg",
+      icon: Github,
+      iconClassName: "w-4 h-4 mr-1 group-hover:scale-110 transition-all duration-300",
+      text: "Code",
+      show: true
+    },
+    {
+      variant: "outline" as const,
+      asChild: true,
+      href: app.demo_url,
+      className: "group hover:bg-gradient-to-r hover:from-blue-500 hover:to-blue-600 hover:text-white hover:border-blue-500 transition-all duration-300 hover:shadow-lg hover:shadow-blue-200",
+      icon: ExternalLink,
+      iconClassName: "w-4 h-4 mr-1 group-hover:scale-110 transition-all duration-300",
+      text: "Demo",
+      show: !!app.demo_url
+    },
+    {
+      variant: "outline" as const,
+      onClick: handleShare,
+      className: "group hover:bg-gradient-to-r hover:from-green-500 hover:to-emerald-500 hover:text-white hover:border-green-500 transition-all duration-300 hover:shadow-lg hover:shadow-green-200",
+      icon: Share,
+      iconClassName: "w-4 h-4 group-hover:scale-110 transition-all duration-300",
+      text: "",
+      show: true
+    }
+  ];
+
   return (
     <div className="flex items-center space-x-2">
-      {user && (
-        <Button
-          variant={isLiked ? "default" : "outline"}
-          size="sm"
-          onClick={handleLikeClick}
-          disabled={isToggling}
-          className={`px-3 transition-all duration-200 ${
-            isLiked 
-              ? 'bg-red-500 hover:bg-red-600 text-white' 
-              : 'hover:bg-red-50 hover:border-red-200 hover:text-red-600'
-          }`}
-        >
-          <Heart className={`w-4 h-4 mr-1 ${isLiked ? 'fill-current' : ''}`} />
-          <span className="hidden lg:inline">{isLiked ? 'Liked' : 'Like'}</span>
-        </Button>
-      )}
-      
-      <Button variant="outline" size="sm" asChild className="hover:bg-gray-50">
-        <a href={app.github_url} target="_blank" rel="noopener noreferrer">
-          <Github className="w-4 h-4 mr-1" />
-          <span className="hidden lg:inline">Code</span>
-        </a>
-      </Button>
+      {buttons.map((button, index) => {
+        if (!button.show) return null;
+        
+        if (button.asChild) {
+          return (
+            <Button
+              key={index}
+              variant={button.variant}
+              size="sm"
+              asChild
+              className={button.className}
+            >
+              <a href={button.href} target="_blank" rel="noopener noreferrer">
+                <button.icon className={button.iconClassName} />
+                <span className="hidden lg:inline">{button.text}</span>
+              </a>
+            </Button>
+          );
+        }
 
-      {app.demo_url && (
-        <Button variant="outline" size="sm" asChild className="hover:bg-blue-50 hover:border-blue-200 hover:text-blue-600">
-          <a href={app.demo_url} target="_blank" rel="noopener noreferrer">
-            <ExternalLink className="w-4 h-4 mr-1" />
-            <span className="hidden lg:inline">Demo</span>
-          </a>
-        </Button>
-      )}
-
-      <Button 
-        variant="outline" 
-        size="sm" 
-        onClick={handleShare}
-        className="hover:bg-green-50 hover:border-green-200 hover:text-green-600"
-      >
-        <Share className="w-4 h-4" />
-      </Button>
+        return (
+          <Button
+            key={index}
+            variant={button.variant}
+            size="sm"
+            onClick={button.onClick}
+            disabled={button.disabled}
+            className={button.className}
+          >
+            <button.icon className={button.iconClassName} />
+            {button.text && <span className="hidden lg:inline">{button.text}</span>}
+          </Button>
+        );
+      })}
     </div>
   );
 };
