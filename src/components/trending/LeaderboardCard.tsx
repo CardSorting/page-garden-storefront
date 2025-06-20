@@ -33,39 +33,62 @@ const LeaderboardCard: React.FC<LeaderboardCardProps> = ({
         <div className="absolute -inset-1 bg-gradient-to-r from-yellow-400 via-orange-500 to-red-500 rounded-lg opacity-20 blur-md animate-pulse"></div>
       )}
       
-      <CardContent className="relative p-4 lg:p-6 z-10">
-        <div className="flex items-start space-x-3 lg:space-x-4">
-          <div className="flex-shrink-0 relative">
-            <RankBadge rank={rank} />
-            {/* Rank glow */}
-            {rank <= 3 && (
-              <div className="absolute inset-0 bg-gradient-to-r from-yellow-400 to-orange-500 rounded-full opacity-30 blur-lg scale-150 animate-pulse"></div>
-            )}
-          </div>
-          
-          <div className="flex-shrink-0 relative group">
-            <AppImage imageUrl={app.image_url} name={app.name} />
-            {/* Image hover effect */}
-            <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-lg"></div>
-          </div>
-          
-          <div className="flex-1 min-w-0">
-            <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between">
-              <div className="flex-1 min-w-0">
-                <AppHeader app={app} showTrendingBadge={showTrendingBadge} />
-                
-                <p className="text-gray-600 text-sm mb-3 line-clamp-2 lg:line-clamp-1 leading-relaxed">
-                  {app.description}
-                </p>
-
-                <DeveloperInfo app={app} />
+      <CardContent className="relative p-3 lg:p-6 z-10">
+        {/* Mobile Layout - Simplified */}
+        <div className="lg:hidden">
+          <div className="flex items-center space-x-3">
+            <div className="flex-shrink-0 relative">
+              <RankBadge rank={rank} />
+            </div>
+            
+            <div className="flex-shrink-0 relative group">
+              <AppImage imageUrl={app.image_url} name={app.name} />
+            </div>
+            
+            <div className="flex-1 min-w-0">
+              <AppHeader app={app} showTrendingBadge={showTrendingBadge} />
+              <div className="mt-2">
+                <AppStats app={app} />
               </div>
             </div>
+          </div>
+        </div>
 
-            <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between mt-4 space-y-3 lg:space-y-0">
-              <AppStats app={app} />
-              <div className="flex-shrink-0">
-                <AppActions app={app} user={user} />
+        {/* Desktop Layout - Full */}
+        <div className="hidden lg:block">
+          <div className="flex items-start space-x-3 lg:space-x-4">
+            <div className="flex-shrink-0 relative">
+              <RankBadge rank={rank} />
+              {/* Rank glow */}
+              {rank <= 3 && (
+                <div className="absolute inset-0 bg-gradient-to-r from-yellow-400 to-orange-500 rounded-full opacity-30 blur-lg scale-150 animate-pulse"></div>
+              )}
+            </div>
+            
+            <div className="flex-shrink-0 relative group">
+              <AppImage imageUrl={app.image_url} name={app.name} />
+              {/* Image hover effect */}
+              <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-lg"></div>
+            </div>
+            
+            <div className="flex-1 min-w-0">
+              <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between">
+                <div className="flex-1 min-w-0">
+                  <AppHeader app={app} showTrendingBadge={showTrendingBadge} />
+                  
+                  <p className="text-gray-600 text-sm mb-3 line-clamp-2 lg:line-clamp-1 leading-relaxed">
+                    {app.description}
+                  </p>
+
+                  <DeveloperInfo app={app} />
+                </div>
+              </div>
+
+              <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between mt-4 space-y-3 lg:space-y-0">
+                <AppStats app={app} />
+                <div className="flex-shrink-0">
+                  <AppActions app={app} user={user} />
+                </div>
               </div>
             </div>
           </div>
