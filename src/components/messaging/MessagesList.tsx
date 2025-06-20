@@ -1,18 +1,13 @@
 
 import React, { useEffect, useRef } from 'react';
-import { DirectMessage } from '@/hooks/useMessages';
+import { DirectMessage, MessageUser } from '@/types/messaging';
 import { useAuth } from '@/contexts/AuthContext';
 import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
 import { cn } from '@/lib/utils';
 
 interface MessagesListProps {
   messages: DirectMessage[];
-  otherUser: {
-    id: string;
-    full_name?: string;
-    username?: string;
-    avatar_url?: string;
-  };
+  otherUser: MessageUser;
 }
 
 const MessagesList = ({ messages, otherUser }: MessagesListProps) => {

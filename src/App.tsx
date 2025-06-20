@@ -17,7 +17,7 @@ import Messages from "./pages/Messages";
 import PostDetails from "./pages/PostDetails";
 import AdminDashboard from "./pages/AdminDashboard";
 import AppInvestigation from "./pages/AppInvestigation";
-import NotFound from "./pages/NotFoun";
+import NotFound from "./pages/NotFound";
 import Categories from "./pages/Categories";
 import Category from "./pages/Category";
 import Trending from "./pages/Trending";

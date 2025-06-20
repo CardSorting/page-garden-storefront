@@ -1,6 +1,6 @@
 
 import React from 'react';
-import { MessageConversation } from '@/hooks/useMessages';
+import { MessageConversation } from '@/types/messaging';
 import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
