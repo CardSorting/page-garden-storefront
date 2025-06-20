@@ -5,7 +5,7 @@ import LeaderboardSkeleton from './LeaderboardSkeleton';
 import { App } from '@/hooks/useApps';
 import { TimeFilter, SortFilter } from '@/pages/Trending';
 import { Alert, AlertDescription } from '@/components/ui/alert';
-import { Trophy } from 'lucide-react';
+import { Trophy, Search } from 'lucide-react';
 
 interface LeaderboardListProps {
   apps: App[];
@@ -13,6 +13,7 @@ interface LeaderboardListProps {
   timeFilter: TimeFilter;
   sortFilter: SortFilter;
   selectedCategory: string;
+  searchQuery?: string;
   user: any;
 }
 
@@ -22,10 +23,22 @@ const LeaderboardList: React.FC<LeaderboardListProps> = ({
   timeFilter,
   sortFilter,
   selectedCategory,
+  searchQuery = '',
   user
 }) => {
   const filteredAndSortedApps = useMemo(() => {
     let filtered = apps;
+
+    // Filter by search query
+    if (searchQuery.trim()) {
+      const query = searchQuery.toLowerCase().trim();
+      filtered = filtered.filter(app => 
+        app.name.toLowerCase().includes(query) ||
+        app.description.toLowerCase().includes(query) ||
+        app.category.toLowerCase().includes(query) ||
+        app.owner?.name?.toLowerCase().includes(query)
+      );
+    }
 
     // Filter by category
     if (selectedCategory !== 'all') {
@@ -80,7 +93,7 @@ const LeaderboardList: React.FC<LeaderboardListProps> = ({
     });
 
     return sorted;
-  }, [apps, timeFilter, sortFilter, selectedCategory]);
+  }, [apps, timeFilter, sortFilter, selectedCategory, searchQuery]);
 
   if (isLoading) {
     return (
@@ -93,18 +106,31 @@ const LeaderboardList: React.FC<LeaderboardListProps> = ({
   }
 
   if (filteredAndSortedApps.length === 0) {
+    const hasSearchQuery = searchQuery.trim().length > 0;
+    
     return (
-      <Alert>
-        <Trophy className="h-4 w-4" />
-        <AlertDescription>
-          No apps found for the selected filters. Try adjusting your criteria.
+      <Alert className="border-amber-200 bg-amber-50">
+        {hasSearchQuery ? <Search className="h-4 w-4" /> : <Trophy className="h-4 w-4" />}
+        <AlertDescription className="text-amber-800">
+          {hasSearchQuery 
+            ? `No apps found matching "${searchQuery}". Try adjusting your search or filters.`
+            : 'No apps found for the selected filters. Try adjusting your criteria.'
+          }
         </AlertDescription>
       </Alert>
     );
   }
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-3 lg:space-y-4">
+      {/* Results count */}
+      <div className="flex items-center justify-between mb-4">
+        <p className="text-sm text-gray-600">
+          Showing {filteredAndSortedApps.length} app{filteredAndSortedApps.length !== 1 ? 's' : ''}
+          {searchQuery && ` for "${searchQuery}"`}
+        </p>
+      </div>
+
       {filteredAndSortedApps.map((app, index) => (
         <LeaderboardCard
           key={app.id}
