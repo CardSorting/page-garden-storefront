@@ -97,9 +97,11 @@ const EnhancedHeroSection: React.FC<EnhancedHeroSectionProps> = ({
               </Button>
             )}
             
-            <Button variant="ghost" size="lg" className="text-white border-white/30 hover:bg-white/20 font-semibold px-8 py-3 rounded-xl transition-all duration-300">
-              <TrendingUp className="w-5 h-5 mr-2" />
-              Explore Trending
+            <Button asChild variant="ghost" size="lg" className="text-white border-white/30 hover:bg-white/20 font-semibold px-8 py-3 rounded-xl transition-all duration-300">
+              <Link to="/trending">
+                <TrendingUp className="w-5 h-5 mr-2" />
+                Explore Trending
+              </Link>
             </Button>
           </div>
         </div>
