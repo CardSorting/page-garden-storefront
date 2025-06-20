@@ -1,4 +1,3 @@
-
 import React from 'react';
 import { Search, Sparkles, TrendingUp, Users, Heart } from 'lucide-react';
 import { Input } from "@/components/ui/input";
@@ -41,7 +40,7 @@ const EnhancedHeroSection: React.FC<EnhancedHeroSectionProps> = ({
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6 leading-tight">
             Build in Public.
             <span className="block bg-gradient-to-r from-yellow-300 to-orange-300 bg-clip-text text-transparent">
-              Ship with Pride.
+              Ship for the Fun of it.
             </span>
           </h1>
           
