@@ -1,3 +1,4 @@
+
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Menu, X, Plus, LogOut, User, Grid3X3, Egg, ChevronDown, TrendingUp } from 'lucide-react';
@@ -36,10 +37,8 @@ const Header: React.FC<HeaderProps> = ({ user, onSignOut }) => {
       .slice(0, 2);
   };
 
-  // Primary categories to show directly in header
+  // Primary categories to show directly in header - removed Communication and Tools
   const primaryCategories = [
-    { name: 'Tools', path: '/category/tools' },
-    { name: 'Communication', path: '/category/communication' },
     { name: 'Game', path: '/category/game' }
   ];
 
@@ -88,7 +87,7 @@ const Header: React.FC<HeaderProps> = ({ user, onSignOut }) => {
             <NavigationMenu>
               <NavigationMenuList>
                 <NavigationMenuItem>
-                  <NavigationMenuTrigger className="text-gray-700 hover:text-blue-600 transition-colors font-medium">
+                  <NavigationMenuTrigger className="text-gray-700 hover:text-blue-600 transition-colors font-medium bg-transparent hover:bg-transparent data-[state=open]:bg-transparent">
                     More Categories
                   </NavigationMenuTrigger>
                   <NavigationMenuContent>
