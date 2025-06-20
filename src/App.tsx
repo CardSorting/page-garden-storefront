@@ -13,10 +13,11 @@ import AppListing from "./pages/AppListing";
 import AppIframe from "./pages/AppIframe";
 import Profile from "./pages/Profile";
 import Badges from "./pages/Badges";
+import Messages from "./pages/Messages";
 import PostDetails from "./pages/PostDetails";
 import AdminDashboard from "./pages/AdminDashboard";
 import AppInvestigation from "./pages/AppInvestigation";
-import NotFound from "./pages/NotFound";
+import NotFound from "./pages/NotFoun";
 import Categories from "./pages/Categories";
 import Category from "./pages/Category";
 import Trending from "./pages/Trending";
@@ -43,6 +44,7 @@ const App = () => (
             <Route path="/profile" element={<Profile />} />
             <Route path="/profile/:userId" element={<Profile />} />
             <Route path="/badges" element={<Badges />} />
+            <Route path="/messages" element={<Messages />} />
             <Route 
               path="/dashboard" 
               element={

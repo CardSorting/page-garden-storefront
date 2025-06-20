@@ -281,6 +281,92 @@ export type Database = {
           },
         ]
       }
+      direct_messages: {
+        Row: {
+          attachment_url: string | null
+          content: string
+          created_at: string
+          id: string
+          is_deleted_by_recipient: boolean | null
+          is_deleted_by_sender: boolean | null
+          is_read: boolean | null
+          message_type: string | null
+          recipient_id: string
+          sender_id: string
+          updated_at: string
+        }
+        Insert: {
+          attachment_url?: string | null
+          content: string
+          created_at?: string
+          id?: string
+          is_deleted_by_recipient?: boolean | null
+          is_deleted_by_sender?: boolean | null
+          is_read?: boolean | null
+          message_type?: string | null
+          recipient_id: string
+          sender_id: string
+          updated_at?: string
+        }
+        Update: {
+          attachment_url?: string | null
+          content?: string
+          created_at?: string
+          id?: string
+          is_deleted_by_recipient?: boolean | null
+          is_deleted_by_sender?: boolean | null
+          is_read?: boolean | null
+          message_type?: string | null
+          recipient_id?: string
+          sender_id?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      message_conversations: {
+        Row: {
+          created_at: string
+          id: string
+          last_message_at: string | null
+          last_message_id: string | null
+          updated_at: string
+          user1_id: string
+          user1_unread_count: number | null
+          user2_id: string
+          user2_unread_count: number | null
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          last_message_at?: string | null
+          last_message_id?: string | null
+          updated_at?: string
+          user1_id: string
+          user1_unread_count?: number | null
+          user2_id: string
+          user2_unread_count?: number | null
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          last_message_at?: string | null
+          last_message_id?: string | null
+          updated_at?: string
+          user1_id?: string
+          user1_unread_count?: number | null
+          user2_id?: string
+          user2_unread_count?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "message_conversations_last_message_id_fkey"
+            columns: ["last_message_id"]
+            isOneToOne: false
+            referencedRelation: "direct_messages"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       profiles: {
         Row: {
           avatar_url: string | null
@@ -483,6 +569,10 @@ export type Database = {
           _role: Database["public"]["Enums"]["app_role"]
         }
         Returns: boolean
+      }
+      mark_messages_as_read: {
+        Args: { conversation_user_id: string }
+        Returns: undefined
       }
     }
     Enums: {
