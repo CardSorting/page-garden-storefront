@@ -1,7 +1,6 @@
-
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Menu, X, Plus, LogOut, User, Grid3X3, Egg, ChevronDown } from 'lucide-react';
+import { Menu, X, Plus, LogOut, User, Grid3X3, Egg, ChevronDown, TrendingUp } from 'lucide-react';
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import {
@@ -47,6 +46,7 @@ const Header: React.FC<HeaderProps> = ({ user, onSignOut }) => {
   // Mobile-focused navigation items
   const mobileNavItems = [
     { name: 'Browse All Apps', path: '/', icon: Grid3X3 },
+    { name: 'Trending', path: '/trending', icon: TrendingUp },
     { name: 'Categories', path: '/categories', icon: Menu },
     { name: 'My Profile', path: user ? '/profile' : '/auth', icon: User },
   ];
@@ -75,6 +75,14 @@ const Header: React.FC<HeaderProps> = ({ user, onSignOut }) => {
                 {category.name}
               </Link>
             ))}
+
+            {/* Trending Link */}
+            <Link 
+              to="/trending" 
+              className="text-gray-700 hover:text-blue-600 transition-colors font-medium"
+            >
+              Trending
+            </Link>
 
             {/* Categories Mega Menu */}
             <NavigationMenu>

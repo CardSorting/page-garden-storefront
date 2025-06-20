@@ -1,3 +1,4 @@
+
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -18,6 +19,7 @@ import AppInvestigation from "./pages/AppInvestigation";
 import NotFound from "./pages/NotFound";
 import Categories from "./pages/Categories";
 import Category from "./pages/Category";
+import Trending from "./pages/Trending";
 
 const queryClient = new QueryClient();
 
@@ -34,6 +36,7 @@ const App = () => (
             <Route path="/submit-app" element={<SubmitApp />} />
             <Route path="/categories" element={<Categories />} />
             <Route path="/category/:category" element={<Category />} />
+            <Route path="/trending" element={<Trending />} />
             <Route path="/app/:slug" element={<AppIframe />} />
             <Route path="/app/:slug/details" element={<AppListing />} />
             <Route path="/post/:slug" element={<PostDetails />} />
