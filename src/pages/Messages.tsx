@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { Link } from 'react-router-dom';
@@ -91,7 +90,7 @@ const Messages = () => {
   };
 
   return (
-    <ProfileLayout>
+    <ProfileLayout hideRightSidebar={true}>
       <div className="h-screen flex flex-col">
         {/* Header */}
         <div className="border-b border-gray-200 p-4 bg-white">
