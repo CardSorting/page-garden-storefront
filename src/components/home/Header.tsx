@@ -48,7 +48,7 @@ const Header: React.FC<HeaderProps> = ({ user, onSignOut }) => {
   const mobileNavItems = [
     { name: 'Browse All Apps', path: '/', icon: Grid3X3 },
     { name: 'Categories', path: '/categories', icon: Menu },
-    { name: 'My Profile', path: '/profile', icon: User },
+    { name: 'My Profile', path: user ? '/profile' : '/auth', icon: User },
   ];
 
   return (
@@ -90,7 +90,7 @@ const Header: React.FC<HeaderProps> = ({ user, onSignOut }) => {
               </NavigationMenuList>
             </NavigationMenu>
 
-            <Link to="/profile" className="text-gray-700 hover:text-blue-600 transition-colors font-medium">
+            <Link to={user ? "/profile" : "/auth"} className="text-gray-700 hover:text-blue-600 transition-colors font-medium">
               My Profile
             </Link>
           </nav>
