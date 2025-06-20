@@ -44,6 +44,13 @@ const Header: React.FC<HeaderProps> = ({ user, onSignOut }) => {
     { name: 'Game', path: '/category/game' }
   ];
 
+  // Mobile-focused navigation items
+  const mobileNavItems = [
+    { name: 'Browse All Apps', path: '/', icon: Grid3X3 },
+    { name: 'Categories', path: '/categories', icon: Menu },
+    { name: 'My Profile', path: '/profile', icon: User },
+  ];
+
   return (
     <header className="bg-white shadow-sm border-b">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -143,108 +150,56 @@ const Header: React.FC<HeaderProps> = ({ user, onSignOut }) => {
           </div>
         </div>
 
-        {/* Mobile menu */}
+        {/* Mobile menu - Simplified and focused */}
         {mobileMenuOpen && (
-          <div className="md:hidden py-4 border-t">
-            <div className="flex flex-col space-y-4">
-              {/* All categories in mobile menu */}
-              <Link 
-                to="/category/portfolio" 
-                className="text-gray-700 hover:text-blue-600 transition-colors font-medium"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                Portfolio
-              </Link>
-              <Link 
-                to="/category/productivity" 
-                className="text-gray-700 hover:text-blue-600 transition-colors font-medium"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                Productivity
-              </Link>
-              <Link 
-                to="/category/utility" 
-                className="text-gray-700 hover:text-blue-600 transition-colors font-medium"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                Utility
-              </Link>
-              <Link 
-                to="/category/game" 
-                className="text-gray-700 hover:text-blue-600 transition-colors font-medium"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                Game
-              </Link>
-              <Link 
-                to="/category/education" 
-                className="text-gray-700 hover:text-blue-600 transition-colors font-medium"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                Education
-              </Link>
-              <Link 
-                to="/category/ai-and-ml" 
-                className="text-gray-700 hover:text-blue-600 transition-colors font-medium"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                AI & ML
-              </Link>
-              <Link 
-                to="/category/bots-and-more" 
-                className="text-gray-700 hover:text-blue-600 transition-colors font-medium"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                Bots & More
-              </Link>
-              <Link 
-                to="/category/tools" 
-                className="text-gray-700 hover:text-blue-600 transition-colors font-medium"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                Tools
-              </Link>
-              <Link 
-                to="/category/communication" 
-                className="text-gray-700 hover:text-blue-600 transition-colors font-medium"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                Communication
-              </Link>
-              <Link 
-                to="/category/entertainment" 
-                className="text-gray-700 hover:text-blue-600 transition-colors font-medium"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                Entertainment
-              </Link>
-              <Link 
-                to="/category/art-and-design" 
-                className="text-gray-700 hover:text-blue-600 transition-colors font-medium"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                Art & Design
-              </Link>
+          <div className="md:hidden py-4 border-t bg-white">
+            <div className="flex flex-col space-y-1">
+              {/* Main navigation items */}
+              {mobileNavItems.map((item) => {
+                const IconComponent = item.icon;
+                return (
+                  <Link 
+                    key={item.name}
+                    to={item.path} 
+                    className="flex items-center space-x-3 px-3 py-3 rounded-lg text-gray-700 hover:bg-gray-50 hover:text-blue-600 transition-colors font-medium"
+                    onClick={() => setMobileMenuOpen(false)}
+                  >
+                    <IconComponent className="w-5 h-5" />
+                    <span>{item.name}</span>
+                  </Link>
+                );
+              })}
               
-              <Link 
-                to="/profile" 
-                className="text-gray-700 hover:text-blue-600 transition-colors font-medium"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                My Profile
-              </Link>
+              {/* Divider */}
+              <div className="border-t border-gray-200 my-2"></div>
+              
+              {/* Quick category access */}
+              <div className="px-3 py-2">
+                <p className="text-sm font-semibold text-gray-500 mb-2">Popular Categories</p>
+                <div className="grid grid-cols-2 gap-2">
+                  {primaryCategories.map(category => (
+                    <Link 
+                      key={category.name}
+                      to={category.path} 
+                      className="text-sm text-gray-600 hover:text-blue-600 transition-colors py-1"
+                      onClick={() => setMobileMenuOpen(false)}
+                    >
+                      {category.name}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+
+              {/* Divider */}
+              <div className="border-t border-gray-200 my-2"></div>
+              
+              {/* Auth section */}
               {user ? (
-                <>
+                <div className="px-3 space-y-2">
                   <Link to="/submit-app" onClick={() => setMobileMenuOpen(false)}>
                     <Button variant="default" size="sm" className="w-full justify-start">
                       <Plus className="w-4 h-4 mr-2" />
                       Submit App
-                    </Button>
-                  </Link>
-                  <Link to="/profile" onClick={() => setMobileMenuOpen(false)}>
-                    <Button variant="ghost" size="sm" className="w-full justify-start">
-                      <User className="w-4 h-4 mr-2" />
-                      Profile
                     </Button>
                   </Link>
                   <Button 
@@ -259,13 +214,15 @@ const Header: React.FC<HeaderProps> = ({ user, onSignOut }) => {
                     <LogOut className="w-4 h-4 mr-2" />
                     Sign Out
                   </Button>
-                </>
+                </div>
               ) : (
-                <Link to="/auth" onClick={() => setMobileMenuOpen(false)}>
-                  <Button variant="default" size="sm" className="w-full">
-                    Sign In
-                  </Button>
-                </Link>
+                <div className="px-3">
+                  <Link to="/auth" onClick={() => setMobileMenuOpen(false)}>
+                    <Button variant="default" size="sm" className="w-full">
+                      Sign In
+                    </Button>
+                  </Link>
+                </div>
               )}
             </div>
           </div>
