@@ -47,7 +47,7 @@ const AppActions: React.FC<AppActionsProps> = ({ app, user }) => {
 
   const buttons = [
     {
-      variant: isLiked ? "default" : "outline" as const,
+      variant: (isLiked ? "default" : "outline") as "default" | "outline",
       onClick: handleLikeClick,
       disabled: isToggling,
       className: `group relative overflow-hidden transition-all duration-300 ${
