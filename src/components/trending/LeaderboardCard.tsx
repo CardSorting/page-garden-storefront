@@ -1,4 +1,3 @@
-
 import React from 'react';
 import { Card, CardContent } from '@/components/ui/card';
 import { App } from '@/hooks/useApps';
@@ -33,34 +32,28 @@ const LeaderboardCard: React.FC<LeaderboardCardProps> = ({
         <div className="absolute -inset-1 bg-gradient-to-r from-yellow-400 via-orange-500 to-red-500 rounded-lg opacity-20 blur-md animate-pulse"></div>
       )}
       
-      <CardContent className="relative p-4 lg:p-6 z-10">
+      <CardContent className="relative p-6 z-10">
         {/* Mobile Layout - Simplified and Vertical */}
         <div className="lg:hidden">
-          <div className="flex flex-col space-y-4">
-            {/* Top row - Rank and Image centered */}
-            <div className="flex items-center justify-between">
-              <div className="flex-shrink-0">
-                <RankBadge rank={rank} />
-              </div>
-              
-              <div className="flex-shrink-0 relative group">
-                <div className="w-20 h-20 rounded-xl overflow-hidden bg-gray-100 shadow-lg">
-                  <img
-                    src={app.image_url || 'https://images.unsplash.com/photo-1551650975-87deedd944c3?w=80&h=80&fit=crop'}
-                    alt={app.name}
-                    className="w-full h-full object-cover"
-                  />
-                </div>
+          <div className="flex flex-col items-center space-y-4">
+            {/* Centered app image */}
+            <div className="relative group">
+              <div className="w-24 h-24 rounded-xl overflow-hidden bg-gray-100 shadow-lg">
+                <img
+                  src={app.image_url || 'https://images.unsplash.com/photo-1551650975-87deedd944c3?w=96&h=96&fit=crop'}
+                  alt={app.name}
+                  className="w-full h-full object-cover"
+                />
               </div>
             </div>
             
             {/* App name - larger and more prominent */}
             <div className="text-center">
-              <h3 className="text-lg font-bold text-gray-900 mb-1 line-clamp-2">
+              <h3 className="text-xl font-bold text-gray-900 mb-2 line-clamp-2">
                 {app.name}
               </h3>
               {showTrendingBadge && (
-                <div className="flex justify-center">
+                <div className="flex justify-center mb-2">
                   <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-red-100 text-red-800">
                     🔥 Hot
                   </span>
@@ -69,7 +62,7 @@ const LeaderboardCard: React.FC<LeaderboardCardProps> = ({
             </div>
             
             {/* Stats - simplified and larger */}
-            <div className="flex justify-center">
+            <div className="flex justify-center w-full">
               <AppStats app={app} />
             </div>
           </div>
