@@ -1,9 +1,8 @@
 
-import { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/contexts/AuthContext';
 import { useToast } from '@/hooks/use-toast';
+import { FlagBlockService } from '@/services/flagBlockService';
 
 export type FlagReason = 'spam' | 'harassment' | 'inappropriate_content' | 'fake_profile' | 'other';
 
@@ -27,17 +26,11 @@ export const useUserFlags = (targetUserId?: string) => {
   const { data: hasUserFlagged, isLoading: isCheckingFlag } = useQuery({
     queryKey: ['user-flag-status', user?.id, targetUserId],
     queryFn: async () => {
-      if (!user || !targetUserId || user.id === targetUserId) return false;
+      if (!user || !targetUserId || !FlagBlockService.canInteractWithUser(user.id, targetUserId)) {
+        return false;
+      }
       
-      const { data, error } = await supabase
-        .from('user_flags')
-        .select('id')
-        .eq('flagger_id', user.id)
-        .eq('flagged_user_id', targetUserId)
-        .single();
-
-      if (error && error.code !== 'PGRST116') throw error;
-      return !!data;
+      return await FlagBlockService.checkUserFlagged(user.id, targetUserId);
     },
     enabled: !!user && !!targetUserId && user.id !== targetUserId
   });
@@ -47,16 +40,12 @@ export const useUserFlags = (targetUserId?: string) => {
     mutationFn: async ({ reason, details }: { reason: FlagReason; details?: string }) => {
       if (!user || !targetUserId) throw new Error('Missing user data');
       
-      const { error } = await supabase
-        .from('user_flags')
-        .insert({
-          flagged_user_id: targetUserId,
-          flagger_id: user.id,
-          reason,
-          details
-        });
-
-      if (error) throw error;
+      await FlagBlockService.flagUser({
+        flaggedUserId: targetUserId,
+        flaggerId: user.id,
+        reason,
+        details
+      });
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['user-flag-status'] });
@@ -80,13 +69,7 @@ export const useUserFlags = (targetUserId?: string) => {
     mutationFn: async () => {
       if (!user || !targetUserId) throw new Error('Missing user data');
       
-      const { error } = await supabase
-        .from('user_flags')
-        .delete()
-        .eq('flagger_id', user.id)
-        .eq('flagged_user_id', targetUserId);
-
-      if (error) throw error;
+      await FlagBlockService.removeFlagFromUser(user.id, targetUserId);
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['user-flag-status'] });
@@ -106,6 +89,14 @@ export const useUserFlags = (targetUserId?: string) => {
   });
 
   const flagUser = (reason: FlagReason, details?: string) => {
+    if (!FlagBlockService.validateFlagReason(reason)) {
+      toast({
+        title: "Error",
+        description: "Invalid flag reason",
+        variant: "destructive"
+      });
+      return;
+    }
     flagUserMutation.mutate({ reason, details });
   };
 
@@ -118,6 +109,6 @@ export const useUserFlags = (targetUserId?: string) => {
     isLoading: isCheckingFlag || flagUserMutation.isPending || removeFlagMutation.isPending,
     flagUser,
     removeFlag,
-    canFlag: !!user && !!targetUserId && user.id !== targetUserId
+    canFlag: !!user && !!targetUserId && FlagBlockService.canInteractWithUser(user.id, targetUserId)
   };
 };

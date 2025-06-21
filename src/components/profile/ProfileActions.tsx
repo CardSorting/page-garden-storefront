@@ -2,17 +2,9 @@
 import React from 'react';
 import FollowButton from './FollowButton';
 import MessageButton from '@/components/messaging/MessageButton';
-import FlagUserDialog from './FlagUserDialog';
-import BlockUserButton from './BlockUserButton';
+import UserModerationActions from './UserModerationActions';
 import { Button } from '@/components/ui/button';
-import { Edit3, MoreHorizontal } from 'lucide-react';
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
+import { Edit3 } from 'lucide-react';
 
 interface ProfileActionsProps {
   isOwnProfile: boolean;
@@ -54,25 +46,10 @@ const ProfileActions: React.FC<ProfileActionsProps> = ({
         />
       )}
       <FollowButton userId={targetUserId} />
-      
-      <DropdownMenu>
-        <DropdownMenuTrigger asChild>
-          <Button variant="outline" size="sm">
-            <MoreHorizontal className="w-4 h-4" />
-          </Button>
-        </DropdownMenuTrigger>
-        <DropdownMenuContent align="end">
-          <FlagUserDialog userId={targetUserId} username={username}>
-            <DropdownMenuItem onSelect={(e) => e.preventDefault()}>
-              Report User
-            </DropdownMenuItem>
-          </FlagUserDialog>
-          <DropdownMenuSeparator />
-          <DropdownMenuItem onSelect={(e) => e.preventDefault()} className="p-0">
-            <BlockUserButton userId={targetUserId} username={username} />
-          </DropdownMenuItem>
-        </DropdownMenuContent>
-      </DropdownMenu>
+      <UserModerationActions 
+        userId={targetUserId} 
+        username={username}
+      />
     </div>
   );
 };

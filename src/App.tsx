@@ -1,3 +1,4 @@
+
 import React from 'react';
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
@@ -6,6 +7,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { AuthProvider } from "@/contexts/AuthContext";
 import { NotificationProvider } from "@/contexts/NotificationContext";
+import { FlagBlockProvider } from "@/contexts/FlagBlockContext";
 import Index from "./pages/Index";
 import Category from "./pages/Category";
 import Categories from "./pages/Categories";
@@ -23,7 +25,7 @@ import PostDetails from "./pages/PostDetails";
 import AppIframe from "./pages/AppIframe";
 import AppInvestigation from "./pages/AppInvestigation";
 import NotFound from "./pages/NotFound";
-import AdminProtectedRoute from "./components/admin/AdminProtectedRoute";
+import { AdminProtectedRoute } from "./components/admin/AdminProtectedRoute";
 
 const queryClient = new QueryClient();
 
@@ -32,35 +34,37 @@ function App() {
     <TooltipProvider>
       <QueryClientProvider client={queryClient}>
         <AuthProvider>
-          <NotificationProvider>
-            <BrowserRouter>
-              <Routes>
-                <Route path="/" element={<Index />} />
-                <Route path="/category/:category" element={<Category />} />
-                <Route path="/categories" element={<Categories />} />
-                <Route path="/trending" element={<Trending />} />
-                <Route path="/app/:id" element={<AppListing />} />
-                <Route path="/submit" element={<SubmitApp />} />
-                <Route path="/auth" element={<Auth />} />
-                <Route path="/profile/:userId?" element={<Profile />} />
-                <Route path="/notifications" element={<Notifications />} />
-                <Route path="/messages" element={<Messages />} />
-                <Route path="/badges" element={<Badges />} />
-                <Route path="/blocked-users" element={<BlockedUsers />} />
-                <Route path="/admin" element={
-                  <AdminProtectedRoute>
-                    <AdminDashboard />
-                  </AdminProtectedRoute>
-                } />
-                <Route path="/post/:id" element={<PostDetails />} />
-                <Route path="/app/:id/iframe" element={<AppIframe />} />
-                <Route path="/app/:id/investigation" element={<AppInvestigation />} />
-                <Route path="*" element={<NotFound />} />
-              </Routes>
-            </BrowserRouter>
-            <Toaster />
-            <Sonner />
-          </NotificationProvider>
+          <FlagBlockProvider>
+            <NotificationProvider>
+              <BrowserRouter>
+                <Routes>
+                  <Route path="/" element={<Index />} />
+                  <Route path="/category/:category" element={<Category />} />
+                  <Route path="/categories" element={<Categories />} />
+                  <Route path="/trending" element={<Trending />} />
+                  <Route path="/app/:id" element={<AppListing />} />
+                  <Route path="/submit" element={<SubmitApp />} />
+                  <Route path="/auth" element={<Auth />} />
+                  <Route path="/profile/:userId?" element={<Profile />} />
+                  <Route path="/notifications" element={<Notifications />} />
+                  <Route path="/messages" element={<Messages />} />
+                  <Route path="/badges" element={<Badges />} />
+                  <Route path="/blocked-users" element={<BlockedUsers />} />
+                  <Route path="/admin" element={
+                    <AdminProtectedRoute>
+                      <AdminDashboard />
+                    </AdminProtectedRoute>
+                  } />
+                  <Route path="/post/:id" element={<PostDetails />} />
+                  <Route path="/app/:id/iframe" element={<AppIframe />} />
+                  <Route path="/app/:id/investigation" element={<AppInvestigation />} />
+                  <Route path="*" element={<NotFound />} />
+                </Routes>
+              </BrowserRouter>
+              <Toaster />
+              <Sonner />
+            </NotificationProvider>
+          </FlagBlockProvider>
         </AuthProvider>
       </QueryClientProvider>
     </TooltipProvider>

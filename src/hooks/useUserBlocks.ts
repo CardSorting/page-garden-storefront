@@ -1,8 +1,8 @@
 
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/contexts/AuthContext';
 import { useToast } from '@/hooks/use-toast';
+import { FlagBlockService } from '@/services/flagBlockService';
 
 export interface UserBlock {
   id: string;
@@ -20,17 +20,11 @@ export const useUserBlocks = (targetUserId?: string) => {
   const { data: isUserBlocked, isLoading: isCheckingBlock } = useQuery({
     queryKey: ['user-block-status', user?.id, targetUserId],
     queryFn: async () => {
-      if (!user || !targetUserId || user.id === targetUserId) return false;
+      if (!user || !targetUserId || !FlagBlockService.canInteractWithUser(user.id, targetUserId)) {
+        return false;
+      }
       
-      const { data, error } = await supabase
-        .from('user_blocks')
-        .select('id')
-        .eq('blocker_id', user.id)
-        .eq('blocked_user_id', targetUserId)
-        .single();
-
-      if (error && error.code !== 'PGRST116') throw error;
-      return !!data;
+      return await FlagBlockService.checkUserBlocked(user.id, targetUserId);
     },
     enabled: !!user && !!targetUserId && user.id !== targetUserId
   });
@@ -41,24 +35,7 @@ export const useUserBlocks = (targetUserId?: string) => {
     queryFn: async () => {
       if (!user) return [];
       
-      const { data, error } = await supabase
-        .from('user_blocks')
-        .select(`
-          id,
-          blocked_user_id,
-          created_at,
-          profiles!user_blocks_blocked_user_id_fkey (
-            id,
-            full_name,
-            username,
-            avatar_url
-          )
-        `)
-        .eq('blocker_id', user.id)
-        .order('created_at', { ascending: false });
-
-      if (error) throw error;
-      return data || [];
+      return await FlagBlockService.getBlockedUsers(user.id);
     },
     enabled: !!user
   });
@@ -68,14 +45,10 @@ export const useUserBlocks = (targetUserId?: string) => {
     mutationFn: async () => {
       if (!user || !targetUserId) throw new Error('Missing user data');
       
-      const { error } = await supabase
-        .from('user_blocks')
-        .insert({
-          blocker_id: user.id,
-          blocked_user_id: targetUserId
-        });
-
-      if (error) throw error;
+      await FlagBlockService.blockUser({
+        blockerId: user.id,
+        blockedUserId: targetUserId
+      });
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['user-block-status'] });
@@ -101,13 +74,7 @@ export const useUserBlocks = (targetUserId?: string) => {
       const targetId = userIdToUnblock || targetUserId;
       if (!targetId) throw new Error('Missing target user ID');
       
-      const { error } = await supabase
-        .from('user_blocks')
-        .delete()
-        .eq('blocker_id', user.id)
-        .eq('blocked_user_id', targetId);
-
-      if (error) throw error;
+      await FlagBlockService.unblockUser(user.id, targetId);
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['user-block-status'] });
@@ -141,6 +108,6 @@ export const useUserBlocks = (targetUserId?: string) => {
     isLoadingBlocked,
     blockUser,
     unblockUser,
-    canBlock: !!user && !!targetUserId && user.id !== targetUserId
+    canBlock: !!user && !!targetUserId && FlagBlockService.canInteractWithUser(user.id, targetUserId)
   };
 };
