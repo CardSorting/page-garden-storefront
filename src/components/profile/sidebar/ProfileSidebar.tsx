@@ -1,4 +1,3 @@
-
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Home, User, Bell, Mail, Bookmark, Egg, Award, Shield, Plus } from 'lucide-react';
@@ -17,12 +16,12 @@ const ProfileSidebar = () => {
     { icon: Bookmark, label: 'Bookmarks', href: '/profile?tab=bookmarks', color: 'from-purple-500 to-violet-500' },
     { icon: Award, label: 'Badges', href: '/badges', color: 'from-pink-500 to-rose-500' },
     { icon: User, label: 'Profile', href: '/profile', color: 'from-indigo-500 to-blue-500' },
-    ...(isAdmin ? [{ icon: Shield, label: 'Dashboard', href: '/dashboard', color: 'from-red-500 to-orange-500' }] : []),
+    ...(isAdmin ? [{ icon: Shield, label: 'Dashboard', href: '/admin', color: 'from-red-500 to-orange-500' }] : []),
   ];
 
   return (
     <div className="w-72 h-screen sticky top-0 bg-white border-r border-gray-200">
-      <div className="p-6 h-full flex flex-col">
+      <div className="p-6 h-full flex flex-column">
         {/* Brand Header - increased size */}
         <div className="mb-8">
           <div className="flex items-center space-x-4 mb-6">
