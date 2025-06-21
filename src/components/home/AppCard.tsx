@@ -23,7 +23,7 @@ const AppCard: React.FC<AppCardProps> = ({ app }) => {
     if ((e.target as HTMLElement).closest('button, a, .category-badge')) {
       return;
     }
-    navigate(`/app/${appSlug}/details`);
+    navigate(`/app/${appSlug}`);
   };
 
   const handleCategoryClick = (e: React.MouseEvent) => {
@@ -122,7 +122,7 @@ const AppCard: React.FC<AppCardProps> = ({ app }) => {
         </div>
 
         <Button asChild size="sm" className="w-full bg-blue-600 hover:bg-blue-700 mt-auto text-xs h-8">
-          <Link to={`/app/${appSlug}`}>
+          <Link to={`/app/${appSlug}`} className="flex items-center space-x-1">
             <ExternalLink className="w-3 h-3 mr-1" />
             Launch App
           </Link>
