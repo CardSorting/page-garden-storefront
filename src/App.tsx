@@ -43,7 +43,7 @@ function App() {
                   <Route path="/categories" element={<Categories />} />
                   <Route path="/trending" element={<Trending />} />
                   <Route path="/app/:slug" element={<AppListing />} />
-                  <Route path="/submit" element={<SubmitApp />} />
+                  <Route path="/submit-app" element={<SubmitApp />} />
                   <Route path="/auth" element={<Auth />} />
                   <Route path="/profile/:userId?" element={<Profile />} />
                   <Route path="/notifications" element={<Notifications />} />
