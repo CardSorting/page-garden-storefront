@@ -1,4 +1,3 @@
-
 import React, { useEffect, useState } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { ArrowLeft, Share, MoreHorizontal, Flag } from 'lucide-react';
@@ -35,13 +34,12 @@ const PostDetails = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Navigate back to app details page using the app slug
+  // Navigate back to the profile of the user who posted
   const handleBackNavigation = () => {
-    if (app) {
-      const appSlug = generateSlug(app.name);
-      navigate(`/app/${appSlug}`);
+    if (app && app.owner?.id) {
+      navigate(`/profile/${app.owner.id}`);
     } else {
-      navigate(-1); // Fallback to browser back if no app found
+      navigate(-1); // Fallback to browser back if no app or owner found
     }
   };
 
