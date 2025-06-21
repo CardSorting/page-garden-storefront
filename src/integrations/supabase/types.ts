@@ -411,6 +411,7 @@ export type Database = {
           avatar_url: string | null
           bio: string | null
           created_at: string | null
+          flag_count: number | null
           follower_count: number | null
           following_count: number | null
           full_name: string | null
@@ -427,6 +428,7 @@ export type Database = {
           avatar_url?: string | null
           bio?: string | null
           created_at?: string | null
+          flag_count?: number | null
           follower_count?: number | null
           following_count?: number | null
           full_name?: string | null
@@ -443,6 +445,7 @@ export type Database = {
           avatar_url?: string | null
           bio?: string | null
           created_at?: string | null
+          flag_count?: number | null
           follower_count?: number | null
           following_count?: number | null
           full_name?: string | null
@@ -547,6 +550,60 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      user_blocks: {
+        Row: {
+          blocked_user_id: string
+          blocker_id: string
+          created_at: string
+          id: string
+        }
+        Insert: {
+          blocked_user_id: string
+          blocker_id: string
+          created_at?: string
+          id?: string
+        }
+        Update: {
+          blocked_user_id?: string
+          blocker_id?: string
+          created_at?: string
+          id?: string
+        }
+        Relationships: []
+      }
+      user_flags: {
+        Row: {
+          created_at: string
+          details: string | null
+          flagged_user_id: string
+          flagger_id: string
+          id: string
+          reason: string
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          details?: string | null
+          flagged_user_id: string
+          flagger_id: string
+          id?: string
+          reason: string
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          details?: string | null
+          flagged_user_id?: string
+          flagger_id?: string
+          id?: string
+          reason?: string
+          status?: string
+          updated_at?: string
+        }
+        Relationships: []
       }
       user_follows: {
         Row: {

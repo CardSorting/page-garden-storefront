@@ -1,20 +1,19 @@
+
 import React, { useState } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
-import { Button } from '@/components/ui/button';
-import { Calendar, MapPin, Globe, Edit3 } from 'lucide-react';
-import FollowButton from './FollowButton';
+import { Calendar, MapPin, Globe } from 'lucide-react';
 import EditProfileDialog from './EditProfileDialog';
 import { BadgeDisplay } from './BadgeDisplay';
-import MessageButton from '@/components/messaging/MessageButton';
 import MessagingDialog from '@/components/messaging/MessagingDialog';
+import ProfileActions from './ProfileActions';
 
 interface ProfileHeaderProps {
   likedCount: number;
   bookmarkedCount: number;
-  userId?: string; // Optional userId for viewing other profiles
+  userId?: string;
 }
 
 const ProfileHeader = ({ likedCount, bookmarkedCount, userId }: ProfileHeaderProps) => {
@@ -61,7 +60,7 @@ const ProfileHeader = ({ likedCount, bookmarkedCount, userId }: ProfileHeaderPro
         
         {/* Profile Info */}
         <div className="px-4 sm:px-6 pb-4 sm:pb-6">
-          {/* Avatar and Follow/Edit/Message Buttons */}
+          {/* Avatar and Actions */}
           <div className="flex items-end justify-between -mt-12 sm:-mt-16 mb-4">
             <div className="relative">
               <Avatar className="w-24 h-24 sm:w-32 sm:h-32 border-4 border-white shadow-lg">
@@ -80,26 +79,14 @@ const ProfileHeader = ({ likedCount, bookmarkedCount, userId }: ProfileHeaderPro
               </div>
             </div>
             
-            <div className="mb-4 flex items-center space-x-2">
-              {isOwnProfile ? (
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={() => setEditDialogOpen(true)}
-                  className="flex items-center space-x-2"
-                >
-                  <Edit3 className="w-4 h-4" />
-                  <span>Edit Profile</span>
-                </Button>
-              ) : targetUserId ? (
-                <>
-                  <MessageButton
-                    userId={targetUserId}
-                    onStartConversation={handleStartConversation}
-                  />
-                  <FollowButton userId={targetUserId} />
-                </>
-              ) : null}
+            <div className="mb-4">
+              <ProfileActions
+                isOwnProfile={isOwnProfile}
+                targetUserId={targetUserId}
+                username={displayProfile?.username}
+                onEditProfile={() => setEditDialogOpen(true)}
+                onStartConversation={handleStartConversation}
+              />
             </div>
           </div>
 
