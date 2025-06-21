@@ -12,7 +12,6 @@ interface ReviewStepProps {
     category: string;
     demo_url: string;
     github_url?: string;
-    technologies: string[];
     screenshots: string[];
     icon_url?: string;
     youtube_url?: string;
@@ -41,8 +40,7 @@ const ReviewStep: React.FC<ReviewStepProps> = ({
       { label: 'App Name', completed: !!formData.name },
       { label: 'Description', completed: !!formData.description },
       { label: 'Category', completed: !!formData.category },
-      { label: 'Demo URL', completed: !!formData.demo_url },
-      { label: 'Technologies', completed: formData.technologies.length > 0 }
+      { label: 'Demo URL', completed: !!formData.demo_url }
     ],
     optional: [
       { label: 'GitHub Repository', completed: !!formData.github_url },
@@ -212,24 +210,6 @@ const ReviewStep: React.FC<ReviewStepProps> = ({
                   </a>
                 </div>
               )}
-            </div>
-          </div>
-
-          <Separator />
-
-          {/* Technologies */}
-          <div className="space-y-3">
-            <h4 className="font-semibold text-gray-900 flex items-center space-x-2">
-              <Code className="w-4 h-4" />
-              <span>Technologies ({formData.technologies.length})</span>
-            </h4>
-            
-            <div className="flex flex-wrap gap-2">
-              {formData.technologies.map((tech, index) => (
-                <Badge key={index} variant="outline" className="bg-white">
-                  {tech}
-                </Badge>
-              ))}
             </div>
           </div>
 

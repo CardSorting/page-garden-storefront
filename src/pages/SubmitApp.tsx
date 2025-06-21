@@ -9,7 +9,6 @@ import { useIsMobile } from '@/hooks/use-mobile';
 import AppDetailsStep from '@/components/submission/AppDetailsStep';
 import RepositoryStep from '@/components/submission/RepositoryStep';
 import MediaStep from '@/components/submission/MediaStep';
-import TechnologiesStep from '@/components/submission/TechnologiesStep';
 import ReviewStep from '@/components/submission/ReviewStep';
 
 const SubmitApp = () => {
@@ -26,7 +25,6 @@ const SubmitApp = () => {
     category: 'Portfolio',
     demo_url: '',
     github_url: '',
-    technologies: [] as string[],
     screenshots: [] as string[],
     icon_url: '',
     youtube_url: ''
@@ -88,8 +86,6 @@ const SubmitApp = () => {
       case 3:
         return true; // Media is optional
       case 4:
-        return formData.technologies.length > 0;
-      case 5:
         return true; // Review step
       default:
         return false;
@@ -125,7 +121,7 @@ const SubmitApp = () => {
         category: formData.category,
         github_url: formData.github_url || formData.demo_url,
         demo_url: formData.demo_url,
-        technologies: formData.technologies,
+        technologies: [],
         screenshots: formData.screenshots,
         icon_url: formData.icon_url || null,
         youtube_url: formData.youtube_url || null,
@@ -165,8 +161,7 @@ const SubmitApp = () => {
     { number: 1, title: "App Details", subtitle: "Name & description", component: AppDetailsStep, icon: "📝" },
     { number: 2, title: "App URL", subtitle: "Demo & repository", component: RepositoryStep, icon: "🔗" },
     { number: 3, title: "Media", subtitle: "Screenshots & videos", component: MediaStep, icon: "📸" },
-    { number: 4, title: "Features", subtitle: "Technologies used", component: TechnologiesStep, icon: "⚡" },
-    { number: 5, title: "Review", subtitle: "Final preview", component: ReviewStep, icon: "👀" }
+    { number: 4, title: "Review", subtitle: "Final preview", component: ReviewStep, icon: "👀" }
   ];
 
   const CurrentStepComponent = steps[currentStep - 1].component;
@@ -359,7 +354,7 @@ const SubmitApp = () => {
           </div>
 
           {/* Floating Action Buttons for Mobile */}
-          {isMobile && currentStep < 5 && (
+          {isMobile && currentStep < 4 && (
             <div className="fixed bottom-6 right-6 z-50">
               <Button
                 onClick={handleNext}
