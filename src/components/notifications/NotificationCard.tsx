@@ -11,7 +11,8 @@ import {
   Star,
   MoreHorizontal,
   Trash2,
-  Eye
+  Eye,
+  Bell
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
