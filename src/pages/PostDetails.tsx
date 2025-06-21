@@ -39,7 +39,7 @@ const PostDetails = () => {
   // Navigate back to app details page
   const handleBackNavigation = () => {
     if (appSlug) {
-      navigate(`/app/${appSlug}/details`);
+      navigate(`/app/${appSlug}`);
     } else {
       navigate(-1); // Fallback to browser back if no app found
     }

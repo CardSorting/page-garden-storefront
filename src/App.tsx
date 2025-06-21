@@ -55,7 +55,7 @@ function App() {
                       <AdminDashboard />
                     </AdminProtectedRoute>
                   } />
-                  <Route path="/post/:id" element={<PostDetails />} />
+                  <Route path="/post/:slug" element={<PostDetails />} />
                   <Route path="/app/:id/iframe" element={<AppIframe />} />
                   <Route path="/app/:id/investigation" element={<AppInvestigation />} />
                   <Route path="*" element={<NotFound />} />
