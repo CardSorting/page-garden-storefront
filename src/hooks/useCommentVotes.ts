@@ -39,7 +39,7 @@ export const useCommentVotes = (commentId: string) => {
 
   // Vote mutation
   const voteMutation = useMutation({
-    mutationFn: async ({ voteType }: { voteType: 'upvote' | 'downvote' }) => {
+    mutationFn: async (voteType: 'upvote' | 'downvote') => {
       if (!user) throw new Error('User must be authenticated');
 
       if (userVote) {
@@ -105,7 +105,7 @@ export const useCommentVotes = (commentId: string) => {
       });
       return;
     }
-    voteMutation.mutate({ voteType });
+    voteMutation.mutate(voteType);
   };
 
   return {

@@ -3,7 +3,6 @@ import React from 'react';
 import { ChevronUp, ChevronDown } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useCommentVotes } from '@/hooks/useCommentVotes';
-import { useFlagBlock } from '@/contexts/FlagBlockContext';
 import { cn } from '@/lib/utils';
 
 interface CommentVotingProps {
@@ -19,10 +18,10 @@ export const CommentVoting: React.FC<CommentVotingProps> = ({
   downvoteCount,
   className
 }) => {
-  const { userVote, vote, isLoading } = useCommentVotes(commentId);
+  const { userVote, vote, isVoting } = useCommentVotes(commentId);
 
   const handleVote = (voteType: 'upvote' | 'downvote') => {
-    vote({ commentId, voteType });
+    vote(voteType);
   };
 
   return (
@@ -31,10 +30,10 @@ export const CommentVoting: React.FC<CommentVotingProps> = ({
         variant="ghost"
         size="sm"
         onClick={() => handleVote('upvote')}
-        disabled={isLoading}
+        disabled={isVoting}
         className={cn(
           "h-6 w-6 p-0 hover:bg-green-50",
-          userVote === 'upvote' && "text-green-600 bg-green-50"
+          userVote?.vote_type === 'upvote' && "text-green-600 bg-green-50"
         )}
       >
         <ChevronUp className="w-4 h-4" />
@@ -48,10 +47,10 @@ export const CommentVoting: React.FC<CommentVotingProps> = ({
         variant="ghost"
         size="sm"
         onClick={() => handleVote('downvote')}
-        disabled={isLoading}
+        disabled={isVoting}
         className={cn(
           "h-6 w-6 p-0 hover:bg-red-50",
-          userVote === 'downvote' && "text-red-600 bg-red-50"
+          userVote?.vote_type === 'downvote' && "text-red-600 bg-red-50"
         )}
       >
         <ChevronDown className="w-4 h-4" />
