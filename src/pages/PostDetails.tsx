@@ -24,7 +24,6 @@ const PostDetails = () => {
   const [isScrolled, setIsScrolled] = useState(false);
 
   const app = slug ? findAppBySlug(apps, slug) : null;
-  const appSlug = app ? generateSlug(app.name) : '';
 
   // Handle scroll for header styling
   useEffect(() => {
@@ -36,10 +35,10 @@ const PostDetails = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Navigate back to app details page
+  // Navigate back to app details page using the actual app ID
   const handleBackNavigation = () => {
-    if (appSlug) {
-      navigate(`/app/${appSlug}`);
+    if (app) {
+      navigate(`/app/${app.id}`);
     } else {
       navigate(-1); // Fallback to browser back if no app found
     }
