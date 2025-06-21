@@ -14,6 +14,7 @@ import AppIframe from "./pages/AppIframe";
 import Profile from "./pages/Profile";
 import Badges from "./pages/Badges";
 import Messages from "./pages/Messages";
+import Notifications from "./pages/Notifications";
 import PostDetails from "./pages/PostDetails";
 import AdminDashboard from "./pages/AdminDashboard";
 import AppInvestigation from "./pages/AppInvestigation";
@@ -45,6 +46,7 @@ const App = () => (
             <Route path="/profile/:userId" element={<Profile />} />
             <Route path="/badges" element={<Badges />} />
             <Route path="/messages" element={<Messages />} />
+            <Route path="/notifications" element={<Notifications />} />
             <Route 
               path="/dashboard" 
               element={
