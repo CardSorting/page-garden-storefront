@@ -1,6 +1,6 @@
 
 import React, { useState, useEffect } from 'react';
-import { MessageCircle, ChevronDown, ChevronUp, Trash2, Send } from 'lucide-react';
+import { MessageCircle, ChevronDown, ChevronUp, Trash2, Send, Flag } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { Card, CardContent } from '@/components/ui/card';
@@ -9,6 +9,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { formatDate } from '@/utils/formatUtils';
 import { cn } from '@/lib/utils';
 import { CommentVoting } from './CommentVoting';
+import FlagCommentDialog from './FlagCommentDialog';
 
 interface CommentThreadProps {
   appId: string;
@@ -244,16 +245,29 @@ export const CommentThread: React.FC<CommentThreadProps> = ({
                                 {formatDate(comment.created_at)}
                               </span>
                             </div>
-                            {user?.id === comment.user_id && (
-                              <Button
-                                variant="ghost"
-                                size="sm"
-                                onClick={() => handleDelete(comment.id)}
-                                className="text-gray-400 hover:text-red-500 p-1 h-auto opacity-0 group-hover:opacity-100 transition-opacity"
-                              >
-                                <Trash2 className="w-3 h-3" />
-                              </Button>
-                            )}
+                            <div className="flex items-center space-x-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                              {user && user.id !== comment.user_id && (
+                                <FlagCommentDialog commentId={comment.id}>
+                                  <Button
+                                    variant="ghost"
+                                    size="sm"
+                                    className="text-gray-400 hover:text-red-500 p-1 h-auto"
+                                  >
+                                    <Flag className="w-3 h-3" />
+                                  </Button>
+                                </FlagCommentDialog>
+                              )}
+                              {user?.id === comment.user_id && (
+                                <Button
+                                  variant="ghost"
+                                  size="sm"
+                                  onClick={() => handleDelete(comment.id)}
+                                  className="text-gray-400 hover:text-red-500 p-1 h-auto"
+                                >
+                                  <Trash2 className="w-3 h-3" />
+                                </Button>
+                              )}
+                            </div>
                           </div>
                           <p className="text-sm text-gray-700 leading-relaxed whitespace-pre-wrap">
                             {comment.content}

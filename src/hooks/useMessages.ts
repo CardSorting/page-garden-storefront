@@ -1,6 +1,7 @@
 
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useAuth } from '@/contexts/AuthContext';
+import { useFlagBlock } from '@/contexts/FlagBlockContext';
 import { useEffect } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { DirectMessage, MessageConversation, MessageType } from '@/types/messaging';
@@ -10,24 +11,34 @@ export * from '@/types/messaging';
 
 export const useMessages = (recipientId?: string) => {
   const { user } = useAuth();
+  const { isUserBlocked, canInteractWithUser } = useFlagBlock();
   const queryClient = useQueryClient();
+
+  // Check if current user can interact with recipient
+  const canMessage = recipientId ? canInteractWithUser(recipientId) : true;
 
   // Get messages for a specific conversation
   const { data: messages = [], isLoading: messagesLoading } = useQuery({
     queryKey: ['messages', user?.id, recipientId],
     queryFn: async (): Promise<DirectMessage[]> => {
-      if (!user?.id || !recipientId) return [];
+      if (!user?.id || !recipientId || !canMessage) return [];
       return messagingService.getMessages(user.id, recipientId);
     },
-    enabled: !!user?.id && !!recipientId
+    enabled: !!user?.id && !!recipientId && canMessage
   });
 
-  // Get all conversations for the current user
+  // Get all conversations for the current user (filtered by blocked users)
   const { data: conversations = [], isLoading: conversationsLoading } = useQuery({
     queryKey: ['conversations', user?.id],
     queryFn: async (): Promise<MessageConversation[]> => {
       if (!user?.id) return [];
-      return messagingService.getConversations(user.id);
+      const allConversations = await messagingService.getConversations(user.id);
+      
+      // Filter out conversations with blocked users
+      return allConversations.filter(conversation => {
+        const otherUserId = conversation.other_user?.id;
+        return otherUserId && !isUserBlocked(otherUserId);
+      });
     },
     enabled: !!user?.id
   });
@@ -41,6 +52,9 @@ export const useMessages = (recipientId?: string) => {
       attachmentUrl?: string;
     }) => {
       if (!user?.id) throw new Error('User not authenticated');
+      if (!canInteractWithUser(recipientId)) {
+        throw new Error('Cannot send message to blocked user');
+      }
 
       return messagingService.sendMessage({
         senderId: user.id,
@@ -116,6 +130,7 @@ export const useMessages = (recipientId?: string) => {
     sendMessage: sendMessageMutation.mutate,
     markAsRead: markAsReadMutation.mutate,
     isSending: sendMessageMutation.isPending,
-    isMarkingRead: markAsReadMutation.isPending
+    isMarkingRead: markAsReadMutation.isPending,
+    canMessage
   };
 };

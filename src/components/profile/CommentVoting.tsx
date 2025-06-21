@@ -3,6 +3,7 @@ import React from 'react';
 import { ChevronUp, ChevronDown } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useCommentVotes } from '@/hooks/useCommentVotes';
+import { useFlagBlock } from '@/contexts/FlagBlockContext';
 import { cn } from '@/lib/utils';
 
 interface CommentVotingProps {
@@ -16,46 +17,41 @@ export const CommentVoting: React.FC<CommentVotingProps> = ({
   commentId,
   upvoteCount,
   downvoteCount,
-  className = ""
+  className
 }) => {
-  const { userVote, vote, isVoting } = useCommentVotes(commentId);
+  const { userVote, vote, isLoading } = useCommentVotes(commentId);
 
-  const netScore = upvoteCount - downvoteCount;
-  const hasUpvoted = userVote?.vote_type === 'upvote';
-  const hasDownvoted = userVote?.vote_type === 'downvote';
+  const handleVote = (voteType: 'upvote' | 'downvote') => {
+    vote({ commentId, voteType });
+  };
 
   return (
     <div className={cn("flex flex-col items-center space-y-1", className)}>
       <Button
         variant="ghost"
         size="sm"
-        onClick={() => vote('upvote')}
-        disabled={isVoting}
+        onClick={() => handleVote('upvote')}
+        disabled={isLoading}
         className={cn(
-          "p-1 h-auto hover:bg-green-50 transition-colors",
-          hasUpvoted && "text-green-600 bg-green-50"
+          "h-6 w-6 p-0 hover:bg-green-50",
+          userVote === 'upvote' && "text-green-600 bg-green-50"
         )}
       >
         <ChevronUp className="w-4 h-4" />
       </Button>
       
-      <span className={cn(
-        "text-sm font-medium px-2 py-1 rounded-full min-w-[28px] text-center",
-        netScore > 0 && "text-green-600 bg-green-50",
-        netScore < 0 && "text-red-600 bg-red-50",
-        netScore === 0 && "text-gray-600 bg-gray-50"
-      )}>
-        {netScore > 0 ? `+${netScore}` : netScore}
+      <span className="text-xs font-medium text-gray-600 min-w-[20px] text-center">
+        {upvoteCount - downvoteCount}
       </span>
       
       <Button
         variant="ghost"
         size="sm"
-        onClick={() => vote('downvote')}
-        disabled={isVoting}
+        onClick={() => handleVote('downvote')}
+        disabled={isLoading}
         className={cn(
-          "p-1 h-auto hover:bg-red-50 transition-colors",
-          hasDownvoted && "text-red-600 bg-red-50"
+          "h-6 w-6 p-0 hover:bg-red-50",
+          userVote === 'downvote' && "text-red-600 bg-red-50"
         )}
       >
         <ChevronDown className="w-4 h-4" />

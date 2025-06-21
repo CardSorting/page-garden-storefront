@@ -1,7 +1,8 @@
+
 import React, { useState } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { Link } from 'react-router-dom';
-import { User, ArrowLeft, MessageCircle } from 'lucide-react';
+import { User, ArrowLeft, MessageCircle, Shield } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import ProfileLayout from '@/components/profile/ProfileLayout';
 import { useMessages } from '@/hooks/useMessages';
@@ -23,7 +24,8 @@ const Messages = () => {
     conversationsLoading,
     sendMessage, 
     markAsRead,
-    isSending 
+    isSending,
+    canMessage 
   } = useMessages(selectedRecipientId);
 
   // Get recipient profile info
@@ -65,7 +67,7 @@ const Messages = () => {
   }
 
   const handleSendMessage = (content: string) => {
-    if (selectedRecipientId) {
+    if (selectedRecipientId && canMessage) {
       sendMessage({
         recipientId: selectedRecipientId,
         content
@@ -158,7 +160,15 @@ const Messages = () => {
                 </div>
 
                 {/* Messages */}
-                {messagesLoading ? (
+                {!canMessage ? (
+                  <div className="flex-1 flex items-center justify-center text-gray-500 bg-gray-50">
+                    <div className="text-center">
+                      <Shield className="w-16 h-16 mx-auto mb-4 opacity-50" />
+                      <h3 className="text-xl font-semibold mb-2">Cannot send messages</h3>
+                      <p>You cannot message this user due to blocking restrictions</p>
+                    </div>
+                  </div>
+                ) : messagesLoading ? (
                   <div className="flex-1 flex items-center justify-center">
                     <div className="text-gray-500">Loading messages...</div>
                   </div>
@@ -173,7 +183,7 @@ const Messages = () => {
                     
                     <MessageInput
                       onSendMessage={handleSendMessage}
-                      disabled={isSending}
+                      disabled={isSending || !canMessage}
                     />
                   </>
                 )}

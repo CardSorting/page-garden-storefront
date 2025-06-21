@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/contexts/AuthContext';
+import { useFlagBlock } from '@/contexts/FlagBlockContext';
 import { toast } from '@/hooks/use-toast';
 
 export interface Comment {
@@ -22,6 +23,7 @@ export interface Comment {
 
 export const useComments = (appId: string) => {
   const { user } = useAuth();
+  const { isUserBlocked } = useFlagBlock();
   const queryClient = useQueryClient();
 
   // Get all comments for this app
@@ -32,6 +34,7 @@ export const useComments = (appId: string) => {
         .from('app_comments')
         .select('*')
         .eq('app_id', appId)
+        .eq('is_deleted', false)
         .order('created_at', { ascending: false });
 
       if (error) throw error;
@@ -43,8 +46,12 @@ export const useComments = (appId: string) => {
         .select('id, username, full_name, avatar_url')
         .in('id', userIds);
 
-      // Combine the data
-      return commentsData.map(comment => {
+      // Filter out comments from blocked users and combine the data
+      const filteredComments = commentsData.filter(comment => {
+        return !isUserBlocked(comment.user_id);
+      });
+
+      return filteredComments.map(comment => {
         const profile = profilesData?.find(p => p.id === comment.user_id);
         return {
           ...comment,
