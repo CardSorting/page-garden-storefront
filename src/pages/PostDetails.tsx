@@ -35,10 +35,11 @@ const PostDetails = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Navigate back to app details page using the actual app ID
+  // Navigate back to app details page using the app slug
   const handleBackNavigation = () => {
     if (app) {
-      navigate(`/app/${app.id}`);
+      const appSlug = generateSlug(app.name);
+      navigate(`/app/${appSlug}`);
     } else {
       navigate(-1); // Fallback to browser back if no app found
     }
