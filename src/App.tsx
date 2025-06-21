@@ -50,7 +50,7 @@ function App() {
                   <Route path="/messages" element={<Messages />} />
                   <Route path="/badges" element={<Badges />} />
                   <Route path="/blocked-users" element={<BlockedUsers />} />
-                  <Route path="/admin" element={
+                  <Route path="/dashboard" element={
                     <AdminProtectedRoute>
                       <AdminDashboard />
                     </AdminProtectedRoute>
