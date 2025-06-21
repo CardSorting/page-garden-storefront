@@ -42,7 +42,7 @@ function App() {
                   <Route path="/category/:category" element={<Category />} />
                   <Route path="/categories" element={<Categories />} />
                   <Route path="/trending" element={<Trending />} />
-                  <Route path="/app/:id" element={<AppListing />} />
+                  <Route path="/app/:slug" element={<AppListing />} />
                   <Route path="/submit" element={<SubmitApp />} />
                   <Route path="/auth" element={<Auth />} />
                   <Route path="/profile/:userId?" element={<Profile />} />
@@ -56,8 +56,8 @@ function App() {
                     </AdminProtectedRoute>
                   } />
                   <Route path="/post/:slug" element={<PostDetails />} />
-                  <Route path="/app/:id/iframe" element={<AppIframe />} />
-                  <Route path="/app/:id/investigation" element={<AppInvestigation />} />
+                  <Route path="/app/:slug/iframe" element={<AppIframe />} />
+                  <Route path="/app/:slug/investigation" element={<AppInvestigation />} />
                   <Route path="*" element={<NotFound />} />
                 </Routes>
               </BrowserRouter>
