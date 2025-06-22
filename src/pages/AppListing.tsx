@@ -19,6 +19,7 @@ import { AppPreview } from '@/components/app-listing/AppPreview';
 import { FlagAppDialog } from '@/components/app-listing/FlagAppDialog';
 import { findAppBySlug, generateSlug } from '@/utils/slugUtils';
 import { GitHubCard } from '@/components/app-listing/GitHubCard';
+import SEO from '@/components/SEO';
 
 const AppListing = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -118,8 +119,70 @@ const AppListing = () => {
     { id: 'details', label: 'Details' }
   ];
 
+  // Generate structured data for the app
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": app.name,
+    "description": app.description,
+    "url": app.demo_url || `${window.location.origin}/app/${appSlug}`,
+    "applicationCategory": app.category,
+    "operatingSystem": "Web Browser",
+    "browserRequirements": "HTML5, JavaScript",
+    "image": app.image_url || '/og-image.png',
+    "author": {
+      "@type": "Person",
+      "name": app.owner?.name || "EggPlays Developer",
+      "url": `${window.location.origin}/profile/${app.owner?.id}`
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "EggPlays",
+      "url": window.location.origin
+    },
+    "aggregateRating": totalReviews > 0 ? {
+      "@type": "AggregateRating",
+      "ratingValue": averageRating,
+      "reviewCount": totalReviews,
+      "bestRating": 5,
+      "worstRating": 1
+    } : undefined,
+    "review": reviews.slice(0, 5).map(review => ({
+      "@type": "Review",
+      "author": {
+        "@type": "Person",
+        "name": review.reviewer?.name || "Anonymous"
+      },
+      "reviewRating": {
+        "@type": "Rating",
+        "ratingValue": review.rating,
+        "bestRating": 5,
+        "worstRating": 1
+      },
+      "reviewBody": review.content,
+      "datePublished": review.created_at
+    })),
+    "softwareVersion": "1.0",
+    "dateCreated": app.created_at,
+    "inLanguage": "en",
+    "isAccessibleForFree": true
+  };
+
+  // Generate optimized meta description
+  const metaDescription = `${app.description.slice(0, 120)}${app.description.length > 120 ? '...' : ''} Play this ${app.category.toLowerCase()} app on EggPlays. ${totalReviews > 0 ? `Rated ${averageRating.toFixed(1)}/5 by ${totalReviews} users.` : 'Join our gaming community!'}`;
+
   return (
-    <div className="min-h-screen bg-gradient-to-br from-orange-50 via-amber-50 to-yellow-50">
+    <>
+      <SEO
+        title={`${app.name} - ${app.category} App | EggPlays`}
+        description={metaDescription}
+        keywords={`${app.name}, ${app.category.toLowerCase()}, web app, browser game, ${app.technologies?.join(', ') || 'web development'}, interactive app`}
+        url={`/app/${appSlug}`}
+        type="article"
+        image={app.image_url || '/og-image.png'}
+        structuredData={structuredData}
+      />
+      <div className="min-h-screen bg-gradient-to-br from-orange-50 via-amber-50 to-yellow-50">
       {/* Modern Navigation Header */}
       <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-xl border-b border-gray-100/50 shadow-sm">
         <div className="max-w-6xl mx-auto flex items-center justify-between px-4 py-3">
@@ -292,7 +355,8 @@ const AppListing = () => {
           </div>
         </div>
       </div>
-    </div>
+      </div>
+    </>
   );
 };
 

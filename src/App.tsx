@@ -5,6 +5,7 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { HelmetProvider } from 'react-helmet-async';
 import { AuthProvider } from "@/contexts/AuthContext";
 import { NotificationProvider } from "@/contexts/NotificationContext";
 import { FlagBlockProvider } from "@/contexts/FlagBlockContext";
@@ -31,12 +32,13 @@ const queryClient = new QueryClient();
 
 function App() {
   return (
-    <TooltipProvider>
-      <QueryClientProvider client={queryClient}>
-        <AuthProvider>
-          <FlagBlockProvider>
-            <NotificationProvider>
-              <BrowserRouter>
+    <HelmetProvider>
+      <TooltipProvider>
+        <QueryClientProvider client={queryClient}>
+          <AuthProvider>
+            <FlagBlockProvider>
+              <NotificationProvider>
+                <BrowserRouter>
                 <Routes>
                   <Route path="/" element={<Index />} />
                   <Route path="/category/:category" element={<Category />} />
@@ -59,15 +61,16 @@ function App() {
                   <Route path="/app/:slug/iframe" element={<AppIframe />} />
                   <Route path="/app/:slug/investigation" element={<AppInvestigation />} />
                   <Route path="*" element={<NotFound />} />
-                </Routes>
-              </BrowserRouter>
-              <Toaster />
-              <Sonner />
-            </NotificationProvider>
-          </FlagBlockProvider>
-        </AuthProvider>
-      </QueryClientProvider>
-    </TooltipProvider>
+                  </Routes>
+                </BrowserRouter>
+                <Toaster />
+                <Sonner />
+              </NotificationProvider>
+            </FlagBlockProvider>
+          </AuthProvider>
+        </QueryClientProvider>
+      </TooltipProvider>
+    </HelmetProvider>
   );
 }
 
