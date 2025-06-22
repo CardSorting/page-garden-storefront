@@ -111,7 +111,7 @@ const RepositoryStep: React.FC<RepositoryStepProps> = ({
           </div>
           <div>
             <h2 className="text-2xl font-bold text-gray-900">App URLs & Repository</h2>
-            <p className="text-gray-600">Where can users find and try your app?</p>
+            <p className="text-gray-600">Where can users find and try your app? Repository sharing is completely optional.</p>
           </div>
         </div>
       </div>
@@ -219,6 +219,21 @@ const RepositoryStep: React.FC<RepositoryStepProps> = ({
         </Card>
       )}
 
+      {/* Optional Notice */}
+      <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
+        <div className="flex items-start space-x-3">
+          <div className="w-6 h-6 bg-blue-500 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+            <span className="text-white text-sm font-bold">i</span>
+          </div>
+          <div>
+            <h4 className="font-medium text-blue-900 mb-1">Repository sharing is completely optional</h4>
+            <p className="text-sm text-blue-700">
+              Only link your repository if you're interested in open source contributions and want the developer community to collaborate on your project. Many successful apps don't share their source code.
+            </p>
+          </div>
+        </div>
+      </div>
+
       {/* GitHub Repository Section */}
       <Card className={`transition-all duration-300 ${focusedField === 'github' ? 'ring-2 ring-gray-500 shadow-lg' : 'hover:shadow-md'}`}>
         <CardContent className="p-6">
@@ -228,9 +243,9 @@ const RepositoryStep: React.FC<RepositoryStepProps> = ({
             </div>
             <div>
               <Label htmlFor="github_url" className="text-lg font-semibold text-gray-900">
-                GitHub Repository (Optional)
+                GitHub Repository (Completely Optional)
               </Label>
-              <p className="text-sm text-gray-500">Link to your source code for transparency</p>
+              <p className="text-sm text-gray-500">Only share if you want open source contributions and community collaboration</p>
             </div>
           </div>
           
@@ -283,7 +298,7 @@ const RepositoryStep: React.FC<RepositoryStepProps> = ({
               ) : (
                 <div className="flex items-center space-x-2 text-gray-500">
                   <Code className="w-4 h-4" />
-                  <span className="text-sm">Optional: Share your source code with the community</span>
+                  <span className="text-sm">Optional: Only share if you want open source collaboration</span>
                 </div>
               )}
             </div>
@@ -299,7 +314,7 @@ const RepositoryStep: React.FC<RepositoryStepProps> = ({
               <div className="w-8 h-8 bg-gradient-to-br from-green-500 to-emerald-500 rounded-lg flex items-center justify-center">
                 <Github className="w-4 h-4 text-white" />
               </div>
-              <h3 className="text-lg font-semibold text-gray-900">Why Add Your GitHub Repository?</h3>
+              <h3 className="text-lg font-semibold text-gray-900">Open Source Benefits (Completely Optional)</h3>
             </div>
             
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -314,12 +329,12 @@ const RepositoryStep: React.FC<RepositoryStepProps> = ({
               </div>
               
               <div className="space-y-2">
-                <h4 className="font-medium text-gray-900">For You</h4>
+                <h4 className="font-medium text-gray-900">For You (If You Want It)</h4>
                 <ul className="text-sm text-gray-600 space-y-1">
-                  <li>• Build credibility and trust</li>
-                  <li>• Showcase your coding skills</li>
-                  <li>• Get community feedback</li>
-                  <li>• Attract potential collaborators</li>
+                  <li>• Receive community contributions</li>
+                  <li>• Get feedback from other developers</li>
+                  <li>• Build an open source reputation</li>
+                  <li>• Connect with potential collaborators</li>
                 </ul>
               </div>
             </div>
