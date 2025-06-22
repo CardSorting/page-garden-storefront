@@ -40,11 +40,11 @@ const ReviewStep: React.FC<ReviewStepProps> = ({
       { label: 'App Name', completed: !!formData.name },
       { label: 'Description', completed: !!formData.description },
       { label: 'Category', completed: !!formData.category },
-      { label: 'Demo URL', completed: !!formData.demo_url }
+      { label: 'Demo URL', completed: !!formData.demo_url },
+      { label: 'Screenshots', completed: formData.screenshots.length > 0 }
     ],
     optional: [
       { label: 'GitHub Repository', completed: !!formData.github_url },
-      { label: 'Screenshots', completed: formData.screenshots.length > 0 },
       { label: 'App Icon', completed: !!formData.icon_url },
       { label: 'Demo Video', completed: !!formData.youtube_url }
     ]

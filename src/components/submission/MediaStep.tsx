@@ -195,9 +195,9 @@ const MediaStep: React.FC<MediaStepProps> = ({
       {/* Progress Indicator */}
       <div className="text-center">
         <div className="inline-flex items-center space-x-2 bg-white/80 px-4 py-2 rounded-full border border-gray-200">
-          <div className="w-2 h-2 rounded-full bg-blue-500" />
+          <div className="w-2 h-2 rounded-full bg-red-500" />
           <span className="text-sm text-gray-600">
-            Media is optional - you can always add more later
+            At least one screenshot is required to continue
           </span>
         </div>
       </div>

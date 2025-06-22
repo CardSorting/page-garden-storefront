@@ -84,7 +84,7 @@ const SubmitApp = () => {
       case 2:
         return !!(formData.demo_url);
       case 3:
-        return true; // Media is optional
+        return formData.screenshots.length > 0; // At least one screenshot is required
       case 4:
         return true; // Review step
       default:

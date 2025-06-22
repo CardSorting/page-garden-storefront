@@ -13,5 +13,11 @@ export const validateStep = (step: number, formData: any) => {
     if (!formData.demo_url.includes('http')) errors.demo_url = 'Please enter a valid URL starting with http:// or https://';
   }
 
+  if (step === 3) {
+    if (!formData.screenshots || formData.screenshots.length === 0) {
+      errors.screenshots = 'At least one screenshot is required';
+    }
+  }
+
   return { errors, isValid: Object.keys(errors).length === 0 };
 };
