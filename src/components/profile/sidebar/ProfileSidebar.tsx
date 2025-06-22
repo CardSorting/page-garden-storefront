@@ -1,7 +1,7 @@
 
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Home, User, Bell, Mail, Bookmark, Egg, Award, Shield, Plus } from 'lucide-react';
+import { Home, User, Bell, Bookmark, Egg, Award, Shield, Plus } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
 import { useAdminRoles } from '@/hooks/useAdminRoles';
 
@@ -13,7 +13,6 @@ const ProfileSidebar = () => {
   const navigationItems = [
     { icon: Home, label: 'Home', href: '/', color: 'from-blue-500 to-cyan-500' },
     { icon: Bell, label: 'Notifications', href: '/notifications', color: 'from-amber-500 to-yellow-500' },
-    { icon: Mail, label: 'Messages', href: '/messages', color: 'from-green-500 to-emerald-500' },
     { icon: Bookmark, label: 'Bookmarks', href: '/profile?tab=bookmarks', color: 'from-purple-500 to-violet-500' },
     { icon: Award, label: 'Badges', href: '/badges', color: 'from-pink-500 to-rose-500' },
     { icon: User, label: 'Profile', href: '/profile', color: 'from-indigo-500 to-blue-500' },
