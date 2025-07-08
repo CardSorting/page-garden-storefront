@@ -22,6 +22,10 @@ import Messages from "./pages/Messages";
 import Badges from "./pages/Badges";
 import BlockedUsers from "./pages/BlockedUsers";
 import AdminDashboard from "./pages/AdminDashboard";
+import AppModeration from "./pages/moderation/AppModeration";
+import FlaggedApps from "./pages/moderation/FlaggedApps";
+import CommentModeration from "./pages/moderation/CommentModeration";
+import ReviewModeration from "./pages/moderation/ReviewModeration";
 import PostDetails from "./pages/PostDetails";
 import AppIframe from "./pages/AppIframe";
 import AppInvestigation from "./pages/AppInvestigation";
@@ -55,6 +59,26 @@ function App() {
                   <Route path="/dashboard" element={
                     <AdminProtectedRoute>
                       <AdminDashboard />
+                    </AdminProtectedRoute>
+                  } />
+                  <Route path="/moderation/apps" element={
+                    <AdminProtectedRoute>
+                      <AppModeration />
+                    </AdminProtectedRoute>
+                  } />
+                  <Route path="/moderation/flagged-apps" element={
+                    <AdminProtectedRoute>
+                      <FlaggedApps />
+                    </AdminProtectedRoute>
+                  } />
+                  <Route path="/moderation/comments" element={
+                    <AdminProtectedRoute>
+                      <CommentModeration />
+                    </AdminProtectedRoute>
+                  } />
+                  <Route path="/moderation/reviews" element={
+                    <AdminProtectedRoute>
+                      <ReviewModeration />
                     </AdminProtectedRoute>
                   } />
                   <Route path="/post/:slug" element={<PostDetails />} />
