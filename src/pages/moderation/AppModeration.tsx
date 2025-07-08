@@ -6,12 +6,12 @@ import { Link } from 'react-router-dom';
 import { useAdminRoles } from '@/hooks/useAdminRoles';
 import { useApps } from '@/hooks/useApps';
 import { useAppModeration } from '@/hooks/useAppModeration';
-import AppSubmissionTab from '@/components/admin/moderation/AppSubmissionTab';
+import ImprovedAppModeration from '@/components/admin/moderation/ImprovedAppModeration';
 
 const AppModeration = () => {
   const { isAdmin } = useAdminRoles();
-  const { apps, isLoading } = useApps(true); // Include hidden apps for admin
-  const { featureApp, hideApp, approveApp, isUpdating } = useAppModeration();
+  const { apps, isLoading, error } = useApps(true); // Include hidden apps for admin
+  const { featureApp, hideApp, approveApp, isUpdatingApp } = useAppModeration();
 
   if (!isAdmin) {
     return (
@@ -52,22 +52,53 @@ const AppModeration = () => {
               </div>
               <div>
                 <h1 className="text-xl font-bold text-gray-900">App Moderation</h1>
-                <p className="text-sm text-gray-500 hidden sm:block">Manage app submissions and approvals</p>
+                <p className="text-sm text-gray-500 hidden sm:block">Review and manage app submissions</p>
               </div>
             </div>
+            
+            {!isLoading && !error && (
+              <div className="flex items-center space-x-6 text-sm text-gray-600">
+                <div className="flex items-center space-x-1">
+                  <div className="w-2 h-2 bg-orange-500 rounded-full"></div>
+                  <span>{apps.filter(app => !app.is_approved && !app.is_hidden).length} pending</span>
+                </div>
+                <div className="flex items-center space-x-1">
+                  <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                  <span>{apps.filter(app => app.is_approved && !app.is_hidden).length} approved</span>
+                </div>
+                <div className="flex items-center space-x-1">
+                  <div className="w-2 h-2 bg-yellow-500 rounded-full"></div>
+                  <span>{apps.filter(app => app.is_featured).length} featured</span>
+                </div>
+              </div>
+            )}
           </div>
         </div>
       </div>
 
       {/* Content */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <AppSubmissionTab
-          apps={apps}
-          onFeatureApp={featureApp}
-          onHideApp={hideApp}
-          onApproveApp={approveApp}
-          isUpdating={isUpdating}
-        />
+        {isLoading ? (
+          <div className="flex items-center justify-center py-12">
+            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div>
+            <span className="ml-3 text-gray-600">Loading apps...</span>
+          </div>
+        ) : error ? (
+          <Card>
+            <CardContent className="p-8 text-center">
+              <div className="text-red-500 mb-4">⚠️ Error loading apps</div>
+              <p className="text-gray-600">Please try refreshing the page.</p>
+            </CardContent>
+          </Card>
+        ) : (
+          <ImprovedAppModeration
+            apps={apps}
+            onFeatureApp={(appId, featured) => featureApp({ appId, featured })}
+            onHideApp={(appId, hidden) => hideApp({ appId, hidden })}
+            onApproveApp={(appId, approved) => approveApp({ appId, approved })}
+            isUpdating={isUpdatingApp}
+          />
+        )}
       </div>
     </div>
   );

@@ -98,9 +98,55 @@ export const useAppModeration = () => {
     }
   });
 
+  // Approve app mutation
+  const approveAppMutation = useMutation({
+    mutationFn: async ({ appId, approved }: { appId: string; approved: boolean }) => {
+      if (!user) throw new Error('User must be authenticated');
+
+      const { error } = await supabase
+        .from('apps')
+        .update({
+          is_approved: approved,
+          approved_at: approved ? new Date().toISOString() : null,
+          approved_by: approved ? user.id : null
+        })
+        .eq('id', appId);
+
+      if (error) throw error;
+
+      // Log admin action
+      await supabase
+        .from('admin_actions')
+        .insert({
+          admin_id: user.id,
+          action_type: approved ? 'approve_app' : 'revoke_approval',
+          target_type: 'app',
+          target_id: appId,
+          details: { approved }
+        });
+    },
+    onSuccess: (_, { approved }) => {
+      queryClient.invalidateQueries({ queryKey: ['apps'] });
+      queryClient.invalidateQueries({ queryKey: ['admin-actions'] });
+      toast({
+        title: approved ? "App approved" : "Approval revoked",
+        description: `App has been ${approved ? 'approved' : 'had approval revoked'} successfully.`,
+      });
+    },
+    onError: (error) => {
+      console.error('Error updating app approval status:', error);
+      toast({
+        title: "Error",
+        description: "Failed to update app approval status. Please try again.",
+        variant: "destructive"
+      });
+    }
+  });
+
   return {
     featureApp: featureAppMutation.mutate,
     hideApp: hideAppMutation.mutate,
-    isUpdatingApp: featureAppMutation.isPending || hideAppMutation.isPending
+    approveApp: approveAppMutation.mutate,
+    isUpdatingApp: featureAppMutation.isPending || hideAppMutation.isPending || approveAppMutation.isPending
   };
 };
