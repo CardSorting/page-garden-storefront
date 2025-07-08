@@ -60,11 +60,11 @@ const AppModeration = () => {
               <div className="flex items-center space-x-6 text-sm text-gray-600">
                 <div className="flex items-center space-x-1">
                   <div className="w-2 h-2 bg-orange-500 rounded-full"></div>
-                  <span>{apps.filter(app => !app.is_approved && !app.is_hidden).length} pending</span>
+                  <span>{apps.filter(app => !app.is_approved).length} pending</span>
                 </div>
                 <div className="flex items-center space-x-1">
                   <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-                  <span>{apps.filter(app => app.is_approved && !app.is_hidden).length} approved</span>
+                  <span>{apps.filter(app => app.is_approved).length} approved</span>
                 </div>
                 <div className="flex items-center space-x-1">
                   <div className="w-2 h-2 bg-yellow-500 rounded-full"></div>
@@ -94,7 +94,6 @@ const AppModeration = () => {
           <ImprovedAppModeration
             apps={apps}
             onFeatureApp={(appId, featured) => featureApp({ appId, featured })}
-            onHideApp={(appId, hidden) => hideApp({ appId, hidden })}
             onApproveApp={(appId, approved) => approveApp({ appId, approved })}
             isUpdating={isUpdatingApp}
           />

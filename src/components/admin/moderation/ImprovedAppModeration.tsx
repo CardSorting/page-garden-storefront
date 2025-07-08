@@ -10,8 +10,6 @@ import {
   XCircle, 
   Star, 
   StarOff, 
-  EyeOff, 
-  Eye, 
   Search,
   Filter,
   ExternalLink,
@@ -43,7 +41,6 @@ interface App {
 interface ImprovedAppModerationProps {
   apps: App[];
   onFeatureApp: (appId: string, featured: boolean) => void;
-  onHideApp: (appId: string, hidden: boolean) => void;
   onApproveApp: (appId: string, approved: boolean) => void;
   isUpdating?: boolean;
 }
@@ -51,7 +48,6 @@ interface ImprovedAppModerationProps {
 const ImprovedAppModeration = ({ 
   apps, 
   onFeatureApp, 
-  onHideApp, 
   onApproveApp, 
   isUpdating 
 }: ImprovedAppModerationProps) => {
@@ -72,10 +68,10 @@ const ImprovedAppModeration = ({
     });
   }, [apps, searchQuery, categoryFilter]);
 
-  const pendingApps = filteredApps.filter(app => !app.is_approved && !app.is_hidden);
-  const approvedApps = filteredApps.filter(app => app.is_approved && !app.is_hidden);
-  const hiddenApps = filteredApps.filter(app => app.is_hidden);
-  const featuredApps = filteredApps.filter(app => app.is_featured);
+  const pendingApps = filteredApps.filter(app => !app.is_approved);
+  const approvedApps = filteredApps.filter(app => app.is_approved);
+  const featuredApps = filteredApps.filter(app => app.is_approved && app.is_featured);
+  const rejectedApps = filteredApps.filter(app => !app.is_approved && app.is_hidden);
 
   const categories = [...new Set(apps.map(app => app.category))];
 
@@ -116,21 +112,18 @@ const ImprovedAppModeration = ({
                 {/* Status Badges */}
                 <div className="flex items-center space-x-2">
                   {app.is_approved ? (
-                    <Badge className="bg-green-100 text-green-800">✓ Approved</Badge>
+                    <Badge className="bg-green-100 text-green-800">✓ Approved & Live</Badge>
                   ) : (
                     <Badge variant="outline" className="border-orange-300 text-orange-700">
                       <Clock className="w-3 h-3 mr-1" />
                       Pending Review
                     </Badge>
                   )}
-                  {app.is_featured && (
+                  {app.is_approved && app.is_featured && (
                     <Badge className="bg-yellow-100 text-yellow-800">
                       <Star className="w-3 h-3 mr-1" />
                       Featured
                     </Badge>
-                  )}
-                  {app.is_hidden && (
-                    <Badge variant="destructive">Hidden</Badge>
                   )}
                 </div>
               </div>
@@ -138,7 +131,7 @@ const ImprovedAppModeration = ({
 
             {/* Action Buttons */}
             <div className="flex flex-wrap gap-2 mt-4">
-              {/* Primary Actions */}
+              {/* Primary Action - Approval Status */}
               {!app.is_approved ? (
                 <Button 
                   onClick={() => onApproveApp(app.id, true)}
@@ -158,50 +151,32 @@ const ImprovedAppModeration = ({
                   size="sm"
                 >
                   <XCircle className="w-4 h-4 mr-2" />
-                  Revoke Approval
+                  Reject App
                 </Button>
               )}
 
-              {/* Secondary Actions */}
-              <Button 
-                onClick={() => onFeatureApp(app.id, !app.is_featured)}
-                disabled={isUpdating}
-                variant="outline"
-                size="sm"
-                className={app.is_featured ? "border-yellow-300 text-yellow-700 bg-yellow-50" : ""}
-              >
-                {app.is_featured ? (
-                  <>
-                    <StarOff className="w-4 h-4 mr-2" />
-                    Unfeature
-                  </>
-                ) : (
-                  <>
-                    <Star className="w-4 h-4 mr-2" />
-                    Feature
-                  </>
-                )}
-              </Button>
-
-              <Button 
-                onClick={() => onHideApp(app.id, !app.is_hidden)}
-                disabled={isUpdating}
-                variant="outline"
-                size="sm"
-                className={app.is_hidden ? "border-gray-300 text-gray-700" : "border-red-300 text-red-700"}
-              >
-                {app.is_hidden ? (
-                  <>
-                    <Eye className="w-4 h-4 mr-2" />
-                    Unhide
-                  </>
-                ) : (
-                  <>
-                    <EyeOff className="w-4 h-4 mr-2" />
-                    Hide
-                  </>
-                )}
-              </Button>
+              {/* Secondary Action - Feature Status (only for approved apps) */}
+              {app.is_approved && (
+                <Button 
+                  onClick={() => onFeatureApp(app.id, !app.is_featured)}
+                  disabled={isUpdating}
+                  variant="outline"
+                  size="sm"
+                  className={app.is_featured ? "border-yellow-300 text-yellow-700 bg-yellow-50" : ""}
+                >
+                  {app.is_featured ? (
+                    <>
+                      <StarOff className="w-4 h-4 mr-2" />
+                      Remove from Featured
+                    </>
+                  ) : (
+                    <>
+                      <Star className="w-4 h-4 mr-2" />
+                      Add to Featured
+                    </>
+                  )}
+                </Button>
+              )}
 
               {/* View Links */}
               <Button 
@@ -239,7 +214,7 @@ const ImprovedAppModeration = ({
   return (
     <div className="space-y-6">
       {/* Header Stats */}
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <Card>
           <CardContent className="p-4">
             <div className="flex items-center space-x-2">
@@ -257,7 +232,7 @@ const ImprovedAppModeration = ({
             <div className="flex items-center space-x-2">
               <CheckCircle className="w-5 h-5 text-green-600" />
               <div>
-                <p className="text-sm font-medium text-gray-600">Approved</p>
+                <p className="text-sm font-medium text-gray-600">Approved & Live</p>
                 <p className="text-2xl font-bold text-green-600">{approvedApps.length}</p>
               </div>
             </div>
@@ -271,18 +246,6 @@ const ImprovedAppModeration = ({
               <div>
                 <p className="text-sm font-medium text-gray-600">Featured</p>
                 <p className="text-2xl font-bold text-yellow-600">{featuredApps.length}</p>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardContent className="p-4">
-            <div className="flex items-center space-x-2">
-              <EyeOff className="w-5 h-5 text-red-600" />
-              <div>
-                <p className="text-sm font-medium text-gray-600">Hidden</p>
-                <p className="text-2xl font-bold text-red-600">{hiddenApps.length}</p>
               </div>
             </div>
           </CardContent>
@@ -324,7 +287,7 @@ const ImprovedAppModeration = ({
 
       {/* Apps Tabs */}
       <Tabs value={activeTab} onValueChange={setActiveTab}>
-        <TabsList className="grid w-full grid-cols-4">
+        <TabsList className="grid w-full grid-cols-3">
           <TabsTrigger value="pending" className="relative">
             Pending Review
             {pendingApps.length > 0 && (
@@ -338,9 +301,6 @@ const ImprovedAppModeration = ({
           </TabsTrigger>
           <TabsTrigger value="featured">
             Featured ({featuredApps.length})
-          </TabsTrigger>
-          <TabsTrigger value="hidden">
-            Hidden ({hiddenApps.length})
           </TabsTrigger>
         </TabsList>
 
@@ -374,23 +334,13 @@ const ImprovedAppModeration = ({
           {featuredApps.length === 0 ? (
             <Card>
               <CardContent className="p-8 text-center">
-                <p className="text-gray-600">No featured apps found.</p>
+                <Star className="w-12 h-12 text-yellow-500 mx-auto mb-4" />
+                <h3 className="text-lg font-semibold text-gray-900 mb-2">No featured apps yet</h3>
+                <p className="text-gray-600">Approve some great apps and feature them to showcase quality submissions.</p>
               </CardContent>
             </Card>
           ) : (
             featuredApps.map(app => <AppCard key={app.id} app={app} />)
-          )}
-        </TabsContent>
-
-        <TabsContent value="hidden" className="space-y-4 mt-6">
-          {hiddenApps.length === 0 ? (
-            <Card>
-              <CardContent className="p-8 text-center">
-                <p className="text-gray-600">No hidden apps found.</p>
-              </CardContent>
-            </Card>
-          ) : (
-            hiddenApps.map(app => <AppCard key={app.id} app={app} />)
           )}
         </TabsContent>
       </Tabs>
