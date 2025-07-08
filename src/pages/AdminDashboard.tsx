@@ -64,15 +64,6 @@ const AdminDashboard = () => {
     );
   }
 
-  const handleContentAction = (type: string, id: string, action: string) => {
-    // This would integrate with your actual moderation API
-    console.log(`${action} ${type} with id: ${id}`);
-    
-    toast({
-      title: "Action Completed",
-      description: `Successfully ${action}d ${type}`,
-    });
-  };
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100">

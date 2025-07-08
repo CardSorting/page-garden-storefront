@@ -23,12 +23,7 @@ const QuickActions = ({ flaggedComments, pendingReviews, newApps }: QuickActions
       <CardContent>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <Link 
-            to="/dashboard" 
-            onClick={() => {
-              // Switch to moderation tab
-              const moderationTab = document.querySelector('[value="moderation"]') as HTMLButtonElement;
-              if (moderationTab) moderationTab.click();
-            }}
+            to="/moderation/comments"
             className="block"
           >
             <div className="p-4 border rounded-lg hover:bg-gray-50 cursor-pointer transition-colors">
@@ -46,12 +41,7 @@ const QuickActions = ({ flaggedComments, pendingReviews, newApps }: QuickActions
           </Link>
           
           <Link 
-            to="/dashboard" 
-            onClick={() => {
-              // Switch to moderation tab
-              const moderationTab = document.querySelector('[value="moderation"]') as HTMLButtonElement;
-              if (moderationTab) moderationTab.click();
-            }}
+            to="/moderation/reviews"
             className="block"
           >
             <div className="p-4 border rounded-lg hover:bg-gray-50 cursor-pointer transition-colors">
@@ -69,12 +59,7 @@ const QuickActions = ({ flaggedComments, pendingReviews, newApps }: QuickActions
           </Link>
           
           <Link 
-            to="/dashboard" 
-            onClick={() => {
-              // Switch to moderation tab
-              const moderationTab = document.querySelector('[value="moderation"]') as HTMLButtonElement;
-              if (moderationTab) moderationTab.click();
-            }}
+            to="/moderation/apps"
             className="block"
           >
             <div className="p-4 border rounded-lg hover:bg-gray-50 cursor-pointer transition-colors">
