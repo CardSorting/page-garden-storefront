@@ -4,7 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { Star, Eye, EyeOff } from 'lucide-react';
+import { Star, Eye, EyeOff, Check, X } from 'lucide-react';
 import { formatDistanceToNow } from 'date-fns';
 
 interface App {
@@ -19,6 +19,7 @@ interface App {
   category: string;
   is_featured: boolean;
   is_hidden: boolean;
+  is_approved: boolean;
   created_at: string;
 }
 
@@ -26,10 +27,11 @@ interface AppSubmissionTabProps {
   apps: App[];
   onFeatureApp: (appId: string, featured: boolean) => void;
   onHideApp: (appId: string, hidden: boolean) => void;
+  onApproveApp: (appId: string, approved: boolean) => void;
   isUpdating?: boolean;
 }
 
-const AppSubmissionTab = ({ apps, onFeatureApp, onHideApp, isUpdating }: AppSubmissionTabProps) => {
+const AppSubmissionTab = ({ apps, onFeatureApp, onHideApp, onApproveApp, isUpdating }: AppSubmissionTabProps) => {
   return (
     <Card>
       <CardHeader>
@@ -81,9 +83,10 @@ const AppSubmissionTab = ({ apps, onFeatureApp, onHideApp, isUpdating }: AppSubm
                 </TableCell>
                 <TableCell>
                   <div className="flex items-center space-x-2">
+                    {app.is_approved && <Badge className="bg-green-500">Approved</Badge>}
+                    {!app.is_approved && <Badge variant="outline">Pending</Badge>}
                     {app.is_featured && <Badge className="bg-yellow-500">Featured</Badge>}
                     {app.is_hidden && <Badge variant="destructive">Hidden</Badge>}
-                    {!app.is_featured && !app.is_hidden && <Badge variant="secondary">Published</Badge>}
                   </div>
                 </TableCell>
                 <TableCell className="text-xs text-gray-500">
@@ -91,6 +94,16 @@ const AppSubmissionTab = ({ apps, onFeatureApp, onHideApp, isUpdating }: AppSubm
                 </TableCell>
                 <TableCell>
                   <div className="flex space-x-1">
+                    <Button 
+                      size="sm" 
+                      variant="outline"
+                      onClick={() => onApproveApp(app.id, !app.is_approved)}
+                      disabled={isUpdating}
+                      className={`${app.is_approved ? 'text-green-600 bg-green-50' : 'text-gray-600'} hover:text-green-700`}
+                      title={app.is_approved ? 'Revoke approval' : 'Approve app'}
+                    >
+                      {app.is_approved ? <Check className="w-4 h-4" /> : <X className="w-4 h-4" />}
+                    </Button>
                     <Button 
                       size="sm" 
                       variant="outline"

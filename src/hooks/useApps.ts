@@ -28,6 +28,7 @@ export interface App {
   youtube_url?: string | null;
   is_featured?: boolean;
   is_hidden?: boolean;
+  is_approved?: boolean;
   owner?: {
     name: string;
     avatar: string;
@@ -49,7 +50,7 @@ export const useApps = (includeHidden: boolean = false) => {
 
       // Filter out hidden apps unless explicitly requested (for admin views)
       if (!includeHidden) {
-        query = query.eq('is_hidden', false);
+        query = query.eq('is_hidden', false).eq('is_approved', true);
       }
 
       const { data: appsData, error: appsError } = await query;
