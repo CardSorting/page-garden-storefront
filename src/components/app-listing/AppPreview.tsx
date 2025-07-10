@@ -21,6 +21,7 @@ export const AppPreview: React.FC<AppPreviewProps> = ({ app }) => {
   const [api, setApi] = useState<CarouselApi>();
   const [current, setCurrent] = useState(0);
   const appSlug = generateSlug(app.name);
+  const mediaUrls = app.media_urls as { youtube_url?: string };
 
   // Use actual screenshots from the app, fallback to placeholder if none exist
   const screenshots = app.screenshots && app.screenshots.length > 0 
@@ -63,9 +64,9 @@ export const AppPreview: React.FC<AppPreviewProps> = ({ app }) => {
         <h3 className="text-lg font-semibold text-gray-900">Screenshots & Media</h3>
         <div className="flex gap-2">
           {/* YouTube Video Button */}
-          {app.media_urls?.youtube_url && (
+          {mediaUrls?.youtube_url && (
             <Button 
-              onClick={() => window.open(app.media_urls.youtube_url!, '_blank')}
+              onClick={() => window.open(mediaUrls.youtube_url!, '_blank')}
               variant="outline"
               className="rounded-xl"
             >
@@ -86,10 +87,10 @@ export const AppPreview: React.FC<AppPreviewProps> = ({ app }) => {
       </div>
 
       {/* YouTube Video Embed (if available) */}
-      {app.media_urls?.youtube_url && (
+      {mediaUrls?.youtube_url && (
         <div className="aspect-video bg-gradient-to-br from-gray-50 to-gray-100 rounded-2xl overflow-hidden shadow-xl border border-gray-200/50 ring-1 ring-black/5 mb-6">
           <iframe
-            src={`https://www.youtube.com/embed/${new URL(app.media_urls.youtube_url).searchParams.get('v')}`}
+            src={`https://www.youtube.com/embed/${new URL(mediaUrls.youtube_url).searchParams.get('v')}`}
             title={`${app.name} Demo Video`}
             className="w-full h-full"
             allowFullScreen
@@ -173,7 +174,7 @@ export const AppPreview: React.FC<AppPreviewProps> = ({ app }) => {
           <span className="hidden sm:block">{app.category}</span>
         </div>
         <div className="flex items-center space-x-2">
-          {app.media_urls?.youtube_url && (
+          {mediaUrls?.youtube_url && (
             <>
               <span className="text-red-600 font-medium">Video available</span>
               <span className="w-1 h-1 bg-gray-300 rounded-full"></span>
