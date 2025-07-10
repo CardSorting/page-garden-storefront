@@ -95,14 +95,14 @@ const AppCard: React.FC<AppCardProps> = ({ app }) => {
         <div className="flex items-center space-x-2 mb-3 min-w-0">
           <Avatar className="w-4 h-4">
             <AvatarImage 
-              src={app.owner?.avatar} 
-              alt={app.owner?.name || 'User'} 
+              src={app.owner?.avatar_url} 
+              alt={app.owner?.full_name || 'User'} 
             />
             <AvatarFallback className="bg-gradient-to-br from-blue-500 to-purple-600 text-white font-semibold text-xs">
-              {getInitials(app.owner?.name || 'U')}
+              {getInitials(app.owner?.full_name || 'U')}
             </AvatarFallback>
           </Avatar>
-          <span className="text-xs text-gray-600 truncate flex-1 min-w-0">{app.owner?.name}</span>
+          <span className="text-xs text-gray-600 truncate flex-1 min-w-0">{app.owner?.full_name}</span>
           <span className="text-xs text-gray-400 flex-shrink-0">
             {new Date(app.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
           </span>

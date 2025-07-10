@@ -16,18 +16,21 @@ import {
   Clock,
   User,
   Calendar,
-  Tag
+  Tag,
+  Info
 } from 'lucide-react';
 import { formatDistanceToNow } from 'date-fns';
+import { Link } from 'react-router-dom';
 
 interface App {
   id: string;
   name: string;
   description: string;
+  long_description?: string;
   image_url?: string;
   owner?: {
-    name: string;
-    avatar?: string;
+    full_name: string;
+    avatar_url?: string;
   };
   category: string;
   is_featured: boolean;
@@ -36,6 +39,8 @@ interface App {
   created_at: string;
   github_url: string;
   demo_url: string | null;
+  technologies?: string[];
+  data_safety?: any;
 }
 
 interface ImprovedAppModerationProps {
@@ -60,7 +65,7 @@ const ImprovedAppModeration = ({
     return apps.filter(app => {
       const matchesSearch = app.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
                            app.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                           app.owner?.name.toLowerCase().includes(searchQuery.toLowerCase());
+                           app.owner?.full_name.toLowerCase().includes(searchQuery.toLowerCase());
       
       const matchesCategory = categoryFilter === 'all' || app.category === categoryFilter;
       
@@ -97,7 +102,7 @@ const ImprovedAppModeration = ({
                 <div className="flex items-center space-x-4 text-xs text-gray-500 mb-3">
                   <div className="flex items-center space-x-1">
                     <User className="w-3 h-3" />
-                    <span>{app.owner?.name}</span>
+                    <span>{app.owner?.full_name}</span>
                   </div>
                   <div className="flex items-center space-x-1">
                     <Tag className="w-3 h-3" />
@@ -177,6 +182,13 @@ const ImprovedAppModeration = ({
                   )}
                 </Button>
               )}
+              
+              <Button asChild variant="outline" size="sm">
+                <Link to={`/moderation/apps/${app.id}`}>
+                  <Info className="w-4 h-4 mr-2" />
+                  View Details
+                </Link>
+              </Button>
 
               {/* View Links */}
               <Button 
