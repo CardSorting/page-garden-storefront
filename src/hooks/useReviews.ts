@@ -57,24 +57,8 @@ export const useReviews = (appId: string) => {
     }
   });
 
-  // Get user's review for this app
-  const { data: userReview } = useQuery({
-    queryKey: ['user-review', appId, user?.id],
-    queryFn: async () => {
-      if (!user) return null;
-      
-      const { data, error } = await supabase
-        .from('reviews')
-        .select('*')
-        .eq('app_id', appId)
-        .eq('user_id', user.id)
-        .single();
-
-      if (error && error.code !== 'PGRST116') throw error;
-      return data;
-    },
-    enabled: !!user
-  });
+  // Find the user's review from the main reviews list
+  const userReview = user ? reviews.find(review => review.user_id === user.id) : null;
 
   // Create or update review mutation
   const createReviewMutation = useMutation({
@@ -96,7 +80,6 @@ export const useReviews = (appId: string) => {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['reviews', appId] });
-      queryClient.invalidateQueries({ queryKey: ['user-review', appId, user?.id] });
       queryClient.invalidateQueries({ queryKey: ['apps'] });
       toast({
         title: "Review submitted",
@@ -127,7 +110,6 @@ export const useReviews = (appId: string) => {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['reviews', appId] });
-      queryClient.invalidateQueries({ queryKey: ['user-review', appId, user?.id] });
       queryClient.invalidateQueries({ queryKey: ['apps'] });
       toast({
         title: "Review deleted",

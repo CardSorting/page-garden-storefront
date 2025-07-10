@@ -43,10 +43,11 @@ const AppListing = () => {
 
   // Track view when app is loaded
   useEffect(() => {
-    if (app) {
+    if (app?.id) {
       trackView(app.id);
     }
-  }, [app, trackView]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [app?.id]);
 
   const handleCategoryClick = (e: React.MouseEvent) => {
     e.preventDefault();
