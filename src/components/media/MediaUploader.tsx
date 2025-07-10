@@ -161,11 +161,22 @@ const MediaUploader: React.FC<MediaUploaderProps> = ({
   };
 
   const sanitizeFileName = (fileName: string): string => {
-    // Remove special characters and spaces, replace with underscores
-    return fileName
-      .replace(/[^a-zA-Z0-9.-]/g, '_')
-      .replace(/_+/g, '_')
-      .replace(/^_|_$/g, '');
+    // This function will aggressively sanitize the filename to be URL-safe.
+    
+    // Normalize Unicode characters to their basic Latin equivalents (e.g., é -> e)
+    const normalizedFileName = fileName.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
+    // Replace any character that is not a letter, number, hyphen, or period with an underscore.
+    // This is more aggressive and should catch special whitespace like the one in macOS screenshots.
+    const sanitized = normalizedFileName.replace(/[^a-zA-Z0-9.-]/g, '_');
+    
+    // Collapse multiple underscores into one
+    const collapsed = sanitized.replace(/_+/g, '_');
+    
+    // Remove leading/trailing underscores
+    const trimmed = collapsed.replace(/^_+|_+$/g, '');
+
+    return trimmed;
   };
 
   const uploadAllMedia = async () => {

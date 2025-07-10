@@ -22,8 +22,7 @@ const MediaStep: React.FC<MediaStepProps> = ({
   onNext, 
   onBack 
 }) => {
-  const handleMediaChange = (media: { screenshots: string[]; icon_url?: string; youtube_url?: string }) => {
-    console.log('MediaStep: Updating media data:', media);
+  const handleMediaChange = (media: { screenshots:string[]; icon_url?: string; youtube_url?: string }) => {
     updateFormData(media);
   };
 
