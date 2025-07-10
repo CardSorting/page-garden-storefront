@@ -14,20 +14,35 @@ type AppWithProfile = Tables<'apps'> & {
 };
 
 const fetchApp = async (appId: string): Promise<AppWithProfile> => {
-  const { data, error } = await supabase
+  // First fetch the app
+  const { data: appData, error: appError } = await supabase
     .from('apps')
-    .select(`
-      *,
-      owner:profiles (*)
-    `)
+    .select('*, long_description, data_safety')
     .eq('id', appId)
     .single();
 
-  if (error) {
-    throw new Error(error.message);
+  if (appError) {
+    console.error('Error fetching app:', appError);
+    throw new Error(appError.message);
   }
 
-  return data as unknown as AppWithProfile;
+  // Then fetch the owner profile
+  const { data: profileData, error: profileError } = await supabase
+    .from('profiles')
+    .select('id, username, full_name, avatar_url')
+    .eq('id', appData.user_id)
+    .single();
+
+  if (profileError) {
+    console.error('Error fetching profile:', profileError);
+    // Don't throw error, just continue without profile data
+  }
+
+  // Combine the data
+  return {
+    ...appData,
+    owner: profileData
+  } as AppWithProfile;
 };
 
 const AppDetailsPage = () => {

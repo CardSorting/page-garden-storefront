@@ -7,6 +7,9 @@ import { Database } from '@/types/supabase';
 
 export type App = Database['public']['Tables']['apps']['Row'] & {
   owner?: Database['public']['Tables']['profiles']['Row'];
+  is_featured: boolean;
+  is_hidden: boolean;
+  is_approved: boolean;
 };
 
 export const useApps = (includeHidden: boolean = false) => {

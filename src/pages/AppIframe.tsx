@@ -21,8 +21,13 @@ const AppIframe = () => {
 
   // Navigate back to app details page
   const handleBackNavigation = () => {
+    const isModeration = window.location.pathname.includes('/moderation/');
     if (appSlug) {
-      navigate(`/app/${appSlug}/details`);
+      if (isModeration) {
+        navigate(`/moderation/apps/${app.id}`);
+      } else {
+        navigate(`/app/${appSlug}/details`);
+      }
     } else {
       navigate('/'); // Fallback to home if no app found
     }

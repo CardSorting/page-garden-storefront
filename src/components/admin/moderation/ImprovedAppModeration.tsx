@@ -21,31 +21,7 @@ import {
 } from 'lucide-react';
 import { formatDistanceToNow } from 'date-fns';
 import { Link } from 'react-router-dom';
-
-interface App {
-  id: string;
-  name: string;
-  description: string;
-  long_description?: string;
-  image_url?: string;
-  owner?: {
-    name: string;
-    avatar?: string;
-  };
-  category: string;
-  is_featured: boolean;
-  is_hidden: boolean;
-  is_approved: boolean;
-  created_at: string;
-  github_url: string;
-  demo_url: string | null;
-  technologies?: string[];
-  data_safety?: {
-    collects_data: boolean;
-    data_collected?: string[];
-    data_shared?: string[];
-  };
-}
+import { App } from '@/hooks/useApps';
 
 interface ImprovedAppModerationProps {
   apps: App[];
@@ -69,7 +45,7 @@ const ImprovedAppModeration = ({
     return apps.filter(app => {
       const matchesSearch = app.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
                            app.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                           app.owner?.name.toLowerCase().includes(searchQuery.toLowerCase());
+                           app.owner?.full_name?.toLowerCase().includes(searchQuery.toLowerCase());
       
       const matchesCategory = categoryFilter === 'all' || app.category === categoryFilter;
       
@@ -106,7 +82,7 @@ const ImprovedAppModeration = ({
                 <div className="flex items-center space-x-4 text-xs text-gray-500 mb-3">
                   <div className="flex items-center space-x-1">
                     <User className="w-3 h-3" />
-                    <span>{app.owner?.name}</span>
+                    <span>{app.owner?.full_name || app.owner?.username}</span>
                   </div>
                   <div className="flex items-center space-x-1">
                     <Tag className="w-3 h-3" />
