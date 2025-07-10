@@ -9,15 +9,11 @@ import { AppActions } from '@/components/app-listing/AppActions';
 
 const AppIframe = () => {
   const { slug } = useParams<{ slug: string }>();
-  const { apps, isLoading } = useApps();
+  const { apps, isLoading } = useApps(true); // Fetch all apps, including unapproved ones
   const navigate = useNavigate();
-
-  console.log('AppIframe - App slug:', slug);
-  console.log('AppIframe - All apps:', apps);
 
   const app = slug ? findAppBySlug(apps, slug) : null;
   const appSlug = app ? generateSlug(app.name) : '';
-  console.log('AppIframe - Found app:', app);
 
   // Navigate back to app details page
   const handleBackNavigation = () => {
@@ -220,8 +216,8 @@ const AppIframe = () => {
           title={`${app.name} - Live Demo`}
           sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-modals allow-top-navigation"
           loading="lazy"
-          onLoad={() => console.log('Iframe loaded successfully')}
-          onError={(e) => console.error('Iframe error:', e)}
+          onLoad={() => { /* Iframe loaded */ }}
+          onError={(e) => console.error('Iframe loading error:', e)}
         />
       </div>
     </div>
