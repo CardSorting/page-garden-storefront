@@ -126,68 +126,59 @@ const AppCard: React.FC<AppCardProps> = ({ app, showModeration, onApprove, onFea
           )}
         </div>
 
-        {showModeration ? (
-          <div className="flex flex-wrap gap-2 mt-4">
-            {!app.is_approved ? (
-              <Button 
-                onClick={() => onApprove?.(app.id, true)}
-                disabled={isUpdating}
-                className="bg-green-600 hover:bg-green-700 text-white"
-                size="sm"
-              >
-                <CheckCircle className="w-4 h-4 mr-2" />
-                Approve App
-              </Button>
-            ) : (
-              <Button 
-                onClick={() => onApprove?.(app.id, false)}
-                disabled={isUpdating}
-                variant="outline"
-                className="border-red-300 text-red-700 hover:bg-red-50"
-                size="sm"
-              >
-                <XCircle className="w-4 h-4 mr-2" />
-                Reject App
-              </Button>
-            )}
-            {app.is_approved && (
-              <Button 
-                onClick={() => onFeature?.(app.id, !app.is_featured)}
-                disabled={isUpdating}
-                variant="outline"
-                size="sm"
-                className={app.is_featured ? "border-yellow-300 text-yellow-700 bg-yellow-50" : ""}
-              >
-                {app.is_featured ? (
-                  <>
-                    <StarOff className="w-4 h-4 mr-2" />
-                    Remove from Featured
-                  </>
-                ) : (
-                  <>
-                    <Star className="w-4 h-4 mr-2" />
-                    Add to Featured
-                  </>
-                )}
-              </Button>
-            )}
+        <div className="flex flex-wrap gap-2 mt-4">
+          {!app.is_approved ? (
             <Button 
-              onClick={() => onEdit?.(app)}
-              variant="outline"
+              onClick={() => onApprove?.(app.id, true)}
+              disabled={isUpdating}
+              className="bg-green-600 hover:bg-green-700 text-white"
               size="sm"
             >
-              <Edit className="w-4 h-4 mr-2" />
-              Edit Details
+              <CheckCircle className="w-4 h-4 mr-2" />
+              Approve App
             </Button>
-          </div>
-        ) : (
-          <Button asChild size="sm" className="w-full bg-blue-600 hover:bg-blue-700 mt-auto text-xs h-8">
-            <Link to={`/app/${appSlug}`} className="flex items-center space-x-1">
-              <ExternalLink className="w-3 h-3 mr-1" />
-              Launch App
-            </Link>
+          ) : (
+            <Button 
+              onClick={() => onApprove?.(app.id, false)}
+              disabled={isUpdating}
+              variant="outline"
+              className="border-red-300 text-red-700 hover:bg-red-50"
+              size="sm"
+            >
+              <XCircle className="w-4 h-4 mr-2" />
+              Reject App
+            </Button>
+          )}
+          {app.is_approved && (
+            <Button 
+              onClick={() => onFeature?.(app.id, !app.is_featured)}
+              disabled={isUpdating}
+              variant="outline"
+              size="sm"
+              className={app.is_featured ? "border-yellow-300 text-yellow-700 bg-yellow-50" : ""}
+            >
+              {app.is_featured ? (
+                <>
+                  <StarOff className="w-4 h-4 mr-2" />
+                  Remove from Featured
+                </>
+              ) : (
+                <>
+                  <Star className="w-4 h-4 mr-2" />
+                  Add to Featured
+                </>
+              )}
+            </Button>
+          )}
+          <Button 
+            onClick={() => onEdit?.(app)}
+            variant="outline"
+            size="sm"
+          >
+            <Edit className="w-4 h-4 mr-2" />
+            Edit Details
           </Button>
-        )}
+        </div>
       </CardContent>
     </Card>
   );
