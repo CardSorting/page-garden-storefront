@@ -63,9 +63,9 @@ export const AppPreview: React.FC<AppPreviewProps> = ({ app }) => {
         <h3 className="text-lg font-semibold text-gray-900">Screenshots & Media</h3>
         <div className="flex gap-2">
           {/* YouTube Video Button */}
-          {app.youtube_url && (
+          {app.media_urls?.youtube_url && (
             <Button 
-              onClick={() => window.open(app.youtube_url!, '_blank')}
+              onClick={() => window.open(app.media_urls.youtube_url!, '_blank')}
               variant="outline"
               className="rounded-xl"
             >
@@ -86,10 +86,10 @@ export const AppPreview: React.FC<AppPreviewProps> = ({ app }) => {
       </div>
 
       {/* YouTube Video Embed (if available) */}
-      {app.youtube_url && (
+      {app.media_urls?.youtube_url && (
         <div className="aspect-video bg-gradient-to-br from-gray-50 to-gray-100 rounded-2xl overflow-hidden shadow-xl border border-gray-200/50 ring-1 ring-black/5 mb-6">
           <iframe
-            src={`https://www.youtube.com/embed/${app.youtube_url.includes('youtube.com') ? new URL(app.youtube_url).searchParams.get('v') : app.youtube_url.split('/').pop()}`}
+            src={`https://www.youtube.com/embed/${new URL(app.media_urls.youtube_url).searchParams.get('v')}`}
             title={`${app.name} Demo Video`}
             className="w-full h-full"
             allowFullScreen
@@ -173,7 +173,7 @@ export const AppPreview: React.FC<AppPreviewProps> = ({ app }) => {
           <span className="hidden sm:block">{app.category}</span>
         </div>
         <div className="flex items-center space-x-2">
-          {app.youtube_url && (
+          {app.media_urls?.youtube_url && (
             <>
               <span className="text-red-600 font-medium">Video available</span>
               <span className="w-1 h-1 bg-gray-300 rounded-full"></span>
