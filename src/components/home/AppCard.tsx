@@ -170,14 +170,6 @@ const AppCard: React.FC<AppCardProps> = ({ app, showModeration, onApprove, onFea
               )}
             </Button>
           )}
-          <Button 
-            onClick={() => onEdit?.(app)}
-            variant="outline"
-            size="sm"
-          >
-            <Edit className="w-4 h-4 mr-2" />
-            Edit Details
-          </Button>
         </div>
       </CardContent>
     </Card>

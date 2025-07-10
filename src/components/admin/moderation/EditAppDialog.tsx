@@ -344,7 +344,7 @@ const EditAppDialog: React.FC<EditAppDialogProps> = ({ app, isOpen, onClose, onU
             <X className="w-4 h-4 mr-2" />
             Cancel
           </Button>
-          <Button onClick={handleSave} disabled={isUpdatingApp || !hasChanges}>
+          <Button onClick={handleSave} disabled={isUpdatingApp}>
             <Save className="w-4 h-4 mr-2" />
             {isUpdatingApp ? 'Saving...' : 'Save Changes'}
           </Button>
