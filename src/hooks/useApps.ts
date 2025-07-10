@@ -72,12 +72,6 @@ export const useApps = (includeHidden: boolean = false) => {
         .insert([{
           ...newApp,
           user_id: user.id,
-          demo_url: newApp.demo_url || newApp.github_url,
-          stars: Math.floor(Math.random() * 100),
-          forks: Math.floor(Math.random() * 20),
-          image_url: newApp.image_url || newApp.screenshots?.[0] || 'https://images.unsplash.com/photo-1551650975-87deedd944c3?w=400&h=200&fit=crop',
-          screenshots: newApp.screenshots || [],
-          media_urls: newApp.media_urls || {},
           view_count: 0,
           like_count: 0,
           bookmark_count: 0,
