@@ -41,7 +41,7 @@ export const useApps = (includeHidden: boolean = false) => {
       const userIds = [...new Set(appsData.map(app => app.user_id))];
       const { data: profilesData, error: profilesError } = await supabase
         .from('profiles')
-        .select('id, username, full_name, avatar_url')
+        .select('*')
         .in('id', userIds);
 
       if (profilesError) {

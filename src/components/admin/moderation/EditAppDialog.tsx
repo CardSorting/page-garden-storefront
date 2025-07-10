@@ -35,10 +35,11 @@ interface EditAppDialogProps {
   app: App | null;
   isOpen: boolean;
   onClose: () => void;
+  onUpdate: (appId: string, updates: Partial<App>) => void;
 }
 
-const EditAppDialog: React.FC<EditAppDialogProps> = ({ app, isOpen, onClose }) => {
-  const { updateApp, isUpdatingApp } = useAppModeration();
+const EditAppDialog: React.FC<EditAppDialogProps> = ({ app, isOpen, onClose, onUpdate }) => {
+  const { isUpdatingApp } = useAppModeration();
   const [formData, setFormData] = useState({
     name: '',
     description: '',
@@ -196,7 +197,7 @@ const EditAppDialog: React.FC<EditAppDialogProps> = ({ app, isOpen, onClose }) =
       data_safety: formData.data_safety
     };
 
-    updateApp({ appId: app.id, updates });
+    onUpdate(app.id, updates);
     onClose();
   };
 
