@@ -17,11 +17,11 @@ import {
   User,
   Calendar,
   Tag,
-  Info
+  Edit
 } from 'lucide-react';
 import { formatDistanceToNow } from 'date-fns';
-import { Link } from 'react-router-dom';
 import { App } from '@/hooks/useApps';
+import EditAppDialog from './EditAppDialog';
 
 interface ImprovedAppModerationProps {
   apps: App[];
@@ -39,6 +39,14 @@ const ImprovedAppModeration = ({
   const [searchQuery, setSearchQuery] = useState('');
   const [categoryFilter, setCategoryFilter] = useState('all');
   const [activeTab, setActiveTab] = useState('pending');
+  const [isEditDialogOpen, setIsEditDialogOpen] = useState(false);
+  const [selectedApp, setSelectedApp] = useState<App | null>(null);
+
+  const handleEditClick = (app: App) => {
+    setSelectedApp(app);
+    setIsEditDialogOpen(true);
+  };
+
 
   // Filter and categorize apps
   const filteredApps = useMemo(() => {
@@ -162,13 +170,16 @@ const ImprovedAppModeration = ({
                   )}
                 </Button>
               )}
-              
-              <Button asChild variant="outline" size="sm">
-                <Link to={`/moderation/apps/${app.id}`}>
-                  <Info className="w-4 h-4 mr-2" />
-                  View Details
-                </Link>
+
+              <Button 
+                onClick={() => handleEditClick(app)}
+                variant="outline"
+                size="sm"
+              >
+                <Edit className="w-4 h-4 mr-2" />
+                Edit Details
               </Button>
+              
 
               {/* View Links */}
               <Button 
@@ -336,6 +347,12 @@ const ImprovedAppModeration = ({
           )}
         </TabsContent>
       </Tabs>
+
+      <EditAppDialog
+        app={selectedApp}
+        isOpen={isEditDialogOpen}
+        onClose={() => setIsEditDialogOpen(false)}
+      />
     </div>
   );
 };
