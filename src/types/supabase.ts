@@ -6,12 +6,6 @@ export type Json =
   | { [key: string]: Json | undefined }
   | Json[]
 
-export interface DataSafety {
-  collects_data: boolean;
-  data_collected?: string[];
-  data_shared?: string[];
-}
-
 export type Database = {
   // Allows to automatically instanciate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
@@ -162,10 +156,11 @@ export type Database = {
           is_hidden: boolean | null
           like_count: number | null
           long_description: string | null
-          media_urls: { youtube_url?: string | null } | null
+          media_urls: Json | null
           name: string
           review_count: number | null
           screenshots: string[] | null
+          slug: string | null
           stars: number | null
           technologies: string[] | null
           updated_at: string | null
@@ -195,10 +190,11 @@ export type Database = {
           is_hidden?: boolean | null
           like_count?: number | null
           long_description?: string | null
-          media_urls?: { youtube_url?: string | null } | null
+          media_urls?: Json | null
           name: string
           review_count?: number | null
           screenshots?: string[] | null
+          slug?: string | null
           stars?: number | null
           technologies?: string[] | null
           updated_at?: string | null
@@ -228,17 +224,26 @@ export type Database = {
           is_hidden?: boolean | null
           like_count?: number | null
           long_description?: string | null
-          media_urls?: { youtube_url?: string | null } | null
+          media_urls?: Json | null
           name?: string
           review_count?: number | null
           screenshots?: string[] | null
+          slug?: string | null
           stars?: number | null
           technologies?: string[] | null
           updated_at?: string | null
           user_id?: string
           view_count?: number | null
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "apps_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       comment_flags: {
         Row: {

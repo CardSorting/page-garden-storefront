@@ -6,7 +6,6 @@ import { Button } from '@/components/ui/button';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { App } from '@/hooks/useApps';
-import { generateSlug } from '@/utils/slugUtils';
 import { AppActions } from '@/components/app-listing/AppActions';
 
 const AppIframe = () => {
@@ -30,12 +29,12 @@ const AppIframe = () => {
     enabled: !!slug,
   });
 
-  const appSlug = app ? generateSlug(app.name) : '';
+  const appSlug = app?.slug;
 
   // Navigate back to app details page
   const handleBackNavigation = () => {
     if (appSlug) {
-      navigate(`/app/${appSlug}/details`);
+      navigate(`/app/${appSlug}`);
     } else {
       navigate('/'); // Fallback to home if no app found
     }
@@ -129,7 +128,7 @@ const AppIframe = () => {
               </div>
               <div className="flex items-center space-x-2">
                 <Button asChild variant="outline" size="sm" className="hidden sm:inline-flex">
-                  <Link to={`/app/${appSlug}/details`}>
+                  <Link to={`/app/${appSlug}`}>
                     App Details
                   </Link>
                 </Button>
@@ -219,7 +218,7 @@ const AppIframe = () => {
       {/* Mobile bottom navigation for app details (mobile only) */}
       <div className="sm:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 px-4 py-2 z-40">
         <Button asChild variant="outline" size="sm" className="w-full">
-          <Link to={`/app/${appSlug}/details`}>
+          <Link to={`/app/${appSlug}`}>
             View App Details
           </Link>
         </Button>

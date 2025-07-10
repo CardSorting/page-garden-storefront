@@ -4,6 +4,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/contexts/AuthContext';
 import { toast } from '@/hooks/use-toast';
 import { Database } from '@/types/supabase';
+import { generateSlug } from '@/utils/slugUtils';
 
 export type App = Database['public']['Tables']['apps']['Row'] & {
   owner?: Database['public']['Tables']['profiles']['Row'];
@@ -64,13 +65,16 @@ export const useApps = (includeHidden: boolean = false) => {
   });
 
   const createAppMutation = useMutation({
-    mutationFn: async (newApp: Omit<Database['public']['Tables']['apps']['Insert'], 'user_id'>) => {
+    mutationFn: async (newApp: Omit<Database['public']['Tables']['apps']['Insert'], 'user_id' | 'slug'>) => {
       if (!user) throw new Error('User must be authenticated');
+
+      const slug = generateSlug(newApp.name);
 
       const { data, error } = await supabase
         .from('apps')
         .insert([{
           ...newApp,
+          slug,
           user_id: user.id,
           view_count: 0,
           like_count: 0,
