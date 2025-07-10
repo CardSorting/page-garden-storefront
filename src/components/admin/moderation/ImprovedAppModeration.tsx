@@ -20,7 +20,7 @@ import {
   Info
 } from 'lucide-react';
 import { formatDistanceToNow } from 'date-fns';
-import AppDetailsDialog from '@/components/admin/moderation/AppDetailsDialog';
+import { Link } from 'react-router-dom';
 
 interface App {
   id: string;
@@ -63,7 +63,6 @@ const ImprovedAppModeration = ({
   const [searchQuery, setSearchQuery] = useState('');
   const [categoryFilter, setCategoryFilter] = useState('all');
   const [activeTab, setActiveTab] = useState('pending');
-  const [selectedApp, setSelectedApp] = useState<App | null>(null);
 
   // Filter and categorize apps
   const filteredApps = useMemo(() => {
@@ -188,13 +187,11 @@ const ImprovedAppModeration = ({
                 </Button>
               )}
               
-              <Button
-                onClick={() => setSelectedApp(app)}
-                variant="outline"
-                size="sm"
-              >
-                <Info className="w-4 h-4 mr-2" />
-                View Details
+              <Button asChild variant="outline" size="sm">
+                <Link to={`/moderation/apps/${app.id}`}>
+                  <Info className="w-4 h-4 mr-2" />
+                  View Details
+                </Link>
               </Button>
 
               {/* View Links */}
@@ -363,14 +360,6 @@ const ImprovedAppModeration = ({
           )}
         </TabsContent>
       </Tabs>
-      
-      {selectedApp && (
-        <AppDetailsDialog
-          app={selectedApp}
-          isOpen={!!selectedApp}
-          onOpenChange={(isOpen) => !isOpen && setSelectedApp(null)}
-        />
-      )}
     </div>
   );
 };

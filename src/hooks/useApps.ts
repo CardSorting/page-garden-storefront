@@ -6,10 +6,7 @@ import { toast } from '@/hooks/use-toast';
 import { Database } from '@/types/supabase';
 
 export type App = Database['public']['Tables']['apps']['Row'] & {
-  owner?: {
-    name: string;
-    avatar: string;
-  };
+  owner?: Database['public']['Tables']['profiles']['Row'];
 };
 
 export const useApps = (includeHidden: boolean = false) => {
@@ -60,10 +57,7 @@ export const useApps = (includeHidden: boolean = false) => {
           ...app,
           screenshots: app.screenshots || [],
           media_urls: (app.media_urls as Record<string, any>) || {},
-          owner: {
-            name: profile?.full_name || profile?.username || 'Anonymous',
-            avatar: profile?.avatar_url || null
-          }
+          owner: profile
         };
       });
     }
