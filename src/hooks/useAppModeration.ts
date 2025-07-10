@@ -143,55 +143,10 @@ export const useAppModeration = () => {
     }
   });
 
-  // Update app details mutation
-  const updateAppMutation = useMutation({
-    mutationFn: async ({ appId, updates }: { appId: string; updates: Partial<any> }) => {
-      if (!user) throw new Error('User must be authenticated');
-
-      const { error } = await supabase
-        .from('apps')
-        .update({
-          ...updates,
-          updated_at: new Date().toISOString()
-        })
-        .eq('id', appId);
-
-      if (error) throw error;
-
-      // Log admin action
-      await supabase
-        .from('admin_actions')
-        .insert({
-          admin_id: user.id,
-          action_type: 'edit_app',
-          target_type: 'app',
-          target_id: appId,
-          details: { updated_fields: Object.keys(updates) }
-        });
-    },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['apps'] });
-      queryClient.invalidateQueries({ queryKey: ['admin-actions'] });
-      toast({
-        title: "App updated",
-        description: "App details have been updated successfully.",
-      });
-    },
-    onError: (error) => {
-      console.error('Error updating app:', error);
-      toast({
-        title: "Error",
-        description: "Failed to update app details. Please try again.",
-        variant: "destructive"
-      });
-    }
-  });
-
   return {
     featureApp: featureAppMutation.mutate,
     hideApp: hideAppMutation.mutate,
     approveApp: approveAppMutation.mutate,
-    updateApp: updateAppMutation.mutate,
-    isUpdatingApp: featureAppMutation.isPending || hideAppMutation.isPending || approveAppMutation.isPending || updateAppMutation.isPending
+    isUpdatingApp: featureAppMutation.isPending || hideAppMutation.isPending || approveAppMutation.isPending
   };
 };

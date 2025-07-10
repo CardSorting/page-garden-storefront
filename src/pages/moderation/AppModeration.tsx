@@ -11,7 +11,7 @@ import ImprovedAppModeration from '@/components/admin/moderation/ImprovedAppMode
 const AppModeration = () => {
   const { isAdmin } = useAdminRoles();
   const { apps, isLoading, error } = useApps(true); // Include hidden apps for admin
-  const { featureApp, hideApp, approveApp, isUpdatingApp, updateApp } = useAppModeration();
+  const { featureApp, hideApp, approveApp, isUpdatingApp } = useAppModeration();
 
   if (!isAdmin) {
     return (
@@ -95,7 +95,6 @@ const AppModeration = () => {
             apps={apps}
             onFeatureApp={(appId, featured) => featureApp({ appId, featured })}
             onApproveApp={(appId, approved) => approveApp({ appId, approved })}
-            onUpdateApp={(appId, updates) => updateApp({ appId, updates })}
             isUpdating={isUpdatingApp}
           />
         )}

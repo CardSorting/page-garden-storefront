@@ -3,14 +3,37 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/contexts/AuthContext';
 import { toast } from '@/hooks/use-toast';
-import { Database } from '@/types/supabase';
 
-export type App = Database['public']['Tables']['apps']['Row'] & {
-  owner?: Database['public']['Tables']['profiles']['Row'];
-  is_featured: boolean;
-  is_hidden: boolean;
-  is_approved: boolean;
-};
+export interface App {
+  id: string;
+  name: string;
+  description: string;
+  category: string;
+  stars: number;
+  forks: number;
+  created_at: string;
+  updated_at: string;
+  github_url: string;
+  demo_url: string | null;
+  user_id: string;
+  technologies: string[];
+  image_url: string | null;
+  icon_url: string | null;
+  screenshots: string[];
+  media_urls: Record<string, any>;
+  view_count: number;
+  like_count: number;
+  bookmark_count: number;
+  review_count: number;
+  youtube_url?: string | null;
+  is_featured?: boolean;
+  is_hidden?: boolean;
+  is_approved?: boolean;
+  owner?: {
+    name: string;
+    avatar: string;
+  };
+}
 
 export const useApps = (includeHidden: boolean = false) => {
   const { user } = useAuth();
@@ -22,7 +45,7 @@ export const useApps = (includeHidden: boolean = false) => {
       // Build the query
       let query = supabase
         .from('apps')
-        .select('*, long_description, data_safety')
+        .select('*')
         .order('created_at', { ascending: false });
 
       // Filter out hidden apps unless explicitly requested (for admin views)
@@ -41,7 +64,7 @@ export const useApps = (includeHidden: boolean = false) => {
       const userIds = [...new Set(appsData.map(app => app.user_id))];
       const { data: profilesData, error: profilesError } = await supabase
         .from('profiles')
-        .select('*')
+        .select('id, username, full_name, avatar_url')
         .in('id', userIds);
 
       if (profilesError) {
@@ -60,7 +83,10 @@ export const useApps = (includeHidden: boolean = false) => {
           ...app,
           screenshots: app.screenshots || [],
           media_urls: (app.media_urls as Record<string, any>) || {},
-          owner: profile
+          owner: {
+            name: profile?.full_name || profile?.username || 'Anonymous',
+            avatar: profile?.avatar_url || null
+          }
         };
       });
     }
