@@ -3,16 +3,33 @@ import React from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { ArrowLeft, Egg, Share, MoreVertical } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { useApps } from '@/hooks/useApps';
-import { findAppBySlug, generateSlug } from '@/utils/slugUtils';
+import { useQuery } from '@tanstack/react-query';
+import { supabase } from '@/integrations/supabase/client';
+import { App } from '@/hooks/useApps';
+import { generateSlug } from '@/utils/slugUtils';
 import { AppActions } from '@/components/app-listing/AppActions';
 
 const AppIframe = () => {
   const { slug } = useParams<{ slug: string }>();
-  const { apps, isLoading } = useApps(true); // Fetch all apps, including unapproved ones
   const navigate = useNavigate();
 
-  const app = slug ? findAppBySlug(apps, slug) : null;
+  const { data: app, isLoading } = useQuery<App | null>({
+    queryKey: ['app-by-slug', slug],
+    queryFn: async () => {
+      if (!slug) return null;
+      const { data, error } = await supabase.functions.invoke('get-app-by-slug', {
+        body: { slug },
+      });
+
+      if (error) {
+        throw new Error(`Error fetching app by slug: ${error.message}`);
+      }
+      
+      return data.app;
+    },
+    enabled: !!slug,
+  });
+
   const appSlug = app ? generateSlug(app.name) : '';
 
   // Navigate back to app details page
@@ -159,7 +176,7 @@ const AppIframe = () => {
                 <h1 className="text-lg sm:text-2xl font-bold bg-gradient-to-r from-orange-500 via-amber-500 to-yellow-500 bg-clip-text text-transparent">
                   EggPlays
                 </h1>
-                <span className="text-gray-500 text-sm truncate">- {app.name} by {app.owner?.name}</span>
+                <span className="text-gray-500 text-sm truncate">- {app.name} by {app.owner?.full_name}</span>
               </div>
               
               {/* Mobile view */}
