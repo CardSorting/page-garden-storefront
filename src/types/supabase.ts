@@ -162,7 +162,7 @@ export type Database = {
           is_hidden: boolean | null
           like_count: number | null
           long_description: string | null
-          media_urls: Json | null
+          media_urls: { youtube_url?: string | null } | null
           name: string
           review_count: number | null
           screenshots: string[] | null
@@ -195,7 +195,7 @@ export type Database = {
           is_hidden?: boolean | null
           like_count?: number | null
           long_description?: string | null
-          media_urls?: Json | null
+          media_urls?: { youtube_url?: string | null } | null
           name: string
           review_count?: number | null
           screenshots?: string[] | null
@@ -228,7 +228,7 @@ export type Database = {
           is_hidden?: boolean | null
           like_count?: number | null
           long_description?: string | null
-          media_urls?: Json | null
+          media_urls?: { youtube_url?: string | null } | null
           name?: string
           review_count?: number | null
           screenshots?: string[] | null

@@ -64,7 +64,7 @@ export const useApps = (includeHidden: boolean = false) => {
   });
 
   const createAppMutation = useMutation({
-    mutationFn: async (newApp: Omit<App, 'id' | 'created_at' | 'updated_at' | 'user_id' | 'owner' | 'view_count' | 'like_count' | 'bookmark_count' | 'review_count'>) => {
+    mutationFn: async (newApp: Omit<Database['public']['Tables']['apps']['Insert'], 'user_id'>) => {
       if (!user) throw new Error('User must be authenticated');
 
       const { data, error } = await supabase

@@ -10,6 +10,7 @@ import AppDetailsStep from '@/components/submission/AppDetailsStep';
 import RepositoryStep from '@/components/submission/RepositoryStep';
 import MediaStep from '@/components/submission/MediaStep';
 import ReviewStep from '@/components/submission/ReviewStep';
+import { validateStep } from '@/components/submission/ValidationUtils';
 
 const SubmitApp = () => {
   const navigate = useNavigate();
@@ -77,25 +78,19 @@ const SubmitApp = () => {
     }
   }, [user, navigate]);
 
-  const validateStep = (step: number): boolean => {
-    switch (step) {
-      case 1:
-        return !!(formData.name && formData.description && formData.category);
-      case 2:
-        return !!(formData.demo_url);
-      case 3:
-        return formData.screenshots.length > 0; // At least one screenshot is required
-      case 4:
-        return true; // Review step
-      default:
-        return false;
-    }
-  };
-
   const handleNext = () => {
-    if (validateStep(currentStep)) {
+    const { errors, isValid } = validateStep(currentStep, formData);
+    if (isValid) {
       setCompletedSteps(prev => new Set([...prev, currentStep]));
       setCurrentStep(currentStep + 1);
+    } else {
+      Object.values(errors).forEach(error => {
+        toast({
+          title: "Validation Error",
+          description: error,
+          variant: "destructive"
+        });
+      });
     }
   };
 
@@ -124,7 +119,6 @@ const SubmitApp = () => {
         technologies: [],
         screenshots: formData.screenshots,
         icon_url: formData.icon_url || null,
-        youtube_url: formData.youtube_url || null,
         stars: 0,
         forks: 0,
         image_url: formData.screenshots[0] || null,
@@ -165,7 +159,7 @@ const SubmitApp = () => {
   ];
 
   const CurrentStepComponent = steps[currentStep - 1].component;
-  const currentStepValid = validateStep(currentStep);
+  const currentStepValid = validateStep(currentStep, formData).isValid;
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50/30 to-purple-50/20">
