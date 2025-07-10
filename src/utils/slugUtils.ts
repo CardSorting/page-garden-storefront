@@ -10,5 +10,11 @@ export const generateSlug = (name: string): string => {
 };
 
 export const findAppBySlug = (apps: any[], slug: string) => {
-  return apps.find(app => generateSlug(app.name) === slug);
+  if (!slug) return undefined;
+  const normalizedSlug = slug.trim().toLowerCase();
+  return apps.find(app => {
+    if (!app.name) return false;
+    const appSlug = generateSlug(app.name);
+    return appSlug === normalizedSlug;
+  });
 };
