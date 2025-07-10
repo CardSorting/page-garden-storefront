@@ -23,6 +23,7 @@ import Badges from "./pages/Badges";
 import BlockedUsers from "./pages/BlockedUsers";
 import AdminDashboard from "./pages/AdminDashboard";
 import AppModeration from "./pages/moderation/AppModeration";
+import AppDetailsPage from "./pages/moderation/AppDetails";
 import FlaggedApps from "./pages/moderation/FlaggedApps";
 import CommentModeration from "./pages/moderation/CommentModeration";
 import ReviewModeration from "./pages/moderation/ReviewModeration";
@@ -64,6 +65,11 @@ function App() {
                   <Route path="/moderation/apps" element={
                     <AdminProtectedRoute>
                       <AppModeration />
+                    </AdminProtectedRoute>
+                  } />
+                  <Route path="/moderation/apps/:appId" element={
+                    <AdminProtectedRoute>
+                      <AppDetailsPage />
                     </AdminProtectedRoute>
                   } />
                   <Route path="/moderation/flagged-apps" element={
