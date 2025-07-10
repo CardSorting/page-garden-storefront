@@ -117,11 +117,19 @@ const MediaUploader: React.FC<MediaUploaderProps> = ({
 
   const handleYouTubeUrlChange = (url: string) => {
     setYoutubeUrl(url);
-    // Immediately notify parent of YouTube URL changes
+    // Preserve existing media data when updating YouTube URL
+    notifyParentOfChanges(
+      mediaFiles.filter(f => f.uploadPath).map(f => f.uploadPath!),
+      iconFile?.uploadPath,
+      url
+    );
+  };
+
+  const notifyParentOfChanges = (screenshots: string[], iconUrl?: string, youtubeUrl?: string) => {
     onMediaChange({
-      screenshots: mediaFiles.filter(f => f.uploadPath).map(f => f.uploadPath!),
-      icon_url: iconFile?.uploadPath,
-      youtube_url: url || undefined
+      screenshots,
+      icon_url: iconUrl,
+      youtube_url: youtubeUrl || undefined
     });
   };
 
@@ -131,7 +139,13 @@ const MediaUploader: React.FC<MediaUploaderProps> = ({
       if (file?.url) {
         URL.revokeObjectURL(file.url);
       }
-      return prev.filter(f => f.id !== id);
+      const updatedFiles = prev.filter(f => f.id !== id);
+      
+      // Notify parent of changes after removal
+      const uploadedFiles = updatedFiles.filter(f => f.uploadPath).map(f => f.uploadPath!);
+      notifyParentOfChanges(uploadedFiles, iconFile?.uploadPath, youtubeUrl);
+      
+      return updatedFiles;
     });
   };
 
@@ -140,6 +154,18 @@ const MediaUploader: React.FC<MediaUploaderProps> = ({
       URL.revokeObjectURL(iconFile.url);
     }
     setIconFile(null);
+    
+    // Notify parent of changes after icon removal
+    const uploadedScreenshots = mediaFiles.filter(f => f.uploadPath).map(f => f.uploadPath!);
+    notifyParentOfChanges(uploadedScreenshots, undefined, youtubeUrl);
+  };
+
+  const sanitizeFileName = (fileName: string): string => {
+    // Remove special characters and spaces, replace with underscores
+    return fileName
+      .replace(/[^a-zA-Z0-9.-]/g, '_')
+      .replace(/_+/g, '_')
+      .replace(/^_|_$/g, '');
   };
 
   const uploadAllMedia = async () => {
@@ -152,14 +178,16 @@ const MediaUploader: React.FC<MediaUploaderProps> = ({
 
       // Upload screenshots
       mediaFiles.forEach((mediaFile, index) => {
-        const fileName = `${userFolder}/screenshot-${index}-${mediaFile.file.name}`;
+        const sanitizedName = sanitizeFileName(mediaFile.file.name);
+        const fileName = `${userFolder}/screenshot-${index}-${sanitizedName}`;
         uploadPromises.push(uploadFile(mediaFile.file, fileName));
       });
 
       // Upload icon if present
       let iconPromise: Promise<string | null> | null = null;
       if (iconFile) {
-        const iconFileName = `${userFolder}/icon-${iconFile.file.name}`;
+        const sanitizedIconName = sanitizeFileName(iconFile.file.name);
+        const iconFileName = `${userFolder}/icon-${sanitizedIconName}`;
         iconPromise = uploadFile(iconFile.file, iconFileName);
       }
 
@@ -168,23 +196,27 @@ const MediaUploader: React.FC<MediaUploaderProps> = ({
 
       const validScreenshots = screenshotUrls.filter(url => url !== null) as string[];
       
-      // Update media files with upload status
-      setMediaFiles(prev => prev.map((file, index) => ({
+      // Update media files with upload status and paths
+      const updatedMediaFiles = mediaFiles.map((file, index) => ({
         ...file,
         uploaded: screenshotUrls[index] !== null,
         uploadPath: screenshotUrls[index] || undefined
-      })));
+      }));
 
-      if (iconFile && iconUrl) {
-        setIconFile(prev => prev ? { ...prev, uploaded: true, uploadPath: iconUrl } : null);
+      const updatedIconFile = iconFile && iconUrl ? { 
+        ...iconFile, 
+        uploaded: true, 
+        uploadPath: iconUrl 
+      } : iconFile;
+
+      // Update state first
+      setMediaFiles(updatedMediaFiles);
+      if (updatedIconFile) {
+        setIconFile(updatedIconFile);
       }
 
-      // Notify parent component
-      onMediaChange({
-        screenshots: validScreenshots,
-        icon_url: iconUrl || undefined,
-        youtube_url: youtubeUrl || undefined
-      });
+      // Then notify parent with the correct data
+      notifyParentOfChanges(validScreenshots, iconUrl || undefined, youtubeUrl);
 
       toast({
         title: "Media uploaded successfully",

@@ -110,6 +110,11 @@ const SubmitApp = () => {
 
   const handleSubmit = async () => {
     try {
+      console.log('SubmitApp: Submitting with form data:', formData);
+      console.log('SubmitApp: Screenshots:', formData.screenshots);
+      console.log('SubmitApp: Icon URL:', formData.icon_url);
+      console.log('SubmitApp: YouTube URL:', formData.youtube_url);
+      
       await createApp({
         name: formData.name,
         description: formData.description,

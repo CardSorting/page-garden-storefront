@@ -17,9 +17,7 @@ export const validateStep = (step: number, formData: any) => {
     if (!formData.screenshots || formData.screenshots.length === 0) {
       errors.screenshots = 'At least one screenshot is required';
     }
-    if (!formData.icon_url) {
-      errors.icon_url = 'App icon is required';
-    }
+    // Icon is optional but recommended
   }
 
   return { errors, isValid: Object.keys(errors).length === 0 };
