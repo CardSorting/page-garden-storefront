@@ -16,14 +16,17 @@ import {
   Clock,
   User,
   Calendar,
-  Tag
+  Tag,
+  Info
 } from 'lucide-react';
 import { formatDistanceToNow } from 'date-fns';
+import AppDetailsDialog from '@/components/admin/moderation/AppDetailsDialog';
 
 interface App {
   id: string;
   name: string;
   description: string;
+  long_description?: string;
   image_url?: string;
   owner?: {
     name: string;
@@ -36,6 +39,12 @@ interface App {
   created_at: string;
   github_url: string;
   demo_url: string | null;
+  technologies?: string[];
+  data_safety?: {
+    collects_data: boolean;
+    data_collected?: string[];
+    data_shared?: string[];
+  };
 }
 
 interface ImprovedAppModerationProps {
@@ -54,6 +63,7 @@ const ImprovedAppModeration = ({
   const [searchQuery, setSearchQuery] = useState('');
   const [categoryFilter, setCategoryFilter] = useState('all');
   const [activeTab, setActiveTab] = useState('pending');
+  const [selectedApp, setSelectedApp] = useState<App | null>(null);
 
   // Filter and categorize apps
   const filteredApps = useMemo(() => {
@@ -177,6 +187,15 @@ const ImprovedAppModeration = ({
                   )}
                 </Button>
               )}
+              
+              <Button
+                onClick={() => setSelectedApp(app)}
+                variant="outline"
+                size="sm"
+              >
+                <Info className="w-4 h-4 mr-2" />
+                View Details
+              </Button>
 
               {/* View Links */}
               <Button 
@@ -344,6 +363,14 @@ const ImprovedAppModeration = ({
           )}
         </TabsContent>
       </Tabs>
+      
+      {selectedApp && (
+        <AppDetailsDialog
+          app={selectedApp}
+          isOpen={!!selectedApp}
+          onOpenChange={(isOpen) => !isOpen && setSelectedApp(null)}
+        />
+      )}
     </div>
   );
 };
