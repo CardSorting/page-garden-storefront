@@ -25,7 +25,7 @@ const AppHeader: React.FC<AppHeaderProps> = ({ app, showTrendingBadge = false })
           Hot
         </Badge>
       )}
-      {app.is_featured && (
+      {app.isFeatured && (
         <Badge variant="secondary" className="bg-purple-100 text-purple-800">
           Featured
         </Badge>

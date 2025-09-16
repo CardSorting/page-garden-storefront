@@ -36,7 +36,7 @@ const LeaderboardList: React.FC<LeaderboardListProps> = ({
         app.name.toLowerCase().includes(query) ||
         app.description.toLowerCase().includes(query) ||
         app.category.toLowerCase().includes(query) ||
-        app.owner?.name?.toLowerCase().includes(query)
+        app.owner?.fullName?.toLowerCase().includes(query)
       );
     }
 
@@ -69,23 +69,23 @@ const LeaderboardList: React.FC<LeaderboardListProps> = ({
       switch (sortFilter) {
         case 'trending':
           // Calculate trending score: likes + views + reviews with time decay
-          const aCreated = new Date(a.created_at);
-          const bCreated = new Date(b.created_at);
+          const aCreated = new Date(a.createdAt);
+          const bCreated = new Date(b.createdAt);
           const aRecent = aCreated > threshold ? 1.5 : 1;
           const bRecent = bCreated > threshold ? 1.5 : 1;
           
-          const aScore = (a.like_count + a.view_count + a.review_count * 2) * aRecent;
-          const bScore = (b.like_count + b.view_count + b.review_count * 2) * bRecent;
+          const aScore = (a.likeCount + a.viewCount + a.reviewCount * 2) * aRecent;
+          const bScore = (b.likeCount + b.viewCount + b.reviewCount * 2) * bRecent;
           return bScore - aScore;
         
         case 'likes':
-          return b.like_count - a.like_count;
+          return b.likeCount - a.likeCount;
         
         case 'views':
-          return b.view_count - a.view_count;
+          return b.viewCount - a.viewCount;
         
         case 'recent':
-          return new Date(b.created_at).getTime() - new Date(a.created_at).getTime();
+          return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
         
         default:
           return 0;

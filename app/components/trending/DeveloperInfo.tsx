@@ -12,12 +12,12 @@ const DeveloperInfo: React.FC<DeveloperInfoProps> = ({ app }) => {
   return (
     <div className="flex items-center space-x-2 mb-3">
       <Avatar className="w-6 h-6">
-        <AvatarImage src={app.owner?.avatar} />
+        <AvatarImage src={app.owner?.avatarUrl} />
         <AvatarFallback className="text-xs">
-          {app.owner?.name?.charAt(0) || 'U'}
+          {app.owner?.fullName?.charAt(0) || 'U'}
         </AvatarFallback>
       </Avatar>
-      <span className="text-sm text-gray-500">by {app.owner?.name}</span>
+      <span className="text-sm text-gray-500">by {app.owner?.fullName}</span>
       <Badge variant="outline" className="text-xs">
         {app.category}
       </Badge>

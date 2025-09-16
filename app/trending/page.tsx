@@ -43,18 +43,18 @@ export default function TrendingPage() {
   const sortedApps = [...filteredApps].sort((a, b) => {
     switch (sortFilter) {
       case 'likes':
-        return (b.votes_count || 0) - (a.votes_count || 0)
+        return (b.likeCount || 0) - (a.likeCount || 0)
       case 'views':
-        return (b.views_count || 0) - (a.views_count || 0)
+        return (b.viewCount || 0) - (a.viewCount || 0)
       case 'recent':
-        return new Date(b.created_at).getTime() - new Date(a.created_at).getTime()
+        return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
       case 'trending':
       default:
         // Calculate trending score (combination of likes, views, and recency)
-        const aScore = (a.votes_count || 0) * 2 + (a.views_count || 0) + 
-          Math.max(0, 30 - Math.floor((Date.now() - new Date(a.created_at).getTime()) / (1000 * 60 * 60 * 24)))
-        const bScore = (b.votes_count || 0) * 2 + (b.views_count || 0) + 
-          Math.max(0, 30 - Math.floor((Date.now() - new Date(b.created_at).getTime()) / (1000 * 60 * 60 * 24)))
+        const aScore = (a.likeCount || 0) * 2 + (a.viewCount || 0) + 
+          Math.max(0, 30 - Math.floor((Date.now() - new Date(a.createdAt).getTime()) / (1000 * 60 * 60 * 24)))
+        const bScore = (b.likeCount || 0) * 2 + (b.viewCount || 0) + 
+          Math.max(0, 30 - Math.floor((Date.now() - new Date(b.createdAt).getTime()) / (1000 * 60 * 60 * 24)))
         return bScore - aScore
     }
   })
@@ -110,26 +110,30 @@ export default function TrendingPage() {
               isLoading={isLoading}
               timeFilter={timeFilter}
               sortFilter={sortFilter}
+              selectedCategory={selectedCategory}
+              searchQuery={searchQuery}
+              user={user}
             />
           </div>
 
           {/* Sidebar Stats */}
           <div className="lg:w-80">
-            <TrendingStats apps={apps} timeFilter={timeFilter} />
+            <TrendingStats apps={apps} />
           </div>
         </div>
       </div>
 
       {/* Mobile Filters Sheet */}
       <MobileFiltersSheet
-        isOpen={mobileFiltersOpen}
-        onClose={() => setMobileFiltersOpen(false)}
+        open={mobileFiltersOpen}
+        onOpenChange={setMobileFiltersOpen}
         timeFilter={timeFilter}
         sortFilter={sortFilter}
         selectedCategory={selectedCategory}
         onTimeFilterChange={setTimeFilter}
         onSortFilterChange={setSortFilter}
         onCategoryChange={setSelectedCategory}
+        apps={apps}
       />
     </div>
   )

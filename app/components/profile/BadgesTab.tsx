@@ -45,7 +45,14 @@ const BadgesTab: React.FC<BadgesTabProps> = ({ userId }) => {
           demo_url,
           technologies,
           screenshots,
-          media_urls
+          media_urls,
+          is_featured,
+          is_hidden,
+          is_approved,
+          featured_at,
+          featured_by,
+          hidden_at,
+          hidden_by
         `)
         .eq('user_id', userId)
         .order('created_at', { ascending: false });
@@ -63,12 +70,49 @@ const BadgesTab: React.FC<BadgesTabProps> = ({ userId }) => {
       if (profileError) console.error('Error fetching profile:', profileError);
 
       return apps.map(app => ({
-        ...app,
+        id: app.id,
+        name: app.name,
+        description: app.description,
+        category: app.category,
+        githubUrl: app.github_url,
+        demoUrl: app.demo_url,
+        iconUrl: app.icon_url,
+        imageUrl: app.image_url,
         screenshots: app.screenshots || [],
-        media_urls: (app.media_urls as Record<string, any>) || {},
+        technologies: app.technologies || [],
+        mediaUrls: (app.media_urls as Record<string, any>) || {},
+        userId: app.user_id,
+        isFeatured: app.is_featured,
+        isHidden: app.is_hidden,
+        isApproved: app.is_approved,
+        featuredAt: app.featured_at ? new Date(app.featured_at) : null,
+        featuredBy: app.featured_by,
+        hiddenAt: app.hidden_at ? new Date(app.hidden_at) : null,
+        hiddenBy: app.hidden_by,
+        viewCount: app.view_count,
+        likeCount: app.like_count,
+        bookmarkCount: app.bookmark_count,
+        reviewCount: app.review_count,
+        stars: app.stars,
+        forks: app.forks,
+        createdAt: app.created_at ? new Date(app.created_at) : null,
+        updatedAt: app.updated_at ? new Date(app.updated_at) : null,
         owner: {
-          name: profile?.full_name || profile?.username || 'Anonymous',
-          avatar: profile?.avatar_url || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=40&h=40&fit=crop&crop=face'
+          id: profile?.id || '',
+          username: profile?.username || '',
+          fullName: profile?.full_name || profile?.username || 'Anonymous',
+          bio: '',
+          avatarUrl: profile?.avatar_url || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=40&h=40&fit=crop&crop=face',
+          githubUsername: '',
+          githubAvatarUrl: '',
+          githubConnectedAt: null,
+          website: '',
+          location: '',
+          followerCount: 0,
+          followingCount: 0,
+          flagCount: 0,
+          createdAt: new Date(),
+          updatedAt: new Date(),
         }
       }));
     },

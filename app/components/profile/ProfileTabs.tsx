@@ -1,6 +1,6 @@
 
 import React from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useSearchParams, useRouter, usePathname } from 'next/navigation';
 import { Heart, Bookmark, Code } from 'lucide-react';
 
 interface ProfileTabsProps {
@@ -10,14 +10,16 @@ interface ProfileTabsProps {
 }
 
 const ProfileTabs = ({ likedCount, bookmarkedCount, publishedCount }: ProfileTabsProps) => {
-  const [searchParams, setSearchParams] = useSearchParams();
-  const activeTab = searchParams.get('tab') || 'published';
+  const searchParams = useSearchParams();
+  const router = useRouter();
+  const pathname = usePathname();
+  const activeTab = searchParams?.get('tab') || 'published';
 
   const handleTabChange = (tab: string) => {
     if (tab === 'published') {
-      setSearchParams({});
+      router.push(pathname);
     } else {
-      setSearchParams({ tab });
+      router.push(`${pathname}?tab=${tab}`);
     }
   };
 

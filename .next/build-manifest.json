@@ -1,17 +1,33 @@
 {
   "polyfillFiles": [
-    "static/chunks/polyfills.js"
+    "static/chunks/polyfills-42372ed130431b0a.js"
   ],
   "devFiles": [],
   "ampDevFiles": [],
   "lowPriorityFiles": [
-    "static/development/_buildManifest.js",
-    "static/development/_ssgManifest.js"
+    "static/ZWxeIOhee1d5VjYnJgk1Q/_buildManifest.js",
+    "static/ZWxeIOhee1d5VjYnJgk1Q/_ssgManifest.js"
   ],
-  "rootMainFiles": [],
+  "rootMainFiles": [
+    "static/chunks/webpack-339c334b1b7ee483.js",
+    "static/chunks/4bd1b696-409494caf8c83275.js",
+    "static/chunks/493-96d041137d59c2c4.js",
+    "static/chunks/main-app-370443bf2b07f12f.js"
+  ],
   "rootMainFilesTree": {},
   "pages": {
-    "/_app": []
+    "/_app": [
+      "static/chunks/webpack-339c334b1b7ee483.js",
+      "static/chunks/framework-2f25e67042cce4e0.js",
+      "static/chunks/main-d4d363e70414b308.js",
+      "static/chunks/pages/_app-54e7c667698db543.js"
+    ],
+    "/_error": [
+      "static/chunks/webpack-339c334b1b7ee483.js",
+      "static/chunks/framework-2f25e67042cce4e0.js",
+      "static/chunks/main-d4d363e70414b308.js",
+      "static/chunks/pages/_error-742367f96148466f.js"
+    ]
   },
   "ampFirstPages": []
 }

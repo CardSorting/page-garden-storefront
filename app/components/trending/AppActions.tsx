@@ -63,7 +63,7 @@ const AppActions: React.FC<AppActionsProps> = ({ app, user }) => {
     {
       variant: "outline" as const,
       asChild: true,
-      href: app.github_url,
+      href: app.githubUrl,
       className: "group hover:bg-gray-900 hover:text-white hover:border-gray-900 transition-all duration-300 hover:shadow-lg min-h-[44px] px-4",
       icon: Github,
       iconClassName: "w-5 h-5 lg:mr-2 group-hover:scale-110 transition-all duration-300",
@@ -73,12 +73,12 @@ const AppActions: React.FC<AppActionsProps> = ({ app, user }) => {
     {
       variant: "outline" as const,
       asChild: true,
-      href: app.demo_url,
+      href: app.demoUrl,
       className: "group hover:bg-gradient-to-r hover:from-blue-500 hover:to-blue-600 hover:text-white hover:border-blue-500 transition-all duration-300 hover:shadow-lg hover:shadow-blue-200 min-h-[44px] px-4",
       icon: ExternalLink,
       iconClassName: "w-5 h-5 lg:mr-2 group-hover:scale-110 transition-all duration-300",
       text: "Demo",
-      show: !!app.demo_url
+      show: !!app.demoUrl
     },
     {
       variant: "outline" as const,

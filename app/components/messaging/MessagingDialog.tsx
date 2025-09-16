@@ -3,7 +3,6 @@ import React, { useState, useEffect } from 'react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { useMessages } from '@/hooks/useMessages';
 import { useQuery } from '@tanstack/react-query';
-import { DatabaseService } from '@/services/database';
 import MessagesList from './MessagesList';
 import MessageInput from './MessageInput';
 import ConversationsList from './ConversationsList';
@@ -36,7 +35,11 @@ const MessagingDialog = ({ open, onOpenChange, initialRecipientId }: MessagingDi
     queryFn: async () => {
       if (!selectedRecipientId) return null;
       
-      return await DatabaseService.getProfileById(selectedRecipientId);
+      const response = await fetch(`/api/profiles/${selectedRecipientId}`);
+      if (!response.ok) {
+        throw new Error('Failed to fetch profile');
+      }
+      return await response.json();
     },
     enabled: !!selectedRecipientId
   });

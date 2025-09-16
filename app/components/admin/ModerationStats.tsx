@@ -78,9 +78,9 @@ const ModerationStats = () => {
     },
     { 
       type: 'Apps', 
-      pending: apps.filter(a => !a.is_featured && !a.is_hidden).length, 
-      approved: apps.filter(a => !a.is_hidden).length, 
-      rejected: apps.filter(a => a.is_hidden).length, 
+      pending: apps.filter(a => !a.isFeatured && !a.isHidden).length, 
+      approved: apps.filter(a => !a.isHidden).length, 
+      rejected: apps.filter(a => a.isHidden).length, 
       total: apps.length 
     }
   ];
@@ -108,7 +108,7 @@ const ModerationStats = () => {
       <QuickActions 
         flaggedComments={comments.filter(c => c.is_flagged).length}
         pendingReviews={pendingReviews}
-        newApps={apps.filter(a => !a.is_featured && !a.is_hidden).length}
+        newApps={apps.filter(a => !a.isFeatured && !a.isHidden).length}
       />
     </div>
   );

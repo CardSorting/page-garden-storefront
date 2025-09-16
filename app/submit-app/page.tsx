@@ -44,7 +44,8 @@ export default function SubmitAppPage() {
     pricing_model: 'Free',
     subscription_details: '',
     in_app_purchases: false,
-    monetization_details: ''
+    monetization_details: '',
+    youtube_url: ''
   })
 
   const steps = [
@@ -106,7 +107,25 @@ export default function SubmitAppPage() {
 
   const handleSubmit = async () => {
     try {
-      await createApp(formData)
+      // Map snake_case form data to camelCase for database
+      const appData = {
+        name: formData.name,
+        description: formData.description,
+        category: formData.category,
+        githubUrl: formData.github_url,
+        demoUrl: formData.demo_url,
+        iconUrl: formData.icon_url,
+        imageUrl: formData.screenshots[0] || '',
+        screenshots: formData.screenshots,
+        technologies: formData.technologies,
+        mediaUrls: {
+          youtube_url: formData.youtube_url,
+          privacy_policy_url: formData.privacy_policy_url,
+          terms_of_service_url: formData.terms_of_service_url
+        }
+      };
+      
+      await createApp(appData)
       toast({
         title: "Success!",
         description: "Your app has been submitted successfully.",
@@ -132,6 +151,7 @@ export default function SubmitAppPage() {
             formData={formData}
             updateFormData={updateFormData}
             onNext={handleNext}
+            onBack={() => {}}
           />
         )
       case 2:
@@ -140,7 +160,7 @@ export default function SubmitAppPage() {
             formData={formData}
             updateFormData={updateFormData}
             onNext={handleNext}
-            onPrevious={handlePrevious}
+            onBack={handlePrevious}
           />
         )
       case 3:
@@ -149,16 +169,16 @@ export default function SubmitAppPage() {
             formData={formData}
             updateFormData={updateFormData}
             onNext={handleNext}
-            onPrevious={handlePrevious}
+            onBack={handlePrevious}
           />
         )
       case 4:
         return (
           <ReviewStep
             formData={formData}
-            onPrevious={handlePrevious}
             onSubmit={handleSubmit}
             isSubmitting={isCreating}
+            onBack={handlePrevious}
           />
         )
       default:

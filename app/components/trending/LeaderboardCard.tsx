@@ -40,7 +40,7 @@ const LeaderboardCard: React.FC<LeaderboardCardProps> = ({
             <div className="relative group">
               <div className="w-24 h-24 rounded-xl overflow-hidden bg-gray-100 shadow-lg">
                 <img
-                  src={app.image_url || 'https://images.unsplash.com/photo-1551650975-87deedd944c3?w=96&h=96&fit=crop'}
+                  src={app.imageUrl || 'https://images.unsplash.com/photo-1551650975-87deedd944c3?w=96&h=96&fit=crop'}
                   alt={app.name}
                   className="w-full h-full object-cover"
                 />
@@ -80,7 +80,7 @@ const LeaderboardCard: React.FC<LeaderboardCardProps> = ({
             </div>
             
             <div className="flex-shrink-0 relative group">
-              <AppImage imageUrl={app.image_url} name={app.name} />
+              <AppImage imageUrl={app.imageUrl} name={app.name} />
               {/* Image hover effect */}
               <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-lg"></div>
             </div>

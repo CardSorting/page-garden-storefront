@@ -40,7 +40,7 @@ export const AppInfoCard: React.FC<AppInfoCardProps> = ({ app, showDescription =
               <Calendar className="w-5 h-5 text-orange-600" />
               <span className="text-sm font-medium text-gray-600">Updated</span>
             </div>
-            <span className="text-sm font-semibold text-gray-900">{formatDate(app.updatedAt || app.createdAt)}</span>
+            <span className="text-sm font-semibold text-gray-900">{formatDate((app.updatedAt || app.createdAt).toString())}</span>
           </div>
           
           <div className="flex items-center justify-between py-2">

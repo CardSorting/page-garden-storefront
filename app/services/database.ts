@@ -20,7 +20,7 @@ import { eq, and, desc, asc, sql, inArray, or } from 'drizzle-orm';
 export class DatabaseService {
   // Apps
   static async getApps(includeHidden = false) {
-    let query = db
+    const baseQuery = db
       .select({
         id: apps.id,
         name: apps.name,
@@ -53,18 +53,30 @@ export class DatabaseService {
           id: profiles.id,
           username: profiles.username,
           fullName: profiles.fullName,
+          bio: profiles.bio,
           avatarUrl: profiles.avatarUrl,
+          githubUsername: profiles.githubUsername,
+          githubAvatarUrl: profiles.githubAvatarUrl,
+          githubConnectedAt: profiles.githubConnectedAt,
+          website: profiles.website,
+          location: profiles.location,
+          followerCount: profiles.followerCount,
+          followingCount: profiles.followingCount,
+          flagCount: profiles.flagCount,
+          createdAt: profiles.createdAt,
+          updatedAt: profiles.updatedAt,
         }
       })
       .from(apps)
-      .leftJoin(profiles, eq(apps.userId, profiles.id))
-      .orderBy(desc(apps.createdAt));
+      .leftJoin(profiles, eq(apps.userId, profiles.id));
 
     if (!includeHidden) {
-      query = query.where(and(eq(apps.isHidden, false), eq(apps.isApproved, true)));
+      return await baseQuery
+        .where(and(eq(apps.isHidden, false), eq(apps.isApproved, true)))
+        .orderBy(desc(apps.createdAt));
     }
 
-    return await query;
+    return await baseQuery.orderBy(desc(apps.createdAt));
   }
 
   static async getAppById(id: string) {

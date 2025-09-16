@@ -9,13 +9,13 @@ interface TrendingStatsProps {
 }
 
 const TrendingStats: React.FC<TrendingStatsProps> = ({ apps }) => {
-  const totalLikes = apps.reduce((sum, app) => sum + app.like_count, 0);
-  const totalViews = apps.reduce((sum, app) => sum + app.view_count, 0);
-  const uniqueCreators = new Set(apps.map(app => app.user_id)).size;
+  const totalLikes = apps.reduce((sum, app) => sum + app.likeCount, 0);
+  const totalViews = apps.reduce((sum, app) => sum + app.viewCount, 0);
+  const uniqueCreators = new Set(apps.map(app => app.userId)).size;
   const trendingApps = apps.filter(app => {
     const dayAgo = new Date(Date.now() - 24 * 60 * 60 * 1000);
-    const appDate = new Date(app.created_at);
-    return appDate > dayAgo && (app.like_count + app.view_count) > 10;
+    const appDate = new Date(app.createdAt);
+    return appDate > dayAgo && (app.likeCount + app.viewCount) > 10;
   }).length;
 
   const stats = [

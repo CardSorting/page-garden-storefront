@@ -1,10 +1,11 @@
 
 import React from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { Home, User, Bell, Bookmark } from 'lucide-react';
 
 const MobileBottomNav = () => {
-  const location = useLocation();
+  const pathname = usePathname();
 
   const navigationItems = [
     { icon: Home, label: 'Home', href: '/' },
@@ -17,8 +18,8 @@ const MobileBottomNav = () => {
     <div className="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 lg:hidden z-50">
       <nav className="flex">
         {navigationItems.map((item) => {
-          const isActive = location.pathname === item.href || 
-            (item.href.includes('?') && location.pathname + location.search === item.href);
+          const isActive = pathname === item.href || 
+            (item.href.includes('?') && pathname + window.location.search === item.href);
           
           return (
             <Link

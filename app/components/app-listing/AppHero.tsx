@@ -19,7 +19,7 @@ export const AppHero: React.FC<AppHeroProps> = ({ app, isMobile = false, showAct
   const appSlug = generateSlug(app.name);
 
   // Use icon_url if available, otherwise fallback to image_url or default
-  const appIcon = app.icon_url || app.image_url;
+  const appIcon = app.iconUrl || app.imageUrl;
 
   if (isMobile) {
     return (
@@ -41,10 +41,10 @@ export const AppHero: React.FC<AppHeroProps> = ({ app, isMobile = false, showAct
             <h1 className="text-2xl font-bold text-gray-900 mb-1 line-clamp-2">{app.name}</h1>
             <div className="flex items-center space-x-2 mb-2">
               <Avatar className="w-5 h-5">
-                <AvatarImage src={app.owner?.avatar} />
-                <AvatarFallback className="text-xs">{app.owner?.name?.[0]}</AvatarFallback>
+                <AvatarImage src={app.owner?.avatarUrl} />
+                <AvatarFallback className="text-xs">{app.owner?.fullName?.[0]}</AvatarFallback>
               </Avatar>
-              <span className="text-sm text-orange-600 font-medium">{app.owner?.name}</span>
+              <span className="text-sm text-orange-600 font-medium">{app.owner?.fullName}</span>
             </div>
             <div className="flex items-center space-x-2">
               <Badge variant="secondary" className="text-xs px-2 py-1 bg-orange-50 text-orange-700 border-orange-200">
@@ -96,11 +96,11 @@ export const AppHero: React.FC<AppHeroProps> = ({ app, isMobile = false, showAct
         
         <div className="flex items-center space-x-4 mb-6">
           <Avatar className="w-12 h-12 ring-2 ring-white shadow-lg">
-            <AvatarImage src={app.owner?.avatar} />
-            <AvatarFallback className="text-lg font-semibold">{app.owner?.name?.[0]}</AvatarFallback>
+                <AvatarImage src={app.owner?.avatarUrl} />
+            <AvatarFallback className="text-lg font-semibold">{app.owner?.fullName?.[0]}</AvatarFallback>
           </Avatar>
           <div>
-            <span className="text-xl text-orange-600 font-semibold">{app.owner?.name}</span>
+            <span className="text-xl text-orange-600 font-semibold">{app.owner?.fullName}</span>
             <p className="text-sm text-gray-500">Developer</p>
           </div>
           <div className="flex items-center space-x-1">

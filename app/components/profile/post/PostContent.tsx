@@ -85,13 +85,13 @@ export const PostContent: React.FC<PostContentProps> = ({ app, isDetailView = fa
       </div>
 
       {/* App Preview Image with enhanced mobile interaction */}
-      {app.image_url && (
+      {app.imageUrl && (
         <div className={cn(
           "relative group",
           !isDetailView && "cursor-pointer"
         )} onClick={isDetailView ? undefined : onClick}>
           <img 
-            src={app.image_url} 
+            src={app.imageUrl} 
             alt={app.name} 
             className={cn(
               "w-full object-cover transition-all duration-300",

@@ -231,22 +231,22 @@ export const CommentThread: React.FC<CommentThreadProps> = ({
                     <CardContent className="p-4">
                       <div className="flex items-start space-x-3">
                         <img
-                          src={comment.commenter?.avatar}
-                          alt={comment.commenter?.name}
+                          src={comment.commenter?.avatarUrl}
+                          alt={comment.commenter?.fullName}
                           className="w-8 h-8 rounded-full object-cover flex-shrink-0"
                         />
                         <div className="flex-1 min-w-0">
                           <div className="flex items-center justify-between mb-2">
                             <div className="flex items-center space-x-2">
                               <span className="font-medium text-sm text-gray-900">
-                                {comment.commenter?.name}
+                                {comment.commenter?.fullName}
                               </span>
                               <span className="text-xs text-gray-500">
-                                {formatDate(comment.created_at)}
+                                {formatDate(comment.createdAt.toString())}
                               </span>
                             </div>
                             <div className="flex items-center space-x-1 opacity-0 group-hover:opacity-100 transition-opacity">
-                              {user && user.id !== comment.user_id && (
+                              {user && user.id !== comment.userId && (
                                 <FlagCommentDialog commentId={comment.id}>
                                   <Button
                                     variant="ghost"
@@ -257,7 +257,7 @@ export const CommentThread: React.FC<CommentThreadProps> = ({
                                   </Button>
                                 </FlagCommentDialog>
                               )}
-                              {user?.id === comment.user_id && (
+                              {user?.id === comment.userId && (
                                 <Button
                                   variant="ghost"
                                   size="sm"
@@ -275,8 +275,8 @@ export const CommentThread: React.FC<CommentThreadProps> = ({
                         </div>
                         <CommentVoting
                           commentId={comment.id}
-                          upvoteCount={comment.upvote_count}
-                          downvoteCount={comment.downvote_count}
+                          upvoteCount={comment.upvoteCount}
+                          downvoteCount={comment.downvoteCount}
                           className="flex-shrink-0"
                         />
                       </div>

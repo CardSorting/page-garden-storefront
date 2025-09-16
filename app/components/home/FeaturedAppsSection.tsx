@@ -17,7 +17,7 @@ interface FeaturedAppsSectionProps {
 const FeaturedAppsSection: React.FC<FeaturedAppsSectionProps> = ({ apps, isLoading }) => {
   // Get featured apps or most popular ones
   const featuredApps = apps
-    .filter(app => app.is_featured || app.like_count > 5)
+    .filter(app => app.isFeatured || app.likeCount > 5)
     .slice(0, 3);
 
   if (isLoading) {
@@ -84,9 +84,9 @@ const FeaturedAppCard: React.FC<FeaturedAppCardProps> = ({ app, index }) => {
 
       {/* App image */}
       <div className="relative h-48 bg-gradient-to-br from-gray-100 to-gray-200 overflow-hidden">
-        {app.image_url ? (
+        {app.imageUrl ? (
           <img 
-            src={app.image_url} 
+            src={app.imageUrl} 
             alt={app.name} 
             className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
           />
@@ -114,7 +114,7 @@ const FeaturedAppCard: React.FC<FeaturedAppCardProps> = ({ app, index }) => {
           </Badge>
           <div className="flex items-center space-x-1 text-sm text-gray-500">
             <Star className="w-4 h-4 text-yellow-400 fill-current" />
-            <span>{formatNumber(app.like_count || 0)}</span>
+            <span>{formatNumber(app.likeCount || 0)}</span>
           </div>
         </div>
 

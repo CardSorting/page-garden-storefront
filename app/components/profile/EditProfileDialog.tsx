@@ -3,7 +3,6 @@ import React from 'react';
 import { useForm } from 'react-hook-form';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useAuth } from '@/contexts/AuthContext';
-import { DatabaseService } from '@/services/database';
 import {
   Dialog,
   DialogContent,
@@ -57,11 +56,21 @@ const EditProfileDialog = ({ open, onOpenChange, initialData }: EditProfileDialo
     mutationFn: async (data: ProfileFormData) => {
       if (!user) throw new Error('User not authenticated');
 
-      await DatabaseService.updateProfile(user.id, {
-        bio: data.bio || null,
-        location: data.location || null,
-        website: data.website || null,
+      const response = await fetch(`/api/profiles/${user.id}`, {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          bio: data.bio || null,
+          location: data.location || null,
+          website: data.website || null,
+        }),
       });
+
+      if (!response.ok) {
+        throw new Error('Failed to update profile');
+      }
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['user-profile'] });

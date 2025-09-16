@@ -36,26 +36,29 @@ const handler = NextAuth({
     },
     async signIn({ user, account, profile }) {
       if (account?.provider === 'github' && profile) {
+        // Cast profile to GitHub profile type
+        const githubProfile = profile as any;
+        
         // Create or update user profile
         await db
           .insert(profiles)
           .values({
             id: user.id,
-            username: profile.login,
-            fullName: profile.name,
-            avatarUrl: profile.avatar_url,
-            githubUsername: profile.login,
-            githubAvatarUrl: profile.avatar_url,
+            username: githubProfile.login,
+            fullName: githubProfile.name,
+            avatarUrl: githubProfile.avatar_url,
+            githubUsername: githubProfile.login,
+            githubAvatarUrl: githubProfile.avatar_url,
             githubConnectedAt: new Date(),
           })
           .onConflictDoUpdate({
             target: profiles.id,
             set: {
-              username: profile.login,
-              fullName: profile.name,
-              avatarUrl: profile.avatar_url,
-              githubUsername: profile.login,
-              githubAvatarUrl: profile.avatar_url,
+              username: githubProfile.login,
+              fullName: githubProfile.name,
+              avatarUrl: githubProfile.avatar_url,
+              githubUsername: githubProfile.login,
+              githubAvatarUrl: githubProfile.avatar_url,
               githubConnectedAt: new Date(),
               updatedAt: new Date(),
             },

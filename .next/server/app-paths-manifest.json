@@ -1,1 +1,21 @@
-{}
+{
+  "/api/apps/[id]/comments/route": "app/api/apps/[id]/comments/route.js",
+  "/api/apps/[id]/view/route": "app/api/apps/[id]/view/route.js",
+  "/api/apps/route": "app/api/apps/route.js",
+  "/api/comments/[id]/route": "app/api/comments/[id]/route.js",
+  "/_not-found/page": "app/_not-found/page.js",
+  "/api/profiles/[id]/route": "app/api/profiles/[id]/route.js",
+  "/api/apps/[id]/route": "app/api/apps/[id]/route.js",
+  "/api/auth/[...nextauth]/route": "app/api/auth/[...nextauth]/route.js",
+  "/api/apps/[id]/reviews/route": "app/api/apps/[id]/reviews/route.js",
+  "/api/reviews/[id]/route": "app/api/reviews/[id]/route.js",
+  "/app/[slug]/page": "app/app/[slug]/page.js",
+  "/auth/page": "app/auth/page.js",
+  "/dashboard/page": "app/dashboard/page.js",
+  "/category/[category]/page": "app/category/[category]/page.js",
+  "/profile/page": "app/profile/page.js",
+  "/page": "app/page.js",
+  "/submit-app/page": "app/submit-app/page.js",
+  "/trending/page": "app/trending/page.js",
+  "/categories/page": "app/categories/page.js"
+}

@@ -14,15 +14,15 @@ export const PostStats: React.FC<PostStatsProps> = ({ app }) => {
       <div className="flex items-center space-x-4">
         <div className="flex items-center space-x-1">
           <Eye className="w-4 h-4" />
-          <span>{formatNumber(app.view_count || 0)}</span>
+          <span>{formatNumber(app.viewCount || 0)}</span>
         </div>
         <div className="flex items-center space-x-1">
           <Heart className="w-4 h-4" />
-          <span>{formatNumber(app.like_count || 0)}</span>
+          <span>{formatNumber(app.likeCount || 0)}</span>
         </div>
         <div className="flex items-center space-x-1">
           <Star className="w-4 h-4" />
-          <span>{formatNumber(app.review_count || 0)}</span>
+          <span>{formatNumber(app.reviewCount || 0)}</span>
         </div>
       </div>
     </div>

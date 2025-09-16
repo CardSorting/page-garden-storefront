@@ -1,6 +1,6 @@
 
 import React from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useSearchParams } from 'next/navigation';
 import AppCard from '@/components/home/AppCard';
 import SocialPostCard from './SocialPostCard';
 import { App } from '@/hooks/useApps';
@@ -14,8 +14,8 @@ interface AppsListProps {
 }
 
 const AppsList = ({ likedApps, bookmarkedApps, publishedApps, isLoading }: AppsListProps) => {
-  const [searchParams] = useSearchParams();
-  const activeTab = searchParams.get('tab') || 'published';
+  const searchParams = useSearchParams();
+  const activeTab = searchParams?.get('tab') || 'published';
 
   let apps: App[] = [];
   let emptyMessage = '';

@@ -3,11 +3,53 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useAuth } from '@/contexts/AuthContext';
 import { toast } from '@/hooks/use-toast';
 import { generateSlug } from '@/utils/slugUtils';
-import { DatabaseService } from '@/services/database';
 import { apps, profiles } from '../db/schema';
 
-export type App = typeof apps.$inferSelect & {
-  owner?: typeof profiles.$inferSelect;
+export type App = {
+  id: string;
+  name: string;
+  description: string;
+  category: string;
+  githubUrl: string;
+  demoUrl: string | null;
+  iconUrl: string | null;
+  imageUrl: string | null;
+  screenshots: string[] | null;
+  technologies: string[] | null;
+  mediaUrls: any;
+  userId: string;
+  isFeatured: boolean | null;
+  isHidden: boolean | null;
+  isApproved: boolean | null;
+  featuredAt: Date | null;
+  featuredBy: string | null;
+  hiddenAt: Date | null;
+  hiddenBy: string | null;
+  viewCount: number | null;
+  likeCount: number | null;
+  bookmarkCount: number | null;
+  reviewCount: number | null;
+  stars: number | null;
+  forks: number | null;
+  createdAt: Date | null;
+  updatedAt: Date | null;
+  owner?: {
+    id: string | null;
+    username: string | null;
+    fullName: string | null;
+    bio: string | null;
+    avatarUrl: string | null;
+    githubUsername: string | null;
+    githubAvatarUrl: string | null;
+    githubConnectedAt: Date | null;
+    website: string | null;
+    location: string | null;
+    followerCount: number | null;
+    followingCount: number | null;
+    flagCount: number | null;
+    createdAt: Date | null;
+    updatedAt: Date | null;
+  };
 };
 
 export const useApps = (includeHidden: boolean = false) => {
@@ -17,7 +59,11 @@ export const useApps = (includeHidden: boolean = false) => {
   const { data: appsData = [], isLoading, error } = useQuery({
     queryKey: ['apps', includeHidden],
     queryFn: async () => {
-      return await DatabaseService.getApps(includeHidden);
+      const response = await fetch(`/api/apps?includeHidden=${includeHidden}`);
+      if (!response.ok) {
+        throw new Error('Failed to fetch apps');
+      }
+      return await response.json();
     }
   });
 
@@ -34,7 +80,19 @@ export const useApps = (includeHidden: boolean = false) => {
         reviewCount: 0
       };
 
-      return await DatabaseService.createApp(appData);
+      const response = await fetch('/api/apps', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(appData),
+      });
+
+      if (!response.ok) {
+        throw new Error('Failed to create app');
+      }
+
+      return await response.json();
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['apps'] });
@@ -57,7 +115,13 @@ export const useApps = (includeHidden: boolean = false) => {
     if (!user) return;
     
     try {
-      await DatabaseService.trackAppView(appId, user.id);
+      await fetch(`/api/apps/${appId}/view`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ userId: user.id }),
+      });
     } catch (error) {
       console.error('Error tracking view:', error);
     }

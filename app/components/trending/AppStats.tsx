@@ -14,20 +14,20 @@ const AppStats: React.FC<AppStatsProps> = ({ app }) => {
     return num.toString();
   };
 
-  const trendingScore = app.like_count + app.view_count + app.review_count * 2;
+  const trendingScore = app.likeCount + app.viewCount + app.reviewCount * 2;
 
   // Mobile stats - larger and simplified
   const mobileStats = [
     {
       icon: Heart,
-      value: formatNumber(app.like_count),
+      value: formatNumber(app.likeCount),
       color: 'hover:text-red-500 hover:bg-red-50',
       iconColor: 'text-red-500',
       label: 'Likes'
     },
     {
       icon: Eye,
-      value: formatNumber(app.view_count),
+      value: formatNumber(app.viewCount),
       color: 'hover:text-blue-500 hover:bg-blue-50',
       iconColor: 'text-blue-500',
       label: 'Views'
@@ -44,21 +44,21 @@ const AppStats: React.FC<AppStatsProps> = ({ app }) => {
   const desktopStats = [
     {
       icon: Heart,
-      value: formatNumber(app.like_count),
+      value: formatNumber(app.likeCount),
       color: 'hover:text-red-500 hover:bg-red-50',
       iconColor: 'text-red-500',
       label: 'Likes'
     },
     {
       icon: Eye,
-      value: formatNumber(app.view_count),
+      value: formatNumber(app.viewCount),
       color: 'hover:text-blue-500 hover:bg-blue-50',
       iconColor: 'text-blue-500',
       label: 'Views'
     },
     {
       icon: Star,
-      value: formatNumber(app.review_count),
+      value: formatNumber(app.reviewCount),
       color: 'hover:text-yellow-500 hover:bg-yellow-50',
       iconColor: 'text-yellow-500',
       label: 'Reviews'

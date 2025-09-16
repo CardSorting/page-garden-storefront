@@ -178,6 +178,7 @@ const ModeratedContentTabs = ({ onContentAction }: ModeratedContentTabsProps) =>
             apps={apps}
             onFeatureApp={handleFeatureApp}
             onHideApp={handleHideApp}
+            onApproveApp={handleFeatureApp}
             isUpdating={isUpdatingApp}
           />
         </TabsContent>

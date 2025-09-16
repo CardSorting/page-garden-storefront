@@ -6,7 +6,6 @@ import { Upload } from 'lucide-react';
 import StepIndicator from './StepIndicator';
 import BasicInfoStep from './BasicInfoStep';
 import RepositoryInfoStep from './RepositoryInfoStep';
-import TechnologiesInfoStep from './TechnologiesInfoStep';
 import MediaUploader from '@/components/media/MediaUploader';
 import { validateStep } from './ValidationUtils';
 
@@ -60,14 +59,13 @@ const CompactSubmissionDialog: React.FC<CompactSubmissionDialogProps> = ({
         name: formData.name,
         description: formData.description,
         category: formData.category,
-        github_url: formData.github_url || formData.demo_url, // Use github_url if provided, fallback to demo_url
-        demo_url: formData.demo_url,
+        githubUrl: formData.github_url || formData.demo_url, // Use github_url if provided, fallback to demo_url
+        demoUrl: formData.demo_url,
         technologies: formData.technologies,
         screenshots: formData.screenshots,
-        icon_url: formData.icon_url || null,
-        youtube_url: formData.youtube_url || null,
-        image_url: formData.screenshots[0] || null,
-        media_urls: {
+        iconUrl: formData.icon_url || null,
+        imageUrl: formData.screenshots[0] || null,
+        mediaUrls: {
           youtube_url: formData.youtube_url || null
         }
       });
@@ -128,12 +126,7 @@ const CompactSubmissionDialog: React.FC<CompactSubmissionDialogProps> = ({
           </div>
         );
       case 4:
-        return (
-          <TechnologiesInfoStep 
-            formData={formData} 
-            updateFormData={updateFormData}
-          />
-        );
+        return null; // Technologies step removed
       default:
         return null;
     }

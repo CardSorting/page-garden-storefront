@@ -3,7 +3,6 @@ import { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useAuth } from '@/contexts/AuthContext';
 import { toast } from '@/hooks/use-toast';
-import { DatabaseService } from '@/services/database';
 import { reviews } from '../db/schema';
 
 export type Review = typeof reviews.$inferSelect & {
@@ -21,7 +20,11 @@ export const useReviews = (appId: string) => {
   const { data: reviews = [], isLoading } = useQuery({
     queryKey: ['reviews', appId],
     queryFn: async () => {
-      return await DatabaseService.getReviewsByAppId(appId);
+      const response = await fetch(`/api/apps/${appId}/reviews`);
+      if (!response.ok) {
+        throw new Error('Failed to fetch reviews');
+      }
+      return await response.json();
     }
   });
 
@@ -35,11 +38,22 @@ export const useReviews = (appId: string) => {
 
       const reviewDataWithIds = {
         userId: user.id,
-        appId: appId,
         ...reviewData
       };
 
-      return await DatabaseService.createReview(reviewDataWithIds);
+      const response = await fetch(`/api/apps/${appId}/reviews`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(reviewDataWithIds),
+      });
+
+      if (!response.ok) {
+        throw new Error('Failed to create review');
+      }
+
+      return await response.json();
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['reviews', appId] });
@@ -64,7 +78,17 @@ export const useReviews = (appId: string) => {
     mutationFn: async () => {
       if (!user || !userReview) throw new Error('No review to delete');
 
-      await DatabaseService.deleteReview(userReview.id, user.id);
+      const response = await fetch(`/api/reviews/${userReview.id}`, {
+        method: 'DELETE',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ userId: user.id }),
+      });
+
+      if (!response.ok) {
+        throw new Error('Failed to delete review');
+      }
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['reviews', appId] });

@@ -4,7 +4,6 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useAuth } from '@/contexts/AuthContext';
 import { useFlagBlock } from '@/contexts/FlagBlockContext';
 import { toast } from '@/hooks/use-toast';
-import { DatabaseService } from '@/services/database';
 import { appComments } from '../db/schema';
 
 export type Comment = typeof appComments.$inferSelect & {
@@ -23,7 +22,11 @@ export const useComments = (appId: string) => {
   const { data: comments = [], isLoading } = useQuery({
     queryKey: ['comments', appId],
     queryFn: async () => {
-      const commentsData = await DatabaseService.getCommentsByAppId(appId);
+      const response = await fetch(`/api/apps/${appId}/comments`);
+      if (!response.ok) {
+        throw new Error('Failed to fetch comments');
+      }
+      const commentsData = await response.json();
       
       // Filter out comments from blocked users
       const filteredComments = commentsData.filter(comment => {
@@ -41,11 +44,22 @@ export const useComments = (appId: string) => {
 
       const commentDataWithIds = {
         userId: user.id,
-        appId: appId,
         content: commentData.content
       };
 
-      return await DatabaseService.createComment(commentDataWithIds);
+      const response = await fetch(`/api/apps/${appId}/comments`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(commentDataWithIds),
+      });
+
+      if (!response.ok) {
+        throw new Error('Failed to create comment');
+      }
+
+      return await response.json();
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['comments', appId] });
@@ -69,7 +83,17 @@ export const useComments = (appId: string) => {
     mutationFn: async (commentId: string) => {
       if (!user) throw new Error('User must be authenticated');
 
-      await DatabaseService.deleteComment(commentId, user.id);
+      const response = await fetch(`/api/comments/${commentId}`, {
+        method: 'DELETE',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ userId: user.id }),
+      });
+
+      if (!response.ok) {
+        throw new Error('Failed to delete comment');
+      }
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['comments', appId] });

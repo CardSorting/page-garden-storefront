@@ -26,20 +26,20 @@ export const PostHeader: React.FC<PostHeaderProps> = ({ app, onClick }) => {
       <div className="flex items-center space-x-3">
         <Avatar className="w-10 h-10">
           <AvatarFallback className="bg-gradient-to-br from-blue-500 to-purple-600 text-white font-semibold">
-            {getInitials(app.owner?.name || 'U')}
+            {getInitials(app.owner?.fullName || 'U')}
           </AvatarFallback>
         </Avatar>
         <div className="flex-1 min-w-0">
           <div className="flex items-center space-x-2">
             <h3 className="font-semibold text-gray-900 truncate">
-              {app.owner?.name}
+              {app.owner?.fullName}
             </h3>
             <Badge variant="secondary" className="text-xs">
               {app.category}
             </Badge>
           </div>
           <p className="text-sm text-gray-500">
-            {formatDate(app.created_at)}
+            {formatDate(app.createdAt.toString())}
           </p>
         </div>
       </div>

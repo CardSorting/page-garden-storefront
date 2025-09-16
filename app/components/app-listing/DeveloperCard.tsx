@@ -6,7 +6,6 @@ import { Calendar, MapPin, Globe, Users, Heart } from 'lucide-react';
 import { App } from '@/hooks/useApps';
 import { useRouter } from 'next/navigation';
 import { useQuery } from '@tanstack/react-query';
-import { DatabaseService } from '@/services/database';
 import { BadgeDisplay } from '@/components/profile/BadgeDisplay';
 
 interface DeveloperCardProps {
@@ -22,7 +21,11 @@ export const DeveloperCard: React.FC<DeveloperCardProps> = ({ app }) => {
     queryFn: async () => {
       if (!app.userId) return null;
       
-      return await DatabaseService.getProfileById(app.userId);
+      const response = await fetch(`/api/profiles/${app.userId}`);
+      if (!response.ok) {
+        throw new Error('Failed to fetch profile');
+      }
+      return await response.json();
     },
     enabled: !!app.userId
   });

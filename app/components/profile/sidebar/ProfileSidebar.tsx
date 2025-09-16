@@ -1,12 +1,13 @@
 
 import React from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { Home, User, Bell, Bookmark, Egg, Award, Shield, Plus } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
 import { useAdminRoles } from '@/hooks/useAdminRoles';
 
 const ProfileSidebar = () => {
-  const location = useLocation();
+  const pathname = usePathname();
   const { user } = useAuth();
   const { isAdmin } = useAdminRoles();
 
@@ -43,8 +44,8 @@ const ProfileSidebar = () => {
         {/* Navigation Cards - increased size */}
         <nav className="space-y-3 flex-1">
           {navigationItems.map((item) => {
-            const isActive = location.pathname === item.href || 
-              (item.href.includes('?') && location.pathname + location.search === item.href);
+            const isActive = pathname === item.href || 
+              (item.href.includes('?') && pathname + location.search === item.href);
             
             return (
               <Link

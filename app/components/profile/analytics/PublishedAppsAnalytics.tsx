@@ -30,9 +30,9 @@ const PublishedAppsAnalytics: React.FC<PublishedAppsAnalyticsProps> = ({ publish
     );
   }
 
-  const totalViews = publishedApps.reduce((sum, app) => sum + (app.view_count || 0), 0);
-  const totalLikes = publishedApps.reduce((sum, app) => sum + (app.like_count || 0), 0);
-  const totalBookmarks = publishedApps.reduce((sum, app) => sum + (app.bookmark_count || 0), 0);
+  const totalViews = publishedApps.reduce((sum, app) => sum + (app.viewCount || 0), 0);
+  const totalLikes = publishedApps.reduce((sum, app) => sum + (app.likeCount || 0), 0);
+  const totalBookmarks = publishedApps.reduce((sum, app) => sum + (app.bookmarkCount || 0), 0);
   const avgRating = publishedApps.reduce((sum, app) => sum + (app.stars || 0), 0) / publishedApps.length;
 
   const overviewStats = {
@@ -40,7 +40,7 @@ const PublishedAppsAnalytics: React.FC<PublishedAppsAnalyticsProps> = ({ publish
     total_likes: totalLikes,
     total_views: totalViews,
     followers: 0, // This would come from user stats
-    reviews_received: publishedApps.reduce((sum, app) => sum + (app.review_count || 0), 0)
+    reviews_received: publishedApps.reduce((sum, app) => sum + (app.reviewCount || 0), 0)
   };
 
   return (
@@ -107,8 +107,8 @@ const PublishedAppsAnalytics: React.FC<PublishedAppsAnalyticsProps> = ({ publish
               <div key={app.id} className="border border-gray-200 rounded-xl p-6 hover:shadow-md transition-all duration-200 bg-white">
                 <div className="flex items-start space-x-4">
                   <div className="w-16 h-16 bg-gradient-to-br from-gray-100 to-gray-200 rounded-xl flex items-center justify-center flex-shrink-0">
-                    {app.icon_url ? (
-                      <img src={app.icon_url} alt={app.name} className="w-12 h-12 rounded-lg object-cover" />
+                    {app.iconUrl ? (
+                      <img src={app.iconUrl} alt={app.name} className="w-12 h-12 rounded-lg object-cover" />
                     ) : (
                       <Package className="w-8 h-8 text-gray-400" />
                     )}
@@ -125,7 +125,7 @@ const PublishedAppsAnalytics: React.FC<PublishedAppsAnalyticsProps> = ({ publish
                           </Badge>
                           <div className="flex items-center space-x-1 text-xs text-gray-500">
                             <Calendar className="w-3 h-3" />
-                            <span>{new Date(app.created_at).toLocaleDateString()}</span>
+                            <span>{new Date(app.createdAt).toLocaleDateString()}</span>
                           </div>
                         </div>
                       </div>
@@ -135,21 +135,21 @@ const PublishedAppsAnalytics: React.FC<PublishedAppsAnalyticsProps> = ({ publish
                       <div className="flex items-center space-x-2 text-sm bg-blue-50 rounded-lg p-3">
                         <Eye className="w-4 h-4 text-blue-500" />
                         <div>
-                          <div className="font-medium text-blue-700">{(app.view_count || 0).toLocaleString()}</div>
+                          <div className="font-medium text-blue-700">{(app.viewCount || 0).toLocaleString()}</div>
                           <div className="text-xs text-blue-600">views</div>
                         </div>
                       </div>
                       <div className="flex items-center space-x-2 text-sm bg-red-50 rounded-lg p-3">
                         <Heart className="w-4 h-4 text-red-500" />
                         <div>
-                          <div className="font-medium text-red-700">{(app.like_count || 0).toLocaleString()}</div>
+                          <div className="font-medium text-red-700">{(app.likeCount || 0).toLocaleString()}</div>
                           <div className="text-xs text-red-600">likes</div>
                         </div>
                       </div>
                       <div className="flex items-center space-x-2 text-sm bg-green-50 rounded-lg p-3">
                         <Bookmark className="w-4 h-4 text-green-500" />
                         <div>
-                          <div className="font-medium text-green-700">{(app.bookmark_count || 0).toLocaleString()}</div>
+                          <div className="font-medium text-green-700">{(app.bookmarkCount || 0).toLocaleString()}</div>
                           <div className="text-xs text-green-600">bookmarks</div>
                         </div>
                       </div>
