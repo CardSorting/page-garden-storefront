@@ -48,8 +48,8 @@ const AppCard: React.FC<AppCardProps> = ({ app }) => {
       onClick={handleCardClick}
     >
       <div className="aspect-video bg-gradient-to-br from-gray-100 to-gray-200 rounded-t-lg overflow-hidden">
-        {app.image_url ? (
-          <img src={app.image_url} alt={app.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+        {app.imageUrl ? (
+          <img src={app.imageUrl} alt={app.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
         ) : (
           <div className="w-full h-full flex items-center justify-center text-gray-400">
             <ExternalLink className="w-8 h-8" />
@@ -80,32 +80,32 @@ const AppCard: React.FC<AppCardProps> = ({ app }) => {
           <div className="flex items-center space-x-3">
             <div className="flex items-center space-x-1">
               <Eye className="w-3 h-3 text-orange-400" />
-              <span>{formatNumber(app.view_count || 0)}</span>
+              <span>{formatNumber(app.viewCount || 0)}</span>
             </div>
             <div className="flex items-center space-x-1">
               <Heart className="w-3 h-3 text-red-400" />
-              <span>{formatNumber(app.like_count || 0)}</span>
+              <span>{formatNumber(app.likeCount || 0)}</span>
             </div>
           </div>
           <div className="flex items-center space-x-1">
             <Star className="w-3 h-3 text-yellow-400 fill-current" />
-            <span>{formatNumber(app.review_count || 0)}</span>
+            <span>{formatNumber(app.reviewCount || 0)}</span>
           </div>
         </div>
 
         <div className="flex items-center space-x-2 mb-3 min-w-0">
           <Avatar className="w-4 h-4">
             <AvatarImage 
-              src={app.owner?.avatar_url} 
-              alt={app.owner?.full_name || 'User'} 
+              src={app.owner?.avatarUrl} 
+              alt={app.owner?.fullName || 'User'} 
             />
             <AvatarFallback className="bg-gradient-to-br from-blue-500 to-purple-600 text-white font-semibold text-xs">
-              {getInitials(app.owner?.full_name || 'U')}
+              {getInitials(app.owner?.fullName || 'U')}
             </AvatarFallback>
           </Avatar>
-          <span className="text-xs text-gray-600 truncate flex-1 min-w-0">{app.owner?.full_name}</span>
+          <span className="text-xs text-gray-600 truncate flex-1 min-w-0">{app.owner?.fullName}</span>
           <span className="text-xs text-gray-400 flex-shrink-0">
-            {new Date(app.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
+            {new Date(app.createdAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
           </span>
         </div>
 

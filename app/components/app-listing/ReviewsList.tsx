@@ -79,13 +79,13 @@ export const ReviewsList: React.FC<ReviewsListProps> = ({
                   <div className="flex items-center space-x-2">
                     {renderStars(review.rating)}
                     <span className="text-sm text-gray-500">
-                      {formatDate(review.created_at)}
+                      {formatDate(review.createdAt.toString())}
                     </span>
                   </div>
                 </div>
               </div>
               
-              {user?.id === review.user_id && (
+              {user?.id === review.userId && (
                 <Button
                   variant="ghost"
                   size="icon"

@@ -22,28 +22,28 @@ export const AppStats: React.FC<AppStatsProps> = ({ app, isMobile = false }) => 
   const stats = [
     {
       icon: Eye,
-      value: formatNumber(app.view_count || 0),
+      value: formatNumber(app.viewCount || 0),
       label: 'Views',
       color: 'text-orange-600',
       bg: 'bg-orange-50'
     },
     {
       icon: Heart,
-      value: formatNumber(app.like_count || 0),
+      value: formatNumber(app.likeCount || 0),
       label: 'Likes',
       color: 'text-red-500',
       bg: 'bg-red-50'
     },
     {
       icon: Bookmark,
-      value: formatNumber(app.bookmark_count || 0),
+      value: formatNumber(app.bookmarkCount || 0),
       label: 'Bookmarks',
       color: 'text-yellow-600',
       bg: 'bg-yellow-50'
     },
     {
       icon: MessageSquare,
-      value: formatNumber(app.review_count || 0),
+      value: formatNumber(app.reviewCount || 0),
       label: 'Reviews',
       color: 'text-purple-600',
       bg: 'bg-purple-50'

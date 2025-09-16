@@ -6,7 +6,7 @@ import { Calendar, MapPin, Globe, Users, Heart } from 'lucide-react';
 import { App } from '@/hooks/useApps';
 import { useRouter } from 'next/navigation';
 import { useQuery } from '@tanstack/react-query';
-import { supabase } from '@/integrations/supabase/client';
+import { DatabaseService } from '@/services/database';
 import { BadgeDisplay } from '@/components/profile/BadgeDisplay';
 
 interface DeveloperCardProps {
@@ -18,27 +18,20 @@ export const DeveloperCard: React.FC<DeveloperCardProps> = ({ app }) => {
 
   // Get developer profile data
   const { data: profileData } = useQuery({
-    queryKey: ['developer-profile', app.user_id],
+    queryKey: ['developer-profile', app.userId],
     queryFn: async () => {
-      if (!app.user_id) return null;
+      if (!app.userId) return null;
       
-      const { data, error } = await supabase
-        .from('profiles')
-        .select('*')
-        .eq('id', app.user_id)
-        .single();
-
-      if (error) throw error;
-      return data;
+      return await DatabaseService.getProfileById(app.userId);
     },
-    enabled: !!app.user_id
+    enabled: !!app.userId
   });
 
   const handleProfileClick = () => {
     if (profileData?.username) {
       router.push(`/profile/${profileData.username}`);
-    } else if (app.user_id) {
-      router.push(`/profile/${app.user_id}`);
+    } else if (app.userId) {
+      router.push(`/profile/${app.userId}`);
     }
   };
 
@@ -53,15 +46,15 @@ export const DeveloperCard: React.FC<DeveloperCardProps> = ({ app }) => {
   };
 
   // Use GitHub avatar if available, fall back to regular avatar
-  const displayName = profileData?.full_name || profileData?.username || 'Anonymous Developer';
+  const displayName = profileData?.fullName || profileData?.username || 'Anonymous Developer';
   const displayUsername = profileData?.username || 'developer';
-  const displayAvatar = profileData?.github_avatar_url || profileData?.avatar_url;
+  const displayAvatar = profileData?.githubAvatarUrl || profileData?.avatarUrl;
   const displayBio = profileData?.bio;
   const displayLocation = profileData?.location;
   const displayWebsite = profileData?.website;
-  const joinedDate = profileData?.created_at ? new Date(profileData.created_at) : new Date();
-  const followingCount = profileData?.following_count || 0;
-  const followerCount = profileData?.follower_count || 0;
+  const joinedDate = profileData?.createdAt ? new Date(profileData.createdAt) : new Date();
+  const followingCount = profileData?.followingCount || 0;
+  const followerCount = profileData?.followerCount || 0;
 
   return (
     <Card className="overflow-hidden border-0 bg-white/95 backdrop-blur-md shadow-lg hover:shadow-xl transition-all duration-300 ease-out transform hover:scale-[1.02] active:scale-[0.98]">
@@ -101,7 +94,7 @@ export const DeveloperCard: React.FC<DeveloperCardProps> = ({ app }) => {
                   <h4 className="text-base font-semibold text-gray-900 truncate group-hover:text-blue-600 transition-colors duration-200">
                     {displayName}
                   </h4>
-                  <BadgeDisplay userId={app.user_id} size="sm" maxVisible={1} />
+                  <BadgeDisplay userId={app.userId} size="sm" maxVisible={1} />
                 </div>
                 <p className="text-sm text-gray-500 mb-2 truncate">
                   @{displayUsername}

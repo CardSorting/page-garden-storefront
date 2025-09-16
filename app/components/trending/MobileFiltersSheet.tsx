@@ -1,7 +1,7 @@
 
 import React from 'react';
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sheet';
-import { TimeFilter, SortFilter } from '@/pages/Trending';
+import { TimeFilter, SortFilter } from '@/types/trending';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Calendar, Filter, Tag, TrendingUp, Sparkles, X } from 'lucide-react';

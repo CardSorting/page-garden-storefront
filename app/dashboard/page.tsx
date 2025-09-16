@@ -6,7 +6,7 @@ import { useRouter } from 'next/navigation'
 import { useEffect } from 'react'
 import Header from '@/components/home/Header'
 import { AdminProtectedRoute } from '@/components/admin/AdminProtectedRoute'
-import AdminDashboard from '@/pages/AdminDashboard'
+import AdminDashboard from '@/components/admin/AdminDashboard'
 
 export default function DashboardPage() {
   const { user } = useAuth()

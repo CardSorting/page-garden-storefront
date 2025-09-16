@@ -3,7 +3,7 @@ import React from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Filter } from 'lucide-react';
-import { SortFilter } from '@/pages/Trending';
+import { SortFilter } from '@/types/trending';
 
 interface SortFilterCardProps {
   sortFilter: SortFilter;

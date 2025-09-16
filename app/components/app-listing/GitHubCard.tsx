@@ -18,7 +18,7 @@ export const GitHubCard: React.FC<GitHubCardProps> = ({ app }) => {
   const [repoData, setRepoData] = useState<GitHubRepoData | null>(null);
   const [loading, setLoading] = useState(true);
 
-  if (!app.github_url) {
+  if (!app.githubUrl) {
     return null;
   }
 
@@ -48,7 +48,7 @@ export const GitHubCard: React.FC<GitHubCardProps> = ({ app }) => {
 
   useEffect(() => {
     const fetchGitHubData = async () => {
-      const ownerRepo = getOwnerAndRepo(app.github_url);
+      const ownerRepo = getOwnerAndRepo(app.githubUrl);
       if (!ownerRepo) {
         setLoading(false);
         return;
@@ -71,7 +71,7 @@ export const GitHubCard: React.FC<GitHubCardProps> = ({ app }) => {
     };
 
     fetchGitHubData();
-  }, [app.github_url]);
+  }, [app.githubUrl]);
 
   return (
     <Card className="shadow-lg border-0 bg-white/80 backdrop-blur-sm hover:shadow-xl transition-shadow duration-200">
@@ -83,7 +83,7 @@ export const GitHubCard: React.FC<GitHubCardProps> = ({ app }) => {
           </div>
           <Button asChild size="sm" variant="outline" className="hover:bg-gray-50">
             <a 
-              href={app.github_url} 
+              href={app.githubUrl} 
               target="_blank" 
               rel="noopener noreferrer"
               className="flex items-center space-x-2"
@@ -97,7 +97,7 @@ export const GitHubCard: React.FC<GitHubCardProps> = ({ app }) => {
         <div className="space-y-4">
           <div className="flex items-center space-x-2">
             <span className="text-gray-600 font-medium">Repository:</span>
-            <span className="text-gray-900 font-mono text-sm">{getRepoName(app.github_url)}</span>
+            <span className="text-gray-900 font-mono text-sm">{getRepoName(app.githubUrl)}</span>
           </div>
           
           <div className="flex items-center space-x-6 text-sm text-gray-600">

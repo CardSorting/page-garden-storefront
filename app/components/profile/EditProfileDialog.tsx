@@ -2,8 +2,8 @@
 import React from 'react';
 import { useForm } from 'react-hook-form';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/contexts/AuthContext';
+import { DatabaseService } from '@/services/database';
 import {
   Dialog,
   DialogContent,
@@ -57,17 +57,11 @@ const EditProfileDialog = ({ open, onOpenChange, initialData }: EditProfileDialo
     mutationFn: async (data: ProfileFormData) => {
       if (!user) throw new Error('User not authenticated');
 
-      const { error } = await supabase
-        .from('profiles')
-        .update({
-          bio: data.bio || null,
-          location: data.location || null,
-          website: data.website || null,
-          updated_at: new Date().toISOString(),
-        })
-        .eq('id', user.id);
-
-      if (error) throw error;
+      await DatabaseService.updateProfile(user.id, {
+        bio: data.bio || null,
+        location: data.location || null,
+        website: data.website || null,
+      });
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['user-profile'] });

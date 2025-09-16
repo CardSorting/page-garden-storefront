@@ -21,7 +21,7 @@ export const AppPreview: React.FC<AppPreviewProps> = ({ app }) => {
   const [api, setApi] = useState<CarouselApi>();
   const [current, setCurrent] = useState(0);
   const appSlug = generateSlug(app.name);
-  const mediaUrls = app.media_urls as { youtube_url?: string };
+  const mediaUrls = app.mediaUrls as { youtube_url?: string };
 
   // Use actual screenshots from the app, fallback to placeholder if none exist
   const screenshots = app.screenshots && app.screenshots.length > 0 
@@ -35,7 +35,7 @@ export const AppPreview: React.FC<AppPreviewProps> = ({ app }) => {
         // Fallback screenshots if none are provided
         {
           id: 1,
-          url: app.image_url || 'https://images.unsplash.com/photo-1551650975-87deedd944c3?w=800&h=600&fit=crop',
+          url: app.imageUrl || 'https://images.unsplash.com/photo-1551650975-87deedd944c3?w=800&h=600&fit=crop',
           alt: `${app.name} Preview`,
           type: 'desktop'
         }
@@ -169,7 +169,7 @@ export const AppPreview: React.FC<AppPreviewProps> = ({ app }) => {
       {/* App Info Footer */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-sm text-gray-600 pt-4 border-t border-gray-100">
         <div className="flex items-center space-x-4">
-          <span>Updated {new Date(app.updated_at || app.created_at).toLocaleDateString()}</span>
+          <span>Updated {new Date(app.updatedAt || app.createdAt).toLocaleDateString()}</span>
           <span className="w-1 h-1 bg-gray-300 rounded-full hidden sm:block"></span>
           <span className="hidden sm:block">{app.category}</span>
         </div>

@@ -1,95 +1,40 @@
 import { useState, useEffect } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/contexts/AuthContext';
 import { toast } from '@/hooks/use-toast';
-import { Database } from '@/types/supabase';
 import { generateSlug } from '@/utils/slugUtils';
+import { DatabaseService } from '@/services/database';
+import { apps, profiles } from '../db/schema';
 
-export type App = Database['public']['Tables']['apps']['Row'] & {
-  owner?: Database['public']['Tables']['profiles']['Row'];
+export type App = typeof apps.$inferSelect & {
+  owner?: typeof profiles.$inferSelect;
 };
 
 export const useApps = (includeHidden: boolean = false) => {
   const { user } = useAuth();
   const queryClient = useQueryClient();
 
-  const { data: apps = [], isLoading, error } = useQuery({
+  const { data: appsData = [], isLoading, error } = useQuery({
     queryKey: ['apps', includeHidden],
     queryFn: async () => {
-      // Build the query
-      let query = supabase
-        .from('apps')
-        .select('*, long_description, data_safety')
-        .order('created_at', { ascending: false });
-
-      // Filter out hidden apps unless explicitly requested (for admin views)
-      if (!includeHidden) {
-        query = query.eq('is_hidden', false).eq('is_approved', true);
-      }
-
-      const { data: appsData, error: appsError } = await query;
-
-      if (appsError) {
-        console.error('Error fetching apps:', appsError);
-        throw appsError;
-      }
-
-      // Then get user profiles for the app owners
-      const userIds = [...new Set(appsData.map(app => app.user_id))];
-      const { data: profilesData, error: profilesError } = await supabase
-        .from('profiles')
-        .select('id, username, full_name, avatar_url')
-        .in('id', userIds);
-
-      if (profilesError) {
-        console.error('Error fetching profiles:', profilesError);
-        // Don't throw error, just continue without profile data
-      }
-
-      console.log('Profiles data:', profilesData);
-
-      // Combine the data
-      return appsData.map(app => {
-        const profile = profilesData?.find(p => p.id === app.user_id);
-        console.log(`App ${app.name} - Profile:`, profile);
-        
-        return {
-          ...app,
-          screenshots: app.screenshots || [],
-          media_urls: (app.media_urls as Record<string, any>) || {},
-          owner: profile
-        };
-      });
+      return await DatabaseService.getApps(includeHidden);
     }
   });
 
   const createAppMutation = useMutation({
-    mutationFn: async (newApp: Omit<Database['public']['Tables']['apps']['Insert'], 'user_id' | 'slug'>) => {
+    mutationFn: async (newApp: Omit<typeof apps.$inferInsert, 'userId'>) => {
       if (!user) throw new Error('User must be authenticated');
 
-      const slug = generateSlug(newApp.name);
+      const appData = {
+        ...newApp,
+        userId: user.id,
+        viewCount: 0,
+        likeCount: 0,
+        bookmarkCount: 0,
+        reviewCount: 0
+      };
 
-      const { data, error } = await supabase
-        .from('apps')
-        .insert([{
-          ...newApp,
-          slug,
-          user_id: user.id,
-          view_count: 0,
-          like_count: 0,
-          bookmark_count: 0,
-          review_count: 0
-        }])
-        .select()
-        .single();
-
-      if (error) {
-        console.error('Error creating app:', error);
-        throw error;
-      }
-
-      return data;
+      return await DatabaseService.createApp(appData);
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['apps'] });
@@ -112,20 +57,14 @@ export const useApps = (includeHidden: boolean = false) => {
     if (!user) return;
     
     try {
-      await supabase
-        .from('app_interactions')
-        .upsert({
-          user_id: user.id,
-          app_id: appId,
-          interaction_type: 'view'
-        });
+      await DatabaseService.trackAppView(appId, user.id);
     } catch (error) {
       console.error('Error tracking view:', error);
     }
   };
 
   return {
-    apps,
+    apps: appsData,
     isLoading,
     error,
     createApp: createAppMutation.mutate,

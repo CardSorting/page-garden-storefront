@@ -39,26 +39,27 @@ export default function CategoryPage() {
   )
 
   // Extract unique technologies from all apps in this category
-  const availableTags = useMemo(() => {
-    const allTags = categoryApps.flatMap(app => app.technologies || [])
-    return [...new Set(allTags)].sort()
+  const availableTags = useMemo((): string[] => {
+    const allTags = categoryApps.flatMap(app => (app.technologies as string[]) || [])
+    return [...new Set(allTags)].sort() as string[]
   }, [categoryApps])
 
   // Filter and sort apps with enhanced search capabilities
   const filteredApps = useMemo(() => {
     let filtered = categoryApps.filter(app => {
       // Enhance search to include technologies
+      const technologies = app.technologies as string[] || []
       const matchesSearch = !searchQuery || 
         app.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
         app.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        (app.technologies && app.technologies.some(tech => 
+        (technologies.some(tech => 
           tech.toLowerCase().includes(searchQuery.toLowerCase())
         ))
 
       // Filter by selected tags
       const matchesTags = selectedTags.length === 0 || 
-        (app.technologies && selectedTags.every(tag => 
-          app.technologies!.includes(tag)
+        (selectedTags.every(tag => 
+          technologies.includes(tag)
         ))
 
       return matchesSearch && matchesTags
@@ -67,13 +68,13 @@ export default function CategoryPage() {
     // Sort apps
     switch (sortBy) {
       case 'newest':
-        return filtered.sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime())
+        return filtered.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
       case 'oldest':
-        return filtered.sort((a, b) => new Date(a.created_at).getTime() - new Date(b.created_at).getTime())
+        return filtered.sort((a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime())
       case 'name':
         return filtered.sort((a, b) => a.name.localeCompare(b.name))
       case 'popular':
-        return filtered.sort((a, b) => (b.like_count || 0) - (a.like_count || 0))
+        return filtered.sort((a, b) => (b.likeCount || 0) - (a.likeCount || 0))
       default:
         return filtered
     }

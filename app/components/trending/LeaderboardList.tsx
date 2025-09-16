@@ -3,7 +3,7 @@ import React, { useMemo } from 'react';
 import LeaderboardCard from './LeaderboardCard';
 import LeaderboardSkeleton from './LeaderboardSkeleton';
 import { App } from '@/hooks/useApps';
-import { TimeFilter, SortFilter } from '@/pages/Trending';
+import { TimeFilter, SortFilter } from '@/types/trending';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Trophy, Search } from 'lucide-react';
 

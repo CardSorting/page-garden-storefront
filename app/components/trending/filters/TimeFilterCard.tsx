@@ -3,7 +3,7 @@ import React from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Calendar } from 'lucide-react';
-import { TimeFilter } from '@/pages/Trending';
+import { TimeFilter } from '@/types/trending';
 
 interface TimeFilterCardProps {
   timeFilter: TimeFilter;

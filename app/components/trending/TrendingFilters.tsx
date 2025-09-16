@@ -1,6 +1,6 @@
 
 import React from 'react';
-import { TimeFilter, SortFilter } from '@/pages/Trending';
+import { TimeFilter, SortFilter } from '@/types/trending';
 import TimeFilterCard from './filters/TimeFilterCard';
 import SortFilterCard from './filters/SortFilterCard';
 import CategoryFilterCard from './filters/CategoryFilterCard';

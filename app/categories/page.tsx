@@ -62,13 +62,13 @@ export default function CategoriesPage() {
       }
     }
     acc[category].count++
-    acc[category].totalVotes += app.like_count || 0
-    acc[category].totalViews += app.view_count || 0
+    acc[category].totalVotes += app.likeCount || 0
+    acc[category].totalViews += app.viewCount || 0
     return acc
   }, {} as { [key: string]: { count: number; totalVotes: number; totalViews: number } })
 
   // Sort categories by app count
-  const sortedCategories = Object.entries(categoryStats).sort(([, a], [, b]) => b.count - a.count)
+  const sortedCategories = Object.entries(categoryStats).sort(([, a], [, b]) => (b as { count: number; totalVotes: number; totalViews: number }).count - (a as { count: number; totalVotes: number; totalViews: number }).count)
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100">
@@ -85,7 +85,8 @@ export default function CategoriesPage() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {sortedCategories.map(([category, stats]) => {
             const Icon = categoryIcons[category] || FolderOpen
-            const avgRating = stats.totalVotes / stats.count || 0
+            const typedStats = stats as { count: number; totalVotes: number; totalViews: number }
+            const avgRating = typedStats.totalVotes / typedStats.count || 0
             
             return (
               <Link key={category} href={`/category/${category.toLowerCase()}`}>
@@ -98,7 +99,7 @@ export default function CategoriesPage() {
                       <div>
                         <CardTitle className="text-lg">{category}</CardTitle>
                         <CardDescription>
-                          {stats.count} app{stats.count !== 1 ? 's' : ''}
+                          {typedStats.count} app{typedStats.count !== 1 ? 's' : ''}
                         </CardDescription>
                       </div>
                     </div>
@@ -107,11 +108,11 @@ export default function CategoriesPage() {
                     <div className="space-y-2">
                       <div className="flex items-center justify-between text-sm">
                         <span className="text-muted-foreground">Total Views</span>
-                        <Badge variant="secondary">{stats.totalViews.toLocaleString()}</Badge>
+                        <Badge variant="secondary">{typedStats.totalViews.toLocaleString()}</Badge>
                       </div>
                       <div className="flex items-center justify-between text-sm">
                         <span className="text-muted-foreground">Total Votes</span>
-                        <Badge variant="secondary">{stats.totalVotes.toLocaleString()}</Badge>
+                        <Badge variant="secondary">{typedStats.totalVotes.toLocaleString()}</Badge>
                       </div>
                       <div className="flex items-center justify-between text-sm">
                         <span className="text-muted-foreground">Avg. Rating</span>

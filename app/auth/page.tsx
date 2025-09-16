@@ -20,20 +20,8 @@ export default function AuthPage() {
 
   const handleGitHubSignIn = async () => {
     try {
-      const { error } = await signInWithGitHub()
-      
-      if (error) {
-        toast({
-          title: "Sign In Failed",
-          description: error.message,
-          variant: "destructive"
-        })
-      } else {
-        toast({
-          title: "Welcome to DreamBeesApps!",
-          description: "You've been successfully signed in.",
-        })
-      }
+      await signInWithGitHub()
+      // AuthJS will handle the redirect, so we don't need to show success toast here
     } catch (error) {
       toast({
         title: "Sign In Failed",

@@ -1,24 +1,17 @@
 
 import { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/contexts/AuthContext';
 import { toast } from '@/hooks/use-toast';
+import { DatabaseService } from '@/services/database';
+import { reviews } from '../db/schema';
 
-export interface Review {
-  id: string;
-  user_id: string;
-  app_id: string;
-  rating: number;
-  title: string;
-  content: string;
-  created_at: string;
-  updated_at: string;
+export type Review = typeof reviews.$inferSelect & {
   reviewer?: {
     name: string;
     avatar: string;
   };
-}
+};
 
 export const useReviews = (appId: string) => {
   const { user } = useAuth();
@@ -28,55 +21,25 @@ export const useReviews = (appId: string) => {
   const { data: reviews = [], isLoading } = useQuery({
     queryKey: ['reviews', appId],
     queryFn: async () => {
-      const { data: reviewsData, error } = await supabase
-        .from('reviews')
-        .select('*')
-        .eq('app_id', appId)
-        .order('created_at', { ascending: false });
-
-      if (error) throw error;
-
-      // Get reviewer profiles
-      const userIds = [...new Set(reviewsData.map(review => review.user_id))];
-      const { data: profilesData } = await supabase
-        .from('profiles')
-        .select('id, username, full_name, avatar_url')
-        .in('id', userIds);
-
-      // Combine the data
-      return reviewsData.map(review => {
-        const profile = profilesData?.find(p => p.id === review.user_id);
-        return {
-          ...review,
-          reviewer: {
-            name: profile?.full_name || profile?.username || 'Anonymous',
-            avatar: profile?.avatar_url || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=40&h=40&fit=crop&crop=face'
-          }
-        };
-      });
+      return await DatabaseService.getReviewsByAppId(appId);
     }
   });
 
   // Find the user's review from the main reviews list
-  const userReview = user ? reviews.find(review => review.user_id === user.id) : null;
+  const userReview = user ? reviews.find(review => review.userId === user.id) : null;
 
   // Create or update review mutation
   const createReviewMutation = useMutation({
     mutationFn: async (reviewData: { rating: number; title: string; content: string }) => {
       if (!user) throw new Error('User must be authenticated');
 
-      const { data, error } = await supabase
-        .from('reviews')
-        .upsert({
-          user_id: user.id,
-          app_id: appId,
-          ...reviewData
-        })
-        .select()
-        .single();
+      const reviewDataWithIds = {
+        userId: user.id,
+        appId: appId,
+        ...reviewData
+      };
 
-      if (error) throw error;
-      return data;
+      return await DatabaseService.createReview(reviewDataWithIds);
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['reviews', appId] });
@@ -101,12 +64,7 @@ export const useReviews = (appId: string) => {
     mutationFn: async () => {
       if (!user || !userReview) throw new Error('No review to delete');
 
-      const { error } = await supabase
-        .from('reviews')
-        .delete()
-        .eq('id', userReview.id);
-
-      if (error) throw error;
+      await DatabaseService.deleteReview(userReview.id, user.id);
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['reviews', appId] });

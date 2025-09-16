@@ -13,9 +13,7 @@ import { supabase } from '@/integrations/supabase/client'
 import { Button } from '@/components/ui/button'
 import { Filter, Search } from 'lucide-react'
 import { Input } from '@/components/ui/input'
-
-export type TimeFilter = 'today' | 'week' | 'month' | 'all'
-export type SortFilter = 'trending' | 'likes' | 'views' | 'recent'
+import { TimeFilter, SortFilter } from '@/types/trending'
 
 export default function TrendingPage() {
   const { user, signOut } = useAuth()

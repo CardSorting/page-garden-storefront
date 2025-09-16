@@ -1,25 +1,18 @@
 
 import { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/contexts/AuthContext';
 import { useFlagBlock } from '@/contexts/FlagBlockContext';
 import { toast } from '@/hooks/use-toast';
+import { DatabaseService } from '@/services/database';
+import { appComments } from '../db/schema';
 
-export interface Comment {
-  id: string;
-  user_id: string;
-  app_id: string;
-  content: string;
-  created_at: string;
-  updated_at: string;
-  upvote_count: number;
-  downvote_count: number;
+export type Comment = typeof appComments.$inferSelect & {
   commenter?: {
     name: string;
     avatar: string;
   };
-}
+};
 
 export const useComments = (appId: string) => {
   const { user } = useAuth();
@@ -30,39 +23,14 @@ export const useComments = (appId: string) => {
   const { data: comments = [], isLoading } = useQuery({
     queryKey: ['comments', appId],
     queryFn: async () => {
-      const { data: commentsData, error } = await supabase
-        .from('app_comments')
-        .select('*')
-        .eq('app_id', appId)
-        .eq('is_deleted', false)
-        .order('created_at', { ascending: false });
-
-      if (error) throw error;
-
-      // Get commenter profiles
-      const userIds = [...new Set(commentsData.map(comment => comment.user_id))];
-      const { data: profilesData } = await supabase
-        .from('profiles')
-        .select('id, username, full_name, avatar_url')
-        .in('id', userIds);
-
-      // Filter out comments from blocked users and combine the data
+      const commentsData = await DatabaseService.getCommentsByAppId(appId);
+      
+      // Filter out comments from blocked users
       const filteredComments = commentsData.filter(comment => {
-        return !isUserBlocked(comment.user_id);
+        return !isUserBlocked(comment.userId);
       });
 
-      return filteredComments.map(comment => {
-        const profile = profilesData?.find(p => p.id === comment.user_id);
-        return {
-          ...comment,
-          upvote_count: comment.upvote_count || 0,
-          downvote_count: comment.downvote_count || 0,
-          commenter: {
-            name: profile?.full_name || profile?.username || 'Anonymous',
-            avatar: profile?.avatar_url || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=40&h=40&fit=crop&crop=face'
-          }
-        };
-      });
+      return filteredComments;
     }
   });
 
@@ -71,18 +39,13 @@ export const useComments = (appId: string) => {
     mutationFn: async (commentData: { content: string }) => {
       if (!user) throw new Error('User must be authenticated');
 
-      const { data, error } = await supabase
-        .from('app_comments')
-        .insert({
-          user_id: user.id,
-          app_id: appId,
-          content: commentData.content
-        })
-        .select()
-        .single();
+      const commentDataWithIds = {
+        userId: user.id,
+        appId: appId,
+        content: commentData.content
+      };
 
-      if (error) throw error;
-      return data;
+      return await DatabaseService.createComment(commentDataWithIds);
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['comments', appId] });
@@ -106,13 +69,7 @@ export const useComments = (appId: string) => {
     mutationFn: async (commentId: string) => {
       if (!user) throw new Error('User must be authenticated');
 
-      const { error } = await supabase
-        .from('app_comments')
-        .delete()
-        .eq('id', commentId)
-        .eq('user_id', user.id);
-
-      if (error) throw error;
+      await DatabaseService.deleteComment(commentId, user.id);
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['comments', appId] });

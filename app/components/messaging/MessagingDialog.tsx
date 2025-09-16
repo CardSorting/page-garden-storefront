@@ -3,7 +3,7 @@ import React, { useState, useEffect } from 'react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { useMessages } from '@/hooks/useMessages';
 import { useQuery } from '@tanstack/react-query';
-import { supabase } from '@/integrations/supabase/client';
+import { DatabaseService } from '@/services/database';
 import MessagesList from './MessagesList';
 import MessageInput from './MessageInput';
 import ConversationsList from './ConversationsList';
@@ -36,14 +36,7 @@ const MessagingDialog = ({ open, onOpenChange, initialRecipientId }: MessagingDi
     queryFn: async () => {
       if (!selectedRecipientId) return null;
       
-      const { data, error } = await supabase
-        .from('profiles')
-        .select('id, full_name, username, avatar_url')
-        .eq('id', selectedRecipientId)
-        .single();
-      
-      if (error) throw error;
-      return data;
+      return await DatabaseService.getProfileById(selectedRecipientId);
     },
     enabled: !!selectedRecipientId
   });
@@ -125,11 +118,11 @@ const MessagingDialog = ({ open, onOpenChange, initialRecipientId }: MessagingDi
                   
                   <div className="flex items-center space-x-3">
                     <div className="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center text-white font-medium">
-                      {recipientProfile.full_name?.[0] || recipientProfile.username?.[0] || 'U'}
+                      {recipientProfile.fullName?.[0] || recipientProfile.username?.[0] || 'U'}
                     </div>
                     <div>
                       <h3 className="font-medium">
-                        {recipientProfile.full_name || recipientProfile.username || 'Unknown User'}
+                        {recipientProfile.fullName || recipientProfile.username || 'Unknown User'}
                       </h3>
                     </div>
                   </div>
